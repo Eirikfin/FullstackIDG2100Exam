@@ -1,14 +1,21 @@
-import { useState } from 'react'
 
-
+import {Route, Routes, BrowserRouter} from "react-router-dom";
+import { NewQuizFront } from './pages/NewQuizPage/NewQuizFront/NewQuizFront';
+import { NewQuizQuestion } from './pages/NewQuizPage/NewQuizQuestion/NewQuizQuestion';
 
 
 function App() {
-  const [count, setCount] = useState(0)
+
 
   return (
     <>
-      <p>Hello, there</p>
+      <BrowserRouter>
+        <Routes>
+            <Route path="/new-quiz" element={<NewQuizFront/>}/>
+            <Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/>   
+          
+        </Routes>
+      </BrowserRouter>
     </>
   )
 }
