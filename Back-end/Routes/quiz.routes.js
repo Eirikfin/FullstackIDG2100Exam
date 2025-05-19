@@ -7,7 +7,7 @@ const router = express.Router();
 
 
 //creating a new Quiz:
-router.post("/new", NewQuizValidator, uploadFile, createQuiz);
+router.post("/new", uploadFile, NewQuizValidator, createQuiz);
 
 
 export default router;

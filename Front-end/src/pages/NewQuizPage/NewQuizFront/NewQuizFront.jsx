@@ -1,5 +1,6 @@
 import { useState } from "react"
 
+const apiUrl = import.meta.env.VITE_API_URL;
 
 
 export function NewQuizFront() {
@@ -8,19 +9,39 @@ export function NewQuizFront() {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [coverImg, setCoverImg] = useState(null);
-
+    const [feedback, setFeedback] = useState("");
 
     //upload quiz-cover to api and reroute to creating questions
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         try{
-            const payload = {
-                title: title,
-                description: description,
-                img: coverImg
-            }
 
-            console.log("Payload:", payload);
+            //payload to api:
+            const formData = new FormData();
+            formData.append("title", title);
+            formData.append("description", description);
+            formData.append("feedback", feedback);
+            if(coverImg) {
+                formData.append("file", coverImg);
+            }
+            
+            console.log(formData)
+            
+            const response = await fetch(`${apiUrl}/api/v1/quiz/new`, {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json()
+
+            //if request is not positive:
+            if(!response.ok) {
+                setError(data?.message)
+                throw Error("Failed to submit data")
+            }
+            //log to see if correct:
+            console.log(data);
+            
         }catch(err){
             console.log(err)
         }
@@ -48,7 +69,14 @@ export function NewQuizFront() {
             <label htmlFor="Description">Add a description
                 <textarea name="Description" onChange={(e) => setDescription(e.target.value)}></textarea>
             </label>            
+            <label htmlFor="feedback"> When will participant feedback be given?
+                <select name="feedback" onChange={(e) => setFeedback(e.target.value)}>
+                    <option value="afterQuestion">After Question</option>
+                    <option value="afterQuiz">After Quiz</option>
+                </select>
+            </label>
             <input type="submit"/>
+            {error && (<p>{error}</p>)}
         </form>
         
         </>

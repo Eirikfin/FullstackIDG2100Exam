@@ -35,7 +35,7 @@ app.get("/", (req, res) => {res.send("API is Live!")})
 
 
 //routes:
-app.use("/api/v1", quizRoutes);
+app.use("/api/v1/quiz", quizRoutes);
 
 
 

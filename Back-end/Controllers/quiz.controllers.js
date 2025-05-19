@@ -11,18 +11,25 @@ export const createQuiz = async (req, res) => {
                 path: "/uploads/temp_profile.jpg"
             }
         };
-
+        if(!req.user){
+            return res.status(403).json({message: "User not logged in"});
+        }
         //get title and description from request
-        const {title, description} = req.body;
+        const {title, description, feedback} = req.body;
         
         //store the cover
         const cover = {
-            title: title,
-            description: description,
-            img: {
-                name: req.file.originalname,
-                path: req.file.path
-            }
+            cover: {
+                title: title,
+                description: description,
+                img: {
+                    name: req.file.originalname,
+                    path: req.file.path
+                }
+            },
+            //get id from token:
+            researcherId: req.user.id,
+            feedback: feedback
         }
         //save to db:
         const quiz = new Quiz(cover)
