@@ -1,15 +1,23 @@
-import { useState } from 'react'
-
-
+/* import { useState } from 'react' */
+import { Route, Routes, BrowserRouter } from 'react-router-dom';
+import Login from './authentication/Login'
+import Signup from './authentication/Signup'
+/* import ProtectedRoute from './authentication/ProtectedRoute'; */
 
 
 function App() {
-  const [count, setCount] = useState(0)
+  /*   const [count, setCount] = useState(0) */
 
   return (
-    <>
-      <p>Hello, there</p>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        {/*       <ProtectedRoute> */}
+        {/* <Route path="/dashboard" element={<Dashboard />}/> */}
+        {/*       </ProtectedRoute> */}
+      </Routes>
+    </BrowserRouter>
   )
 }
 
