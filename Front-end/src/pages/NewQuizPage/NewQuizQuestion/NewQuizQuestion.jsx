@@ -14,7 +14,7 @@ export function NewQuizQuestion() {
             <h2>Question {index}</h2>
             <form>
                 <label htmlFor="questionType"> Select question Type:
-                    <select name="questionType" onChange={(e) => setQuestionType(e.target.value)}>
+                    <select name="questionType"  value={questionType} onChange={(e) => setQuestionType(e.target.value)}>
                             <option value="" disabled>Select a question type</option>
                             <option value="isAi">Is stimuli Ai generated?</option>
                             <option value="selectAi">Select AI generated stimuli</option>

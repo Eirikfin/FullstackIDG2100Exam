@@ -31,7 +31,7 @@ export const createQuiz = async (req, res) => {
                 }
             },
             //get id from token:
-            researcherId: req.user._id,
+            researcherId: req.user.userId,
             feedback: feedback
         }
         //save to db:
