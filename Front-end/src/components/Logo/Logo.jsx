@@ -1,0 +1,21 @@
+import styles from './Logo.module.scss';
+
+// https://www.svgrepo.com/svg/499051/butterfly
+const Logo = ({ size = '1.8rem'}) => (
+	<svg
+		height={size}
+		width={size}
+		className={styles.cont}
+		viewBox="0 0 32 32"
+		xmlns="http://www.w3.org/2000/svg"
+		xmlnsXlink="http://www.w3.org/1999/xlink"
+	> 
+    <path d="M31.066 13.628c-5.686-3.184-11.96-2.039-16.737 2.968 5.664 3.11 11.99 2.022 16.737-2.968zM3.619 2.465c6.227 1.758 9.829 6.968 9.668 13.838-6.16-1.794-9.838-7.001-9.668-13.838v0zM13.92 17.77c5.325 2.108 7.058 6.404 4.701 11.425-5.25-2.126-7.057-6.43-4.701-11.425v0zM12.927 17.421c-5.176-2.124-9.441-0.286-11.402 4.827 5.138 2.061 9.458 0.267 11.402-4.827z"/>
+	</svg>
+);
+
+export default Logo;
+
+
+
+
