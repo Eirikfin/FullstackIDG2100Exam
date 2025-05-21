@@ -8,7 +8,7 @@ export default function AuthProvider({ children }) {
     useEffect(() => {
         async function fetchRefresh() {
             try {
-                const res = await fetch(import.meta.env.VITE_API_URL + "/refresh", {
+                const res = await fetch(import.meta.env.VITE_API_URL + "/api/v1/refresh", {
                     method: "POST",
                     credentials: "include",
                 });

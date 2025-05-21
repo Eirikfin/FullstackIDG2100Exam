@@ -24,7 +24,7 @@ export default function Signup() {
         }
 
         try {
-            const res = await fetch(import.meta.env.VITE_API_URL + "/signup", {
+            const res = await fetch(import.meta.env.VITE_API_URL + "/api/v1/signup", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",

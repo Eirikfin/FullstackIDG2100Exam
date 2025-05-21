@@ -1,5 +1,3 @@
-import dotenv from 'dotenv';
-dotenv.config();
 import express from "express";
 import cors from 'cors';
 import dbConnect from "./db.js";
@@ -7,6 +5,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'; 
 
 import quizRoutes from './Routes/quiz.routes.js';
+import authRoutes from './Routes/routes.js';
 
 
 import dotenv from 'dotenv';
@@ -33,14 +32,13 @@ app.use(cors({
 }));
 app.options('*', cors());
 
-app.use('/api', router)
-
 app.get("/", (req, res) => {res.send("API is Live!")})
 
 
 //routes:
 app.use("/api/v1/quiz", quizRoutes);
-
+//protected, login, signup etc:
+app.use("/api/v1", authRoutes);
 
 
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
