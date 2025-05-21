@@ -8,6 +8,7 @@ const quizSchema = mongoose.Schema({
         ref: 'Researchers'
     },
     //quiz coverpage / card display: 
+   
     cover: {
         title: {
             type: String,
