@@ -1,10 +1,12 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Logo from '../Logo/Logo';
 import NavMenu from '../NavMenu/NavMenu';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import styles from './Header.module.scss'
 
 const Header = ({ variant }) => {
+  const navigate = useNavigate();
+  
   return (
     <header className={styles.cont}>
       <Link to="/" className={styles.logo}>
@@ -17,7 +19,7 @@ const Header = ({ variant }) => {
           </div>      
                 )}
           <div className={styles.row}>
-            <button>Login</button>
+            <button onClick={() => navigate('/login')}>Login</button>
             <ThemeToggle />
           </div>
         </header>
