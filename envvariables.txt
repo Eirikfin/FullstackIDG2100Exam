@@ -1,0 +1,6 @@
+Backend:
+PORT=7398
+MONGO_URI=mongodb://localhost:27017/fullstackexam
+
+Frontend:
+VITE_API_URL= url til backend: feks http://localhost:7398
