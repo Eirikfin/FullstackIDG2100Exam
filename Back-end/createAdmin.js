@@ -1,3 +1,5 @@
+// **Important: Remember to either delete this file or add instructions to delete it directly after first run, it is for deploying the project only
+
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 import User from "./models/userSchema.js";
