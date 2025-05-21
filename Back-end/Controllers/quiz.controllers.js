@@ -14,6 +14,9 @@ export const createQuiz = async (req, res) => {
         if(!req.user){
             return res.status(403).json({message: "User not logged in"});
         }
+       if (!(req.user.role === "researcher" || req.user.role === "admin")){
+            return res.status(403).json({message: "Only researcher or admins can create quizzes"});
+        }
         //get title and description from request
         const {title, description, feedback} = req.body;
         
@@ -28,7 +31,7 @@ export const createQuiz = async (req, res) => {
                 }
             },
             //get id from token:
-            researcherId: req.user.id,
+            researcherId: req.user._id,
             feedback: feedback
         }
         //save to db:
