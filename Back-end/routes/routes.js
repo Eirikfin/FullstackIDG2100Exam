@@ -15,10 +15,20 @@ if (!ACCESS_TOKEN_SECRET || !REFRESH_TOKEN_SECRET) {
     throw new Error('Missing ACCESS_TOKEN_SECRET or REFRESH_TOKEN_SECRET in env');
 }
 
+const usernameRegex = /^[a-zA-Z]{3,16}$/;
+const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
+
 router.post('/signup', async (req, res) => {
     const { username, password } = req.body;
     if (!username || !password)
         return res.status(400).json({ message: "Missing fields" });
+
+    if (!usernameRegex.test(username)) {
+        return res.status(400).json({ message: "Invalid username format" });
+    }
+    if (!passwordRegex.test(password)) {
+        return res.status(400).json({ message: "Password must be at least 8 characters, include uppercase, lowercase, a number, and a special character" });
+    }
 
     try {
         const user = new User({ username, password });
@@ -36,7 +46,7 @@ router.post('/login', async (req, res) => {
     if (!user)
         return res.status(401).json({ message: "Invalid credentials" });
 
-    // *Update check the await here
+    // *Update check the await here, compare is async, so it shouldn't be a problem? but it is flagged by ts eslint?
     const valid = await bcrypt.compare(password, user.password);
     if (!valid)
         return res.status(401).json({ message: "Invalid credentials" });
@@ -105,5 +115,18 @@ router.post(
         res.json({ message: `Study route accessed by ${req.user.userId} (${req.user.role})` });
     }
 );
+
+router.patch('/users/:id/promote', authenticateToken, authorizeRoles('admin'), async (req, res) => {
+    const { role, researcherID } = req.body;
+    if (role !== 'researcher' && role !== 'admin') {
+        return res.status(400).json({ message: "Invalid role" });
+    }
+    const user = await User.findByIdAndUpdate(
+        req.params.id,
+        { role, researcherID: role === 'researcher' ? researcherID : undefined },
+        { new: true }
+    );
+    res.json(user);
+});
 
 export default router;

@@ -2,6 +2,7 @@
 import { Route, Routes, BrowserRouter } from 'react-router-dom';
 import Login from './authentication/Login'
 import Signup from './authentication/Signup'
+import './App.css'
 /* import ProtectedRoute from './authentication/ProtectedRoute'; */
 
 

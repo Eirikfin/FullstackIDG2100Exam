@@ -11,13 +11,18 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ['visitor', 'researcher', 'admin'],
         default: 'visitor'
-    }
+    },
+    researcherID: {
+    type: String,
+    unique: true,
+    sparse: true
+}
 });
 
 userSchema.pre('save', async function () {
     if (!this.isModified('password')) return;
 
-    // Hashing and salting the password
+    // Hashing and salting the password, 10 salt rounds, we could time it to find the optimal amount, but 10 should be fine
     this.password = await hash(this.password, 10);
 });
 

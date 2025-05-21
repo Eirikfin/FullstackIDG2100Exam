@@ -1,0 +1,8 @@
+PATCH http://localhost:4998/api/users/682dbdbad95c33dd539d2468/promote
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODJkYmExZGQ5NWMzM2RkNTM5ZDI0NjIiLCJyb2xlIjoidmlzaXRvciIsImlhdCI6MTc0NzgyNzkyNiwiZXhwIjoxNzQ3ODI4ODI2fQ.SDCoOrswVSsZIXU-qqhsusAxLaXXwJ-owEHe8hH31DI
+
+{
+  "role": "researcher",
+  "researcherID": "R-2025-001"
+}

@@ -34,10 +34,9 @@ export default function Login() {
   };
 
 
-
-
   return (
-    <form onSubmit={handleSubmit}>
+    <div className="login-container">
+    <form className='login-form' onSubmit={handleSubmit}>
       <div>
         <input
           type="text"
@@ -56,9 +55,18 @@ export default function Login() {
         />
       </div>
 
-      {error && <p>{error}</p>}
-
-      <button type="submit" disabled={loading}>{loading ? 'Logging in' : 'Log in'}</button>
+      <div>
+      <button
+      className='login-button'
+      type="submit" 
+      disabled={loading}>{loading ? 'Logging in' : 'Log in'}
+      </button>
+      </div>
+      {error && <div>{error}</div>}
     </form>
+
+    <img src="/coverimage.jpg" alt="mickey mouse peace" />
+
+    </div>
   );
 }

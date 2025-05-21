@@ -21,7 +21,7 @@ app.use(cors({
 }));
 app.options('*', cors());
 
-app.use(router)
+app.use('/api', router)
 
 app.get("/", (req, res) => { res.send("API is Live!") })
 
