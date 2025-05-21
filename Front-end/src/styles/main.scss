@@ -1,0 +1,92 @@
+@use './_colors.scss' as c;
+@use './_fonts.scss' as f;
+@use './_variables.scss' as v;
+@use './_mixins' as m;
+
+:root {
+    --bg-color: #{c.$white};
+    --bg-darker-color: #{c.$gray-200};
+    --text-color: #{c.$darkGray-500};
+    --base-color: #{c.$blue};
+    --accent-color: #{c.$purple};
+    --gray: #{c.$gray-300};
+    --white: #{c.$white};
+  }
+  
+.dark-mode {
+    --bg-color: #{c.$black};
+    --bg-darker-color: #{c.$darkGray-600};
+    --text-color: #{c.$offWhite};
+    --accent-color: #{c.$purple};
+
+    --gray: #{c.$gray-400};
+    --white: #{c.$offWhite};
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-family: f.$roboto;
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    font-size: f.$font-base;
+    margin: 0 auto;
+    max-width: 2300px;
+    overflow-x: hidden;
+}
+
+html, body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+h1, h2, h3, p {
+    line-height: 1.5;
+}
+
+p, span {
+    font-size: f.$font-base;
+}
+
+button {
+    font-family: f.$roboto;
+    font-weight: f.$font-medium;
+}
+
+.main {
+    min-height: v.$coverHeight;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 0 4.8rem;
+    width: 100%;
+}
+
+.cont {
+    display: flex;
+    min-height: v.$coverHeight;
+}
+
+.title {
+    @include m.title();
+
+    &__h2 {
+        font-size: f.$font-lg;
+        color: var(--text-color);
+        margin-bottom: 0.4rem;
+    }
+
+    &__margin {
+        margin: v.$titleMargin;
+    }
+}

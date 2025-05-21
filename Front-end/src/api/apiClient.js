@@ -26,7 +26,7 @@ export function useApi() {
                 !originalReq._retry
             ) {
                 originalReq._retry = true;
-                const { data } = await api.post('/api/v1/refresh');
+                const { data } = await api.post('/api/v1/auth/refresh');
                 setAccessToken(data.accessToken);
                 originalReq.headers.Authorization = `Bearer ${data.accessToken}`;
                 return api(originalReq);
@@ -39,12 +39,12 @@ export function useApi() {
 }
 
 export async function login({ username, password }) {
-    const { data } = await api.post('/api/v1/login', { username, password });
+    const { data } = await api.post('/api/v1/auth/login', { username, password });
     return data;
 }
 
 export async function fetchProtected() {
-    const { data } = await api.get('/api/v1/protected');
+    const { data } = await api.get('/api/v1/auth/protected');
     return data;
 }
 

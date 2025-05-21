@@ -3,9 +3,11 @@ import cors from 'cors';
 import dbConnect from "./db.js";
 import path from 'path'
 import { fileURLToPath } from 'url'; 
+import cookieParser from 'cookie-parser';
 
-import quizRoutes from './Routes/quiz.routes.js';
-import authRoutes from './Routes/routes.js';
+import quizRoutes from './routes/quiz.routes.js';
+import authRoutes from './routes/auth.routes.js';
+import userRoutes from './routes/user.routes.js';
 
 
 import dotenv from 'dotenv';
@@ -14,6 +16,7 @@ dotenv.config();
 //initialize app
 const app = express();
 const port = process.env.PORT || 4998;
+app.use(cookieParser());
 
 //enable json
 app.use(express.json());
@@ -25,7 +28,7 @@ const __dirname = path.dirname(__filename);
 //connecting to db:
 dbConnect();
 
-//enableing cors for frontend dev port:
+//enabling cors for frontend dev port:
 app.use(cors({
     origin: ["http://localhost:5173"],
     credentials: true,
@@ -38,9 +41,11 @@ app.get("/", (req, res) => {res.send("API is Live!")})
 //routes:
 app.use("/api/v1/quiz", quizRoutes);
 //protected, login, signup etc:
-app.use("/api/v1", authRoutes);
+app.use("/api/v1/auth", authRoutes);
+// user management (currently promoting user authorization level), admin only:
+app.use("/api/v1", userRoutes);
 
-
+// publicly accessible uploads folder? hmmm
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 

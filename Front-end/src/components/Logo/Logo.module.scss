@@ -1,0 +1,11 @@
+@use '@/styles/_fonts.scss' as f;
+
+.cont {
+    max-width: 100%;
+    max-height: 100%;
+    fill: var(--base-color);
+    
+    &:hover {
+        // fill: var(--base-color);
+    }
+}

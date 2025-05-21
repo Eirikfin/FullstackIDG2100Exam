@@ -1,0 +1,10 @@
+@use './_colors.scss' as c;
+@use './_fonts.scss' as f;
+@use './_variables.scss' as v;
+
+@mixin title() {
+    font-size: f.$font-xl;
+    font-family: f.$roboto;
+    font-weight: 600;
+    width: 100%;
+}

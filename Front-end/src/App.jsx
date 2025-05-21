@@ -8,6 +8,10 @@ import "./App.css";
 import { NewQuizFront } from "./pages/NewQuizPage/NewQuizFront/NewQuizFront";
 import { NewQuizQuestion } from "./pages/NewQuizPage/NewQuizQuestion/NewQuizQuestion";
 import AuthProvider from "./context/AuthProvider";
+import Layout from './components/layouts/Layout';
+import * as Pages from './pages';
+
+
 
 function App() {
   /*   const [count, setCount] = useState(0) */
@@ -31,6 +35,7 @@ function App() {
           </Routes>
         </AuthProvider>
       </BrowserRouter>
+
     </>
   );
 }

@@ -1,0 +1,36 @@
+@use '@/styles/_colors.scss' as c;
+@use '@/styles/_fonts.scss' as f;
+
+.list {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 1.2rem;
+    list-style-type: none;
+    border: var(--text-color) 1px solid;
+    border-radius: 4rem;
+    padding: 0.6rem 1.2rem;
+}
+
+.item {
+    text-decoration: none;
+    cursor: pointer;
+    color: var(--text-color);
+
+    &__focus {
+        color: var(--gradient-end);
+    }
+
+    &:hover {
+        color: var(--gradient-start);
+    }
+}
+
+.link {
+    text-decoration: inherit;
+    color: inherit;
+
+    &__active {
+        text-decoration: underline;
+    }
+}
