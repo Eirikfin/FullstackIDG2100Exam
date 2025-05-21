@@ -1,0 +1,29 @@
+@use '@/styles/_colors.scss' as c;
+
+.thumb {
+    width: 50px;
+    height: 28px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    background: var(--accent-color);
+}
+
+.circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: c.$offWhite;
+    transition: transform 0.3s ease;
+
+    &.shifted {
+        transform: translateX(22px);
+    }
+
+    &.default {
+        transform: translateX(0);
+    }
+}
