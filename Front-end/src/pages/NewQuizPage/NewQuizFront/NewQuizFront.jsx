@@ -1,5 +1,6 @@
 import { useState } from "react"
-
+import styles from "./quizfront.module.scss"
+import { useNavigate } from "react-router-dom";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 
@@ -10,6 +11,8 @@ export function NewQuizFront() {
     const [description, setDescription] = useState("");
     const [coverImg, setCoverImg] = useState(null);
     const [feedback, setFeedback] = useState("");
+
+    const navigate = useNavigate();
 
     //upload quiz-cover to api and reroute to creating questions
     const handleSubmit = async (e) => {
@@ -41,7 +44,9 @@ export function NewQuizFront() {
             }
             //log to see if correct:
             console.log(data);
-            
+            await navigate(`${data._id}/question/1`);
+
+
         }catch(err){
             console.log(err)
         }
@@ -52,10 +57,12 @@ export function NewQuizFront() {
     return (
         <>
         <h1>Creating a new Quiz</h1>
-        <h2>Quiz Front Cover</h2>
+       
+        <div className={styles.card}>
+         <h2>Quiz Front Cover</h2>
         <form onSubmit={handleSubmit}>
             <label htmlFor="Title"> Input a Title
-                <input name="Title" onChange={(e) => setTitle(e.target.value)} type="text" />
+                <input name="Title" onChange={(e) => setTitle(e.target.value)} type="text" required={true}/>
             </label>
              {/*Preview the image being uploaded*/}
             {coverImg && (
@@ -67,7 +74,7 @@ export function NewQuizFront() {
                 <input name="Cover-img" type="file" accept="image/*" onChange={(e) => setCoverImg(e.target.files[0])}/>
             </label>
             <label htmlFor="Description">Add a description
-                <textarea name="Description" onChange={(e) => setDescription(e.target.value)}></textarea>
+                <textarea name="Description" onChange={(e) => setDescription(e.target.value)} required={true}></textarea>
             </label>            
             <label htmlFor="feedback"> When will participant feedback be given?
                 <select name="feedback" onChange={(e) => setFeedback(e.target.value)}>
@@ -78,7 +85,7 @@ export function NewQuizFront() {
             <input type="submit"/>
             {error && (<p>{error}</p>)}
         </form>
-        
+        </div>
         </>
 
     )
