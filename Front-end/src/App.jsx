@@ -1,21 +1,32 @@
+/* import { useState } from 'react' */
+import { Route, Routes, BrowserRouter } from 'react-router-dom';
+import Login from './authentication/Login'
+import Signup from './authentication/Signup'
+import './App.css'
+/* import ProtectedRoute from './authentication/ProtectedRoute'; */
 
-import {Route, Routes, BrowserRouter} from "react-router-dom";
 import { NewQuizFront } from './pages/NewQuizPage/NewQuizFront/NewQuizFront';
 import { NewQuizQuestion } from './pages/NewQuizPage/NewQuizQuestion/NewQuizQuestion';
 
 
 function App() {
 
+  /*   const [count, setCount] = useState(0) */
 
   return (
     <>
-      <BrowserRouter>
-        <Routes>
-            <Route path="/new-quiz" element={<NewQuizFront/>}/>
-            <Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/>   
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        {/*       <ProtectedRoute> */}
+        {/* <Route path="/dashboard" element={<Dashboard />}/> */}
+        {/*       </ProtectedRoute> */}        
+        <Route path="/new-quiz" element={<NewQuizFront/>}/>
+        <Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/>   
           
-        </Routes>
-      </BrowserRouter>
+      </Routes>
+    </BrowserRouter>
     </>
   )
 }

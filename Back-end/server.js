@@ -1,3 +1,5 @@
+import dotenv from 'dotenv';
+dotenv.config();
 import express from "express";
 import cors from 'cors';
 import dbConnect from "./db.js";
@@ -13,6 +15,7 @@ dotenv.config();
 //initialize app
 const app = express();
 const port = process.env.PORT || 4998;
+
 //enable json
 app.use(express.json());
 
@@ -24,12 +27,13 @@ const __dirname = path.dirname(__filename);
 dbConnect();
 
 //enableing cors for frontend dev port:
-app.use(cors( {
+app.use(cors({
     origin: ["http://localhost:5173"],
     credentials: true,
 }));
 app.options('*', cors());
 
+app.use('/api', router)
 
 app.get("/", (req, res) => {res.send("API is Live!")})
 
@@ -42,4 +46,4 @@ app.use("/api/v1/quiz", quizRoutes);
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 
-app.listen(port, () => {console.log(`Listening on Port: ${port}`)}); 
+app.listen(port, () => { console.log(`Listening on Port: ${port}`) }); 
