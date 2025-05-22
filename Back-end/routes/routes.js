@@ -7,6 +7,7 @@ import cookieParser from 'cookie-parser';
 import User from "../models/userSchema.js";
 import bcrypt from "bcrypt";
 import dotenv from 'dotenv';
+import { authenticateToken } from '../middleware/auth.js';
 dotenv.config();
 
 const router = express.Router();
@@ -73,6 +74,7 @@ router.post('/login', async (req, res) => {
     res.json({ accessToken });
 });
 
+
 router.post('/refresh', (req, res) => {
     const token = req.cookies.refreshToken;
     if (!token)
@@ -90,20 +92,6 @@ router.post('/refresh', (req, res) => {
         res.json({ accessToken: newAccessToken });
     });
 });
-
-function authenticateToken(req, res, next) {
-    const authHeader = req.headers['authorization'];
-    const token = authHeader?.split(' ')[1];
-    if (!token)
-        return res.sendStatus(401);
-
-    jwt.verify(token, ACCESS_TOKEN_SECRET, (err, payload) => {
-        if (err)
-            return res.sendStatus(403);
-        req.user = payload;
-        next();
-    });
-}
 
 router.get('/protected', authenticateToken, (req, res) => {
     res.json({ message: `Hello ${req.user.userId}, you are a ${req.user.role}` });
