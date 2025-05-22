@@ -3,10 +3,12 @@ import styles from "./newQuestion.module.scss";
 import { useState, useEffect } from "react";
 import StimuliInput from "./pagecomponents/StimuliInput/StimuliInput"
 import SelectCorrectAnswer from "./pagecomponents/SelectCorrectAnswer";
-
+import { useAuth } from "../../../hooks/useAuth";
+const apiUrl = import.meta.env.VITE_API_URL;
 export function NewQuizQuestion() {
-    const {quizId, index} = useParams();
     
+    const {quizId, index} = useParams();
+    const {accessToken} = useAuth();
     //states:
     //quiz elements
     const [questionType, setQuestionType] = useState("");
@@ -18,7 +20,10 @@ export function NewQuizQuestion() {
     //explainations:
     const [technical, setTechnical] = useState("");
     const [considerations, setConsiderations] = useState("");
+    
     const [required, setRequired] = useState(false);
+    const [error, setError] = useState("");
+
     
     useEffect(() => {
     if (questionType && questionText && correctAnswer && artifact1 && technical) {
@@ -28,13 +33,56 @@ export function NewQuizQuestion() {
     }
 }, [questionType, questionText, correctAnswer, artifact1, technical]);
 
-    //add technical explanation input
-    // add considerations input
+    
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        //array of artifacts
+        const artifacts = [artifact1];
+        //if questionType is selectai add second artifact to array:
+        if(questionType === "selectAi" && artifact2) {
+            artifacts.push(artifact2);
+        }
+        //question to quiz:
+        const payload = {
+            questionType: questionType,
+            questionText: questionText,
+            correctAnswer: correctAnswer,
+            artifacts: artifacts,
+            explaination: {
+                technical: technical,
+                considerations: considerations
+            }
+        }
+
+        try{
+            const response = await fetch(`${apiUrl}/api/v1/quiz/${quizId}/question/new`, {
+                method: "PATCH",
+                headers: {
+                    authorization: `Bearer ${accessToken}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            if(!response.ok) {
+                setError(data.error)
+                throw Error("failed to submit question.")
+            }
+
+            console.log(data)
+        }catch(err){
+            console.log(err);
+        }
+    }
+
+
     // add "add question" and "publish Quiz"
     return (
         <div className={styles.card}>
             <h2>Question {index}</h2>
-            <form>
+            <form onSubmit={handleSubmit}>
                 <label htmlFor="questionType"> Select question Type:
                     <select name="questionType"  value={questionType} onChange={(e) => setQuestionType(e.target.value)}>
                             <option value="" disabled>Select a question type</option>

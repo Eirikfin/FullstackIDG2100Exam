@@ -42,6 +42,36 @@ export const createQuiz = async (req, res) => {
         return res.status(201).json(quiz);
     }catch(err){
         console.log(err)
-        return res.status(500).json({message: err});
+        return res.status(500).json({message: err.message});
     }
 }
+
+export const addQuestion = async (req, res) => {
+    try{
+    
+    if(!req.user){
+            return res.status(403).json({message: "User not logged in"});
+        }
+    
+    const quiz = await Quiz.findById(req.params.id)
+    
+    if(!quiz){
+        return res.status(404).json({message: "Quiz was not found"});
+    }
+
+    if(req.user.userId !== quiz.researcherId && req.user.role !== "admin"){
+        return res.status(403).json({message: "can not edit someone elses quiz."});
+    }
+    
+    const {question} = req.body
+
+    quiz.questions.push(question);
+
+    await quiz.save();
+
+    return res.status(200).json({message: "Added Question!", quiz: quiz});
+
+    }catch(err){
+        return res.status(500).json({message: "Server Error", error: err.message});
+    }
+}   
