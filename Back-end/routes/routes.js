@@ -1,4 +1,6 @@
-import express from 'express';
+// Saved for reference 
+
+/* import express from 'express';
 import { authorizeRoles } from '../middleware/auth.js';
 import jwt from 'jsonwebtoken';
 import cookieParser from 'cookie-parser';
@@ -129,4 +131,4 @@ router.patch('/users/:id/promote', authenticateToken, authorizeRoles('admin'), a
     res.json(user);
 });
 
-export default router;
+export default router; */
