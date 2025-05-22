@@ -4,4 +4,28 @@
 .list {
     height: 100%;
     width: 20rem;
+    background-color: var(--bg-darker-color);
+    padding: 1rem 1.6rem;
+    list-style: none;
+}
+
+.item {
+    padding: 1rem 1.2rem;
+
+    &:hover {
+        background-color: var(--accent-color);
+        border-radius: 0.4rem;
+    }
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-color);
+    gap: 0.8rem;
+
+    // &:hover {
+    //     color: var(--white);
+    // }
 }

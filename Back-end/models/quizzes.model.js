@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 
-
 const quizSchema = mongoose.Schema({
     researcherId: {
         type: mongoose.Schema.Types.ObjectId,

@@ -1,5 +1,20 @@
 import Quiz from "../models/quizzes.model.js";
 
+// const template = async (req, res) => {
+//     try {
+
+//     } catch (err) {
+        
+//     }
+// }
+
+const getQuizzes = async (req, res) => {
+    try {
+
+    } catch (err) {
+
+    }
+}
 
 export const createQuiz = async (req, res) => {
     try{
@@ -42,3 +57,38 @@ export const createQuiz = async (req, res) => {
         return res.status(500).json({message: err});
     }
 }
+
+// count how many quizzes exists using `countDocuments()` method
+const countQuizzes = async (req, res) => {
+    try {
+        // calculate the date one week ago
+        const oneWeekAgo = new Date();
+        oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+
+        const counts = await Quiz.aggregate([
+            {
+              $facet: {
+                totalCount: [{ $count: "count" }],
+                lastWeekCount: [
+                  { $match: { createdAt: { $gte: oneWeekAgo } } },
+                  { $count: "count" }
+                ]
+              }
+            }
+          ]);
+          
+          const totalQuizzes = counts[0].totalCount[0]?.count || 0;
+          const quizzesLastWeek = counts[0].lastWeekCount[0]?.count || 0;
+          
+          return res.status(200).json({ totalQuizzes, quizzesLastWeek });          
+    } catch (err) {
+        console.log(err)
+        return res.status(500).json({message: err});
+    }
+}
+
+
+export const quizController = {
+    countQuizzes
+}
+

@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 
-
 export default async function dbConnect(){
     try{
         const db_url = process.env.MONGO_URI || "mongodb://localhost:27017/fullstackexam";

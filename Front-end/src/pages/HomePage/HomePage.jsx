@@ -1,8 +1,22 @@
-import HeroImage from '../../HeroImage';
+import { useEffect } from 'react';
+import { visitService } from '@/services';
+import HeroImage from './components/HeroImage';
 import styles from './HomePage.module.scss';
 import clsx from 'clsx';
 
 const HomePage = () => {
+  const trackVisit = async () => {
+    try {
+      await visitService.trackVisit();
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  useEffect(() => {
+    trackVisit();
+  }, [])
+
   return (
     <>
       <section className={styles.hero}>

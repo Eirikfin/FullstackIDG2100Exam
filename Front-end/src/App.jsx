@@ -1,9 +1,8 @@
-/* import { useState } from 'react' */
+/* import ProtectedRoute from './authentication/ProtectedRoute'; */
 import { Route, Routes, BrowserRouter } from 'react-router-dom';
 import Login from './authentication/Login'
 import Signup from './authentication/Signup'
 import './App.css'
-/* import ProtectedRoute from './authentication/ProtectedRoute'; */
 import Layout from './components/layouts/Layout';
 import * as Pages from './pages';
 import { NewQuizFront } from './pages/NewQuizPage/NewQuizFront/NewQuizFront';
@@ -11,9 +10,6 @@ import { NewQuizQuestion } from './pages/NewQuizPage/NewQuizQuestion/NewQuizQues
 
 
 function App() {
-
-  /*   const [count, setCount] = useState(0) */
-
   return (
     <>
       <BrowserRouter>

@@ -5,22 +5,26 @@
 
 :root {
     --bg-color: #{c.$white};
+    --bg-lighter-color: #{c.$gray-100};
     --bg-darker-color: #{c.$gray-200};
-    --text-color: #{c.$darkGray-500};
+    --text-color: #{c.$darkGray-400};
     --base-color: #{c.$blue};
     --accent-color: #{c.$purple};
-    --gray: #{c.$gray-300};
+    --gray: #{c.$gray-400};
     --white: #{c.$white};
+    --contrast-color: #{c.$black}; 
   }
   
 .dark-mode {
     --bg-color: #{c.$black};
+    --bg-lighter-color: #{c.$darkGray-400};
     --bg-darker-color: #{c.$darkGray-600};
     --text-color: #{c.$offWhite};
     --accent-color: #{c.$purple};
 
-    --gray: #{c.$gray-400};
+    --gray: #{c.$gray-300};
     --white: #{c.$offWhite};
+    --contrast-color: #{c.$white}; 
 }
 
 * {
@@ -79,10 +83,9 @@ button {
 
 .title {
     @include m.title();
+    margin-bottom: 0.8rem;
 
     &__h2 {
-        font-size: f.$font-lg;
-        color: var(--text-color);
         margin-bottom: 0.4rem;
     }
 

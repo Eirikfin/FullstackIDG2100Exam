@@ -1,3 +1,43 @@
+@use "@/styles/_variables.scss" as v;
+@use "@/styles/_fonts.scss" as f;
+
 .cont {
     display: flex;
+    height: v.$coverHeight;
+}
+
+.admin {
+    &__cont {
+        width: 100%;
+        margin: 2.4rem 3.6rem;
+    }
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    padding: 0.8rem 1.2rem;
+    background-color: var(--bg-darker-color);
+    border-radius: 0.6em;
+    background: linear-gradient(135deg, var(--bg-darker-color), var(--bg-lighter-color));
+    // #55: https://getcssscan.com/css-box-shadow-examples
+    // box-shadow: rgba(27, 31, 35, 0.04) 0px 1px 0px, rgba(255, 255, 255, 0.25) 0px 1px 0px inset;
+    
+    &__title {
+        font-weight: 400;
+        color: var(--gray);
+        margin-bottom: 0.4rem;
+    }
+}
+
+.cards {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0.8rem;
+}
+
+.stats {
+    font-size: f.$font-lg;
+    font-weight: f.$font-semi;
 }
