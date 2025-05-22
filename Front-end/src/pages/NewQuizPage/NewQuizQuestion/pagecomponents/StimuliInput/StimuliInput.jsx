@@ -1,13 +1,12 @@
 import { useState } from "react";
 import styles from './StimuliInput.module.scss'
-import { useAuth } from "../../hooks/useAuth";
-import { ArtifactRender } from "../ArtifactRender/ArtifactRender";
+import { useAuth } from "../../../../../hooks/useAuth";
+import { ArtifactRender } from "../../../../../components/ArtifactRender/ArtifactRender";
 const apiUrl = import.meta.env.VITE_API_URL;
 
-export default function StimuliInput({ type }) {
+export default function StimuliInput({ type, artifact1, artifact2, setArtifact1, setArtifact2 }) {
+  
   //states:
-  const [artifact1, SetArtifact1] = useState(null);
-  const [artifact2, SetArtifact2] = useState(null);
   const [error, setError] = useState("");
   
   //variables:
@@ -58,7 +57,7 @@ export default function StimuliInput({ type }) {
         <input
           name="artifact1"
           type="file"
-          onChange={(e) => uploadArtifact(e, SetArtifact1)}
+          onChange={(e) => uploadArtifact(e, setArtifact1)}
         />
         <label htmlFor="isAiGenerated">
           {" "}
@@ -76,10 +75,11 @@ export default function StimuliInput({ type }) {
               <input
           name="artifact1"
           type="file"
-          onChange={(e) => uploadArtifact(e, SetArtifact1)}
+          onChange={(e) => uploadArtifact(e, setArtifact1)}
         />
              {artifact1 && (
           <div>
+              <h3>Artifact 1</h3>
               <ArtifactRender artifact={artifact1}/>
           </div>
         )}
@@ -92,10 +92,11 @@ export default function StimuliInput({ type }) {
               <input
           name="artifact2"
           type="file"
-          onChange={(e) => uploadArtifact(e, SetArtifact2)}
+          onChange={(e) => uploadArtifact(e, setArtifact2)}
         />
                {artifact2 && (
           <div>
+              <h3>Artifact 2</h3>
               <ArtifactRender artifact={artifact2}/>
           </div>
         )}

@@ -10,6 +10,8 @@ import { NewQuizQuestion } from "./pages/NewQuizPage/NewQuizQuestion/NewQuizQues
 import AuthProvider from "./context/AuthProvider";
 import Layout from './components/layouts/Layout';
 import * as Pages from './pages';
+import HomePage from "./pages/HomePage/HomePage";
+import DashboardPage from "./pages/DashboardPage/DashboardPage";
 
 
 
@@ -21,6 +23,8 @@ function App() {
       <BrowserRouter>
         <AuthProvider>
           <Routes>
+            <Route path="/" element={<HomePage/>}/>
+            <Route path="/dashboard" element={<DashboardPage/>}/>
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
             {/*       <ProtectedRoute> */}
