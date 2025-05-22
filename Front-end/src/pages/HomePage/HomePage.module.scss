@@ -11,7 +11,6 @@
     radial-gradient(at 65% 90%, var(--accent-color), transparent 30%);
   background-blend-mode: overlay;
   filter: contrast(120%);
-  // border-bottom: 1px solid var(--text-color);
 
   &__headline, .highlight {
     font-weight: 400;

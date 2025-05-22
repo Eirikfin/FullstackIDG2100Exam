@@ -1,13 +1,11 @@
-/* import { useState } from 'react' */
 import { Route, Routes, BrowserRouter } from "react-router-dom";
 import Login from "./authentication/Login";
 import Signup from "./authentication/Signup";
 import "./App.css";
-/* import ProtectedRoute from './authentication/ProtectedRoute'; */
-
 import { NewQuizFront } from "./pages/NewQuizPage/NewQuizFront/NewQuizFront";
 import { NewQuizQuestion } from "./pages/NewQuizPage/NewQuizQuestion/NewQuizQuestion";
 import AuthProvider from "./context/AuthProvider";
+import './App.css'
 import Layout from './components/layouts/Layout';
 import * as Pages from './pages';
 import HomePage from "./pages/HomePage/HomePage";

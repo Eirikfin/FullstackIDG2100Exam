@@ -6,3 +6,9 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODJkY
   "role": "researcher",
   "researcherID": "R-2025-001"
 }
+
+###
+GET http://localhost:4998/api/v1/quiz/count
+
+###
+GET http://localhost:4998/api/v1/user

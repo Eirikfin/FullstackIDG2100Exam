@@ -7,10 +7,6 @@ const sessionValidator = [
         .isMongoId().withMessage("quizId must be a valid MongoId")
         .notEmpty().withMessage("quizId must not be empty"),
     
-    
-    
-    
-    
     //middleware checking for errors:
     validateRequest
 ]

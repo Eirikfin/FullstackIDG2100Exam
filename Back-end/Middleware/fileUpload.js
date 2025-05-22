@@ -1,6 +1,5 @@
 import multer from "multer";
 
-
 //imported from oblig 2: Eirik
 // Configure destination and filename
 const storage = multer.diskStorage({

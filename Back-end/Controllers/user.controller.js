@@ -12,3 +12,26 @@ export async function promoteUser(req, res) {
     );
     res.json(user);
 }
+
+// copied from Christine (Oblig 2)
+const getUsers = async (req, res) => {
+    try {
+        // find all users by id, but omit fields that would be a security risk
+        const users = await User.find().select('-email -hashedPassword');
+
+        if (users.length === 0) {
+            return res.status(404).json({ message: "Users not found." });
+        }
+        
+        return res.status(200).json({ message: 'Users found successfully.', users});
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({ message: "Error getting users. Please try again." });
+    }
+}
+
+const userController = {
+    getUsers
+}
+
+export default userController;
