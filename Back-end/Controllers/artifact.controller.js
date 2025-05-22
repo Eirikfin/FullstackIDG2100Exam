@@ -1,4 +1,4 @@
-import Artifact from "../models/artifacts.model";
+import Artifact from "../models/artifacts.model.js";
 
 export const addArtifact = async (req, res) => {
   try {
