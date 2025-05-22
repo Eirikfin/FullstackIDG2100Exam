@@ -1,7 +1,6 @@
 import { useState } from "react"
 import styles from "./quizfront.module.scss"
 import { useNavigate } from "react-router-dom";
-import { useContext } from "react";
 import { useAuth } from "../../../hooks/useAuth";
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -15,7 +14,7 @@ export function NewQuizFront() {
     const [feedback, setFeedback] = useState("");
 
     const navigate = useNavigate();
-    const {accessToken, setAccessToken, getAccessToken} = useAuth();
+    const {accessToken} = useAuth();
     //upload quiz-cover to api and reroute to creating questions
     const handleSubmit = async (e) => {
         e.preventDefault();
