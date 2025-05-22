@@ -6,6 +6,7 @@ const hash = promisify(bcrypt.hash);
 
 const userSchema = new mongoose.Schema({
     username: { type: String, unique: true, required: true },
+    email: { type: String, unique: true, required: true },
     password: String,
     role: {
         type: String,
@@ -13,10 +14,12 @@ const userSchema = new mongoose.Schema({
         default: 'visitor'
     },
     researcherID: {
-    type: String,
-    unique: true,
-    sparse: true
-}
+        type: String,
+        unique: true,
+        sparse: true
+    },
+    isVerified: { type: Boolean, default: false },
+    verificationToken: { type: String },
 });
 
 userSchema.pre('save', async function () {
