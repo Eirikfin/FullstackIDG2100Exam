@@ -11,5 +11,4 @@ const router = express.Router();
 router.post("/new", authenticateToken, uploadFile, NewQuizValidator, createQuiz);
 
 
-
 export default router;

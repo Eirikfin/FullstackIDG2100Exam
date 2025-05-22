@@ -12,14 +12,12 @@ import Layout from './components/layouts/Layout';
 import * as Pages from './pages';
 import HomePage from "./pages/HomePage/HomePage";
 import DashboardPage from "./pages/DashboardPage/DashboardPage";
+import VerifyEmail from "./authentication/Verification";
 
 
 
 function App() {
-  /*   const [count, setCount] = useState(0) */
-
   return (
-    <>
       <BrowserRouter>
         <AuthProvider>
           <Routes>
@@ -27,10 +25,10 @@ function App() {
             <Route path="/dashboard" element={<DashboardPage/>}/>
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/verify-email" element={<VerifyEmail />} />
             {/*       <ProtectedRoute> */}
             {/* <Route path="/dashboard" element={<Dashboard />}/> */}
             {/*       </ProtectedRoute> */}
-
             <Route path="/new-quiz" element={<NewQuizFront />} />
             <Route
               path="/new-quiz/:quizId/question/:index"
@@ -39,8 +37,6 @@ function App() {
           </Routes>
         </AuthProvider>
       </BrowserRouter>
-
-    </>
   );
 }
 
