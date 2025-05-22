@@ -10,23 +10,20 @@ import { NewQuizQuestion } from "./pages/NewQuizPage/NewQuizQuestion/NewQuizQues
 import AuthProvider from "./context/AuthProvider";
 import Layout from './components/layouts/Layout';
 import * as Pages from './pages';
-
+import VerifyEmail from "./authentication/Verification";
 
 
 function App() {
-  /*   const [count, setCount] = useState(0) */
-
   return (
-    <>
       <BrowserRouter>
         <AuthProvider>
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/verify-email" element={<VerifyEmail />} />
             {/*       <ProtectedRoute> */}
             {/* <Route path="/dashboard" element={<Dashboard />}/> */}
             {/*       </ProtectedRoute> */}
-
             <Route path="/new-quiz" element={<NewQuizFront />} />
             <Route
               path="/new-quiz/:quizId/question/:index"
@@ -35,8 +32,6 @@ function App() {
           </Routes>
         </AuthProvider>
       </BrowserRouter>
-
-    </>
   );
 }
 
