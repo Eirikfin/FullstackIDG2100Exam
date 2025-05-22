@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import styles from "./newQuestion.module.scss";
 import { useState } from "react";
-import StimuliInput from "../../../components/StimuliInput"
+import StimuliInput from "../../../components/StimuliInput/StimuliInput"
 
 export function NewQuizQuestion() {
     const {quizId, index} = useParams();

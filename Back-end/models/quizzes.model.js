@@ -5,7 +5,7 @@ const quizSchema = mongoose.Schema({
     researcherId: {
         type: mongoose.Schema.Types.ObjectId,
         required: true,
-        ref: 'Researchers'
+        ref: 'User'
     },
     //quiz coverpage / card display: 
    
