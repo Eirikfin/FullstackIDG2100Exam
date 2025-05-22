@@ -8,6 +8,7 @@ import cookieParser from 'cookie-parser';
 import quizRoutes from './routes/quiz.routes.js';
 import authRoutes from './routes/auth.routes.js';
 import userRoutes from './routes/user.routes.js';
+import artifactRoutes from './Routes/artifact.routes.js';
 
 
 import dotenv from 'dotenv';
@@ -39,7 +40,10 @@ app.get("/", (req, res) => {res.send("API is Live!")})
 
 
 //routes:
+//routes for creating, getting quizzes etc:
 app.use("/api/v1/quiz", quizRoutes);
+//routes for artifacts:
+app.use("/api/v1/artifact", artifactRoutes);
 //protected, login, signup etc:
 app.use("/api/v1/auth", authRoutes);
 // user management (currently promoting user authorization level), admin only:
