@@ -1,3 +1,40 @@
+@use '../../../styles/main.scss';
+@use '../../../styles/colors';
+
 .card{
     border: solid red 1px;
+    margin: 0 auto;
+    max-width: 80%;
+
+    input, label {
+        display: block;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    label{
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+}
+.container{
+    display: flex;
+    max-width: 100%;
+}
+
+.buttons{
+    display: flex;
+    gap: 4rem;
+    justify-self: center;
+    margin: 50px;
+    
+    button {
+        background-color: colors.$purple;
+        color: white;
+        justify-self: center;
+        width: 250px;
+        height: 50px;
+        border-radius: 20px;
+        max-width: 80%;
+    }
 }

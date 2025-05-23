@@ -1,0 +1,17 @@
+.container{
+    border: solid purple 3px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    
+    div{
+        width: 50%;
+        margin: 30px auto;
+
+        input{
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+    }
+    
+}

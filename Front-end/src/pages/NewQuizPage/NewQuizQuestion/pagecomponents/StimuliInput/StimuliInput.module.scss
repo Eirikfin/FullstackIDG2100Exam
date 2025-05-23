@@ -1,4 +1,12 @@
 .container{
     display: flex;
-    background-color: yellow;
+    justify-content: center;
+    width: 100%;
+    
+    .Artifact1, .Artifact2{
+       
+        border: solid green 2px;
+        width: 50%;
+        min-width: 50%;
+    }
 }
