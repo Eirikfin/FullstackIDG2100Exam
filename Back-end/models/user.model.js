@@ -13,6 +13,9 @@ const userSchema = new mongoose.Schema({
         enum: ['visitor', 'researcher', 'admin'],
         default: 'visitor'
     },
+    title: { type: String },
+    profilePicFilename: { type: String, default: "/uploads/temp_profile.jpg" },
+    description: { type: String },
     researcherID: {
         type: String,
         unique: true,

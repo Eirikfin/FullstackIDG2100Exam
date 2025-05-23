@@ -2,3 +2,6 @@ export { default as Signup } from './AuthPages/Signup';
 export { default as Login } from './AuthPages/Login';
 export { default as Home } from './HomePage/HomePage';
 export { default as Admin } from './AdminPage/AdminPage';
+export { default as ResearchersPage } from './ResearcherPage/ResearcherPage.jsx';
+export { default as ResearcherProfile } from './ResearcherPage/ResearcherProfile.jsx';
+export { default as ListQuizzes } from './ListQuizzes/ListQuizzes.jsx';
