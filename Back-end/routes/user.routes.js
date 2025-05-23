@@ -1,7 +1,7 @@
 import express from 'express';
 import { promoteUser } from "../controllers/user.controller.js";
 import { authorizeRoles, authenticateToken } from "../middleware/auth.js";
-import userController from "../Controllers/user.controller.js"
+import userController from "../controllers/user.controller.js"
 
 const router = express.Router();
 

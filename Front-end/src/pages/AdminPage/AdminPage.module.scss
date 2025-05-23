@@ -1,17 +1,4 @@
-@use "@/styles/_variables.scss" as v;
 @use "@/styles/_fonts.scss" as f;
-
-.cont {
-    display: flex;
-    height: v.$coverHeight;
-}
-
-.admin {
-    &__cont {
-        width: 100%;
-        margin: 2.4rem 3.6rem;
-    }
-}
 
 .card {
     display: flex;

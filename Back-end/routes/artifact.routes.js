@@ -1,7 +1,7 @@
 import express from "express";
 import { authenticateToken } from "../middleware/auth.js";
-import { uploadFile } from "../Middleware/fileUpload.js";
-import { addArtifact } from "../Controllers/artifact.controller.js";
+import { uploadFile } from "../middleware/fileUpload.js";
+import { addArtifact } from "../controllers/artifact.controller.js";
 
 const router = express.Router();
 

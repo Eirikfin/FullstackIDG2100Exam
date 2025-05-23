@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
-import User from '../models/userSchema.js';
+import User from '../models/user.model.js';
 import crypto from 'crypto';
 import { sendVerificationEmail } from '../services/mailService.js';
 import dotenv from 'dotenv';

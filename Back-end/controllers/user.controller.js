@@ -1,4 +1,4 @@
-import User from "../models/userSchema.js";
+import User from "../models/user.model.js";
 
 export async function promoteUser(req, res) {
     const { role, researcherID } = req.body;

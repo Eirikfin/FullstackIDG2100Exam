@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
+import { jwtDecode } from "jwt-decode";
 import { AuthContext } from "./AuthContext";
 
 export default function AuthProvider({ children }) {
-    const [accessToken, setAccessToken] = useState();
+    const [accessToken, setAccessToken] = useState(null);
+    const [user, setUser] = useState(null);
+
     const getAccessToken = () => accessToken;
 
     useEffect(() => {
@@ -15,6 +18,9 @@ export default function AuthProvider({ children }) {
                 if (res.ok) {
                     const data = await res.json();
                     setAccessToken(data.accessToken);
+                    const decoded = jwtDecode(data.accessToken);
+                    setUser(decoded);
+                    console.log(decoded);
                 }
             } catch (err) {
                 console.error("Error fetching refresh token:", err);
@@ -24,7 +30,7 @@ export default function AuthProvider({ children }) {
     }, []);
 
     return (
-        <AuthContext.Provider value={{ accessToken, setAccessToken, getAccessToken }}>
+        <AuthContext.Provider value={{ accessToken, setAccessToken, getAccessToken, user }}>
             {children}
         </AuthContext.Provider>
     );

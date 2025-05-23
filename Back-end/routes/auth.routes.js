@@ -1,6 +1,6 @@
 import express from 'express';
 import { signup, login, refresh, verifyEmail } from '../controllers/auth.controller.js';
-import { signupValidator } from '../Validators/signup.validator.js';
+import { signupValidator } from '../validators/signup.validator.js';
 import rateLimiter from '../middleware/rateLimit.js';
 
 const router = express.Router();

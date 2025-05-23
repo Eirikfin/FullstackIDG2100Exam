@@ -1,40 +1,37 @@
 import { Route, Routes, BrowserRouter } from "react-router-dom";
-import Login from "./authentication/Login";
-import Signup from "./authentication/Signup";
-import "./App.css";
+import BaseLayout from "./components/layouts/Layout";
+import * as Pages from "./pages";
 import { NewQuizFront } from "./pages/NewQuizPage/NewQuizFront/NewQuizFront";
 import { NewQuizQuestion } from "./pages/NewQuizPage/NewQuizQuestion/NewQuizQuestion";
 import AuthProvider from "./context/AuthProvider";
-import './App.css'
-import Layout from './components/layouts/Layout';
-import * as Pages from './pages';
-import HomePage from "./pages/HomePage/HomePage";
-import DashboardPage from "./pages/DashboardPage/DashboardPage";
-import VerifyEmail from "./authentication/Verification";
-
-
+import VerifyEmail from "./pages/AuthPages/Verification";
+import DashboardWrapper from "./pages/DashboardWrapper";
 
 function App() {
   return (
-      <BrowserRouter>
-        <AuthProvider>
-          <Routes>
-            <Route path="/" element={<HomePage/>}/>
-            <Route path="/dashboard" element={<DashboardPage/>}/>
-            <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
-            <Route path="/verify-email" element={<VerifyEmail />} />
-            {/*       <ProtectedRoute> */}
-            {/* <Route path="/dashboard" element={<Dashboard />}/> */}
-            {/*       </ProtectedRoute> */}
-            <Route path="/new-quiz" element={<NewQuizFront />} />
-            <Route
-              path="/new-quiz/:quizId/question/:index"
-              element={<NewQuizQuestion />}
-            />
-          </Routes>
-        </AuthProvider>
-      </BrowserRouter>
+    <BrowserRouter>
+		<AuthProvider>
+			<Routes>
+				<Route path="/" element={<BaseLayout />}>
+					<Route index element={<Pages.Home />} />
+				</Route>
+
+				<Route path="/dashboard" element={<DashboardWrapper />} />
+
+				<Route path="/login" element={<Pages.Login />} />
+				<Route path="/signup" element={<Pages.Signup />} />
+				<Route path="/verify-email" element={<VerifyEmail />} />
+				{/*       <ProtectedRoute> */}
+				{/* <Route path="/dashboard" element={<Dashboard />}/> */}
+				{/*       </ProtectedRoute> */}
+				<Route path="/new-quiz" element={<NewQuizFront />} />
+				<Route
+					path="/new-quiz/:quizId/question/:index"
+					element={<NewQuizQuestion />}
+				/>
+			</Routes>
+		</AuthProvider>
+    </BrowserRouter>
   );
 }
 

@@ -14,18 +14,6 @@
     border-bottom: var(--bg-darker-color) 1px solid;
 }
 
-.logo {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.2rem;
-    text-decoration: none;
-    font-weight: f.$font-semi;
-    font-size: f.$font-lg;
-    color: var(--text-color);
-    font-family: f.$orbitron;
-}
-
 .menu {
 
     display: flex;

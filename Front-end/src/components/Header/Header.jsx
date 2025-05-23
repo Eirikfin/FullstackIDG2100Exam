@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Logo from '../Logo/Logo';
 import NavMenu from '../NavMenu/NavMenu';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
@@ -9,10 +9,7 @@ const Header = ({ variant }) => {
   
   return (
     <header className={styles.cont}>
-      <Link to="/" className={styles.logo}>
-        {/* <Logo /> */}
-        Perceptix
-      </Link>
+      <Logo />
         {variant !== "quiz" && (
           <div className={styles.menu}>
             <NavMenu />

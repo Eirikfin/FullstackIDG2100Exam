@@ -1,5 +1,5 @@
 import express from 'express';
-import visitController from "../Controllers/visit.controller.js"
+import visitController from "../controllers/visit.controller.js"
 
 const router = express.Router();
 

@@ -1,8 +1,8 @@
 import express from "express"
-import NewQuizValidator from "../Validators/newQuiz.validator.js"
-import newQuestionValidator from "../Validators/newQuestion.validator.js"
-import { uploadFile } from "../Middleware/fileUpload.js"
-import { addQuestion, createQuiz } from "../Controllers/quiz.controllers.js"
+import NewQuizValidator from "../validators/newQuiz.validator.js"
+import newQuestionValidator from "../validators/newQuestion.validator.js"
+import { uploadFile } from "../middleware/fileUpload.js"
+import { addQuestion, createQuiz, quizController } from "../controllers/quiz.controllers.js"
 import { authenticateToken } from "../middleware/auth.js"
 
 

@@ -1,5 +1,5 @@
 import { body, validationResult } from 'express-validator';
-import validateRequest from '../Middleware/validateRequest.js';
+import validateRequest from '../middleware/validateRequest.js';
 
 const researcherValidator = [
     body("name")
