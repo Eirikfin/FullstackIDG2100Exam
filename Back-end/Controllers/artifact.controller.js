@@ -91,7 +91,7 @@ export const getAllArtifacts = async (req, res) => {
 
       const query = {};
       if(mediaType) {
-        query.mediaType = mediaType;
+        query["artifact.mediaType"] = mediaType;
       }
 
       const artifacts = await Artifact.find(query).skip((page - 1) * limit).limit(limit)
