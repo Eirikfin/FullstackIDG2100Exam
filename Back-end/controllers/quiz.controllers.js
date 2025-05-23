@@ -73,8 +73,8 @@ export const addQuestion = async (req, res) => {
     if(!quiz){
         return res.status(404).json({message: "Quiz was not found"});
     }
-
-    if(req.user.userId !== quiz.researcherId && req.user.role !== "admin"){
+    console.log(quiz);
+    if(req.user.userId != quiz.researcherId){
         return res.status(403).json({message: "can not edit someone elses quiz."});
     }
     

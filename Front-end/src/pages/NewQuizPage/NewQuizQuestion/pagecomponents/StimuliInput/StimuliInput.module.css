@@ -1,4 +1,10 @@
 .container {
   display: flex;
-  background-color: yellow;
+  justify-content: center;
+  width: 100%;
+}
+.container .Artifact1, .container .Artifact2 {
+  border: solid green 2px;
+  width: 50%;
+  min-width: 50%;
 }/*# sourceMappingURL=StimuliInput.module.css.map */
