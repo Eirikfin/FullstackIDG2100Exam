@@ -7,12 +7,27 @@ import Quiz from "../models/quizzes.model.js";
         
 //     }
 // }
-
+//get all quizzes from researcher?
 const getQuizzes = async (req, res) => {
     try {
 
     } catch (err) {
 
+    }
+}
+
+//get a quiz from id:
+export const getQuiz = async (req, res) => {
+    try{
+        const quiz = await Quiz.findById(req.params.id);
+
+        if(!quiz) {
+            return res.status(404).json({ message: "Quiz was not found" })
+        }
+
+        return res.status(200).json(quiz)
+    }catch(err){
+        return res.status(500).json({ message: "Server error", error: err.message});
     }
 }
 
