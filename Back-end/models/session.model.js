@@ -8,8 +8,8 @@ const sessionSchema = mongoose.Schema({
         ref: "Quizzes"
     },
     // when they started and ended the quiz
-    startTime: {type: Date},
-    endTime: {type: Date},
+    startTime: {type: Number},
+    endTime: {type: Number},
 
     //state of session
     status: {

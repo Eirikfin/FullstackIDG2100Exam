@@ -6,4 +6,4 @@ import visitRoutes from './visit.routes.js';
 import sessionRoutes from './session.routes.js';
 import researcherRoutes from './researcher.routes.js';
 
-export { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes, researcherRoutes, sessionRoutes };
+export { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes, sessionRoutes, researcherRoutes  };
