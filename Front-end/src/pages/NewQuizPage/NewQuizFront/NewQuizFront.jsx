@@ -11,7 +11,7 @@ export function NewQuizFront() {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [coverImg, setCoverImg] = useState(null);
-    const [feedback, setFeedback] = useState("");
+    const [feedback, setFeedback] = useState("afterQuestion");
 
     const navigate = useNavigate();
     const {accessToken} = useAuth();

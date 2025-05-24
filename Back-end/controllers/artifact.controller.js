@@ -11,7 +11,7 @@ export const addArtifact = async (req, res) => {
       return res.status(400).json({ message: "No file was uploaded" });
     }
 
-    const { filename, path, mimetype } = req.file;
+    const {originalname, filename, path, mimetype } = req.file;
 
     // Determine media type gotten from Webproject: Eirik
     let mediaType;
@@ -28,7 +28,7 @@ export const addArtifact = async (req, res) => {
     const payload = {
       userId: req.user.userId,
       artifact: {
-        name: filename,
+        name: originalname,
         path: path,
         mediaType: mediaType,
       },
@@ -38,6 +38,76 @@ export const addArtifact = async (req, res) => {
 
     return res.status(201).json(newArtifact);
   } catch (err) {
-    return res.status(500).json({ message: "Server error", error: err});
+    return res.status(500).json({ message: "Server error", error: err });
   }
 };
+
+export const deleteArtifact = async (req, res) => {
+  try {
+    const artifact = await Artifact.findById(req.params.id);
+
+    if (!artifact) {
+      return res.status(404).json({ message: "Artifact not found" });
+    }
+    //check if user is the owner of artifact:
+    if (req.user.userId != artifact.researcherId.toString()) {
+      return res
+        .status(403)
+        .json({ message: "Can't delete another researcher's artifact" });
+    }
+
+    //delete it from db:
+    await Artifact.findByIdAndDelete(req.params.id);
+
+    return res.status(200).json({ message: "Artifact deleted" });
+  } catch (err) {
+    return res
+      .status(500)
+      .json({ message: "Server Error", error: err.message });
+  }
+};
+
+//return a single artifact with Id:
+export const getArtifact = async (req, res) => {
+  try {
+    const artifact = Artifact.findById(req.params.id);
+
+    if(!artifact) {
+      return res.status(404).json({ message: "Artifact not found" })
+    }
+
+    return res.status(200).json(artifact)
+  }catch(err){
+    return res.status(500).json({ message: "Server Error", error: err.message});
+  }
+} 
+
+//find all artifacts with pagination and queries:
+export const getAllArtifacts = async (req, res) => {
+  try{
+      const page = parseInt(req.query.page) || 1;
+      const limit = parseInt(req.query.limit) || 8;
+      const mediaType = req.query.mediaType;
+
+      const query = {};
+      if(mediaType) {
+        query["artifact.mediaType"] = mediaType;
+      }
+
+      const artifacts = await Artifact.find(query).skip((page - 1) * limit).limit(limit)
+
+      const totalArtifacts = await Artifact.countDocuments(query);
+
+      return res.status(200).json({
+        artifacts, 
+        page, 
+        limit, 
+        totalPages: Math.ceil(totalArtifacts / limit),
+        totalArtifacts
+      });
+
+
+  }catch(err){
+    return res.status(500).json({ message: "Server Error", error: err.message });
+  }
+}

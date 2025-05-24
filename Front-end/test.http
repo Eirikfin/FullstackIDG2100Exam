@@ -25,3 +25,7 @@ Content-Type: application/json
   "feedback": "afterQuiz",
   "published": true
 }
+
+###
+DELETE http://localhost:4998/api/v1/auth/logout
+

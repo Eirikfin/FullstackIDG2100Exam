@@ -1,11 +1,14 @@
 @use '@/styles/_colors.scss' as c;
 @use '@/styles/_fonts.scss' as f;
 
-.list {
-    height: 100%;
+.aside {
+    min-height: 100%;
     width: 20rem;
     background-color: var(--bg-darker-color);
-    padding: 1rem 1.6rem;
+    padding: 0 1.6rem;
+}
+
+.list {
     list-style: none;
 }
 
@@ -24,8 +27,11 @@
     text-decoration: none;
     color: var(--text-color);
     gap: 0.8rem;
+}
 
-    // &:hover {
-    //     color: var(--white);
-    // }
+.logo {
+    display: flex; 
+    justify-content: flex-start;
+    height: 3.6rem;
+    padding-bottom: 1px;
 }
