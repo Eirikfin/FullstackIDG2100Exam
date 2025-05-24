@@ -19,6 +19,7 @@ export default function StimuliInput({
   //states:
   const [error, setError] = useState("");
   const [artifactWindow, setArtifactWindow] = useState(false);
+  const [selectingArtifactSlot, setSelectingArtifactSlot] = useState(null);
   //variables:
   const { accessToken } = useAuth();
 
@@ -51,9 +52,10 @@ export default function StimuliInput({
     }
   };
 
-  const toggleArtifacts = () => {
+  const toggleArtifacts = (slot) => {
+    setSelectingArtifactSlot(slot);
     setArtifactWindow(true);
-  }
+  };
 
   //use radio buttons select correct answer for selectAi
   // drop down select for single artifact?
@@ -61,9 +63,20 @@ export default function StimuliInput({
     return (
       <div>
         <p>Upload artifact</p>
-        <button onClick={toggleArtifacts} type="button">Choose previous artifact</button>
-        {artifactWindow && <SelectPreviousArtifact/>}
-        
+        <button onClick={() => toggleArtifacts("artifact1")} type="button">
+          Choose previous artifact
+        </button>
+        {artifactWindow && (
+          <SelectPreviousArtifact
+            setArtifact={
+              selectingArtifactSlot === "artifact1"
+                ? setArtifact1
+                : setArtifact2
+            }
+            setArtifactWindow={setArtifactWindow}
+          />
+        )}
+
         {artifact1 && (
           <div>
             <ArtifactRender artifact={artifact1} />
@@ -92,6 +105,19 @@ export default function StimuliInput({
         <p>Upload artifacts</p>
         <div className={styles.container}>
           <div className={styles.Artifact1}>
+            <button onClick={() => toggleArtifacts("artifact1")} type="button">
+              Choose previous artifact
+            </button>
+            {artifactWindow && (
+              <SelectPreviousArtifact
+                setArtifact={
+                  selectingArtifactSlot === "artifact1"
+                    ? setArtifact1
+                    : setArtifact2
+                }
+                setArtifactWindow={setArtifactWindow}
+              />
+            )}
             <input
               name="artifact1"
               type="file"
@@ -115,6 +141,19 @@ export default function StimuliInput({
             </label>
           </div>
           <div className={styles.Artifact2}>
+            <button onClick={() => toggleArtifacts("artifact2")} type="button">
+              Choose previous artifact
+            </button>
+            {artifactWindow && (
+              <SelectPreviousArtifact
+                setArtifact={
+                  selectingArtifactSlot === "artifact1"
+                    ? setArtifact1
+                    : setArtifact2
+                }
+                setArtifactWindow={setArtifactWindow}
+              />
+            )}
             <input
               name="artifact2"
               type="file"
