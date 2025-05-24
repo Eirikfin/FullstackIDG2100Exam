@@ -5,6 +5,9 @@
     border: solid red 1px;
     margin: 0 auto;
     max-width: 80%;
+    p {
+        text-align: center;
+    }
 
     input, label {
         display: block;
@@ -36,5 +39,8 @@
         height: 50px;
         border-radius: 20px;
         max-width: 80%;
+    }
+    button:hover{
+        background-color: colors.$bluePurple-500;
     }
 }

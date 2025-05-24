@@ -3,14 +3,14 @@ import BaseLayout from "./components/layouts/Layout";
 import * as Pages from "./pages";
 import { NewQuizFront } from "./pages/NewQuizPage/NewQuizFront/NewQuizFront";
 import { NewQuizQuestion } from "./pages/NewQuizPage/NewQuizQuestion/NewQuizQuestion";
-import AuthProvider from "./context/AuthProvider";
 import VerifyEmail from "./pages/AuthPages/Verification";
 import DashboardWrapper from "./pages/DashboardWrapper";
+import { SelectPreviousArtifact } from "./pages/NewQuizPage/NewQuizQuestion/pagecomponents/selectPreviousArtifact/SelectPreviousArtifact";
 
 function App() {
   return (
     <BrowserRouter>
-		<AuthProvider>
+
 			<Routes>
 				<Route path="/" element={<BaseLayout />}>
 					<Route index element={<Pages.Home />} />
@@ -25,12 +25,10 @@ function App() {
 				{/* <Route path="/dashboard" element={<Dashboard />}/> */}
 				{/*       </ProtectedRoute> */}
 				<Route path="/new-quiz" element={<NewQuizFront />} />
-				<Route
-					path="/new-quiz/:quizId/question/:index"
-					element={<NewQuizQuestion />}
-				/>
+				<Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/>
+        <Route path="/test" element={<SelectPreviousArtifact/>}/>
 			</Routes>
-		</AuthProvider>
+	
     </BrowserRouter>
   );
 }

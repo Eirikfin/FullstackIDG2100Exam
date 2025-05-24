@@ -1,0 +1,21 @@
+.container{
+    position: absolute;
+     top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    max-width: 60%;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: center;
+
+    border: solid gray 5px;
+    
+    .cell{
+        width: 20%;
+        height: 200px;
+        align-items: end;
+        justify-content: center;
+    }
+}
