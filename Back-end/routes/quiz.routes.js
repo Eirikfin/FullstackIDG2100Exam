@@ -5,7 +5,6 @@ import { uploadFile } from "../middleware/fileUpload.js"
 import { addQuestion, createQuiz, quizController } from "../controllers/quiz.controllers.js"
 import { authenticateToken } from "../middleware/auth.js"
 
-
 const router = express.Router();
 
 // router.get('/', quizController.getQuizzes);

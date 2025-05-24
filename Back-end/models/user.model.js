@@ -19,6 +19,7 @@ const userSchema = new mongoose.Schema({
         sparse: true
     },
     isVerified: { type: Boolean, default: false },
+    isBanned: { type: Boolean, default: false },
     verificationToken: { type: String },
 });
 

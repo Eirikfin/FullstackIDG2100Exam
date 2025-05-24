@@ -1,40 +1,86 @@
 import User from "../models/user.model.js";
+import asyncHandler from "../utils/asyncHandler.js";
 
+// promote user to either 'researcher' or 'admin'
 export async function promoteUser(req, res) {
-    const { role, researcherID } = req.body;
+    const { role } = req.body;
+
     if (role !== 'researcher' && role !== 'admin') {
         return res.status(400).json({ message: "Invalid role" });
     }
+
     const user = await User.findByIdAndUpdate(
         req.params.id,
-        { role, researcherID: role === 'researcher' ? researcherID : undefined },
+        { role },
         { new: true }
     );
-    res.json(user);
+
+    return res.json(user);
 }
+
+const banUser = asyncHandler(async (req, res) => {
+    const { banned } = req.body;
+
+    // find target account to ban
+    const target = await User.findById(req.params.id);
+    if (!target) return res.sendStatus(404);
+  
+    console.log(target);
+    // prevent banning other admins
+    if (target.role === 'admin') {
+      return res.status(403).json({ message: "Cannot ban admin accounts" });
+    }
+  
+    // return early if it is already the correct state
+    if (target.isBanned === banned) {
+        return res.status(400).json({
+          message: banned
+            ? "User is already banned."
+            : "User is not currently banned."
+        });
+    }
+
+    // set `isBanned` to the boolean sent with the request body
+    target.isBanned = banned;
+    await target.save();
+    return res.status(200).json({ data: target });
+});
 
 // copied from Christine (Oblig 2)
-const getUsers = async (_, res) => {
-    try {
-        // find all users by id, but omit 'admin' accounts, non-verfied accounts and fields that would be a security risk
-        const users = await User.find({
-            role: { $ne: 'admin' },
-            isVerified: true
-        }).select('-password');
+const getUsers = asyncHandler(async (req, res) => {
+    // find all users by id, but omit non-verfied accounts and fields that would be a security risk
+    const users = await User.find({
+        // role: { $ne: 'admin' },
+        isVerified: true
+    }).select('-password');
 
-        if (users.length === 0) {
-            return res.status(404).json({ message: "Users not found." });
-        }
-        
-        return res.status(200).json({ data: users });
-    } catch (err) {
-        console.error(err);
-        return res.status(500).json({ message: "Error getting users. Please try again." });
+    if (users.length === 0) {
+        return res.status(404).json({ message: "Users not found." });
     }
-}
+    
+    return res.status(200).json({ data: users });
+});
+
+const deleteUser = asyncHandler(async (req, res) => {
+    const target = await User.findById(req.params.id);
+    if (!target) return res.sendStatus(404);
+  
+    // prevent deleting fellow admins
+    if (target.role === 'admin') {
+        return res.status(403).json({ message: "Cannot delete admin accounts" });
+    }
+  
+    // delete account
+    await target.deleteOne();   
+    
+    // respond with no body
+    res.status(204).end();
+});
 
 const userController = {
-    getUsers
+    banUser,
+    getUsers,
+    deleteUser
 }
 
 export default userController;
