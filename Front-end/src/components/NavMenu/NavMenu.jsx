@@ -11,13 +11,13 @@ const NavMenu = () => {
         { label: 'Home', to: '/' },
         { label: 'Quizzes', to: '/quizzes' },
         { label: 'Contributors', to: '/contributors' },
-        { label: 'For Researchers', to: '/researchers' }
+        { label: 'For Researchers', to: '/dashboard' }
     ];
 
     return (
         <ul className={styles.list}>
-            { navItemsArr.map((item) => <li key={item.label} className={clsx(styles.item, {[styles.item__focus]: item.label === 'For Educators'})}>
-                    <Link to={item.to} className={clsx(styles.link, {[styles.link__active]: location.pathname === item.to})}>
+            { navItemsArr.map((item) => <li key={item.label} className={clsx(styles.item, {[styles.item__active]: location.pathname === item.to})}>
+                    <Link to={item.to} className={styles.link}>
                         {item.label}
                     </Link>
             </li>)}
