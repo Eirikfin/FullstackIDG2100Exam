@@ -28,8 +28,10 @@ function App() {
 				<Route path="/signup" element={<Pages.Signup />} />
         <Route path="/contributors" element={<Pages.ResearchersPage />} />
 				<Route path="/verify-email" element={<VerifyEmail />} />
-				<Route path="/new-quiz" element={<NewQuizFront />} />
+        <Route element={<BaseLayout />}>
+        <Route path="/new-quiz" element={<NewQuizFront/>} />
 				<Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/>
+        </Route>
         <Route path="/test" element={<SelectPreviousArtifact/>}/>
         <Route path="/researcher/:id" element={<Pages.ResearcherProfile />} />
 				<Route path="/quizzes" element={<Pages.ListQuizzes />} />

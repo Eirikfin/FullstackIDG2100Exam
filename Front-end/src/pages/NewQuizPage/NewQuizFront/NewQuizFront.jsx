@@ -1,5 +1,5 @@
-import { useState } from "react"
-import styles from "./quizfront.module.scss"
+import { useState, useRef } from "react"
+import styles from "./quizfront.module.scss";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../hooks/useAuth";
 const apiUrl = import.meta.env.VITE_API_URL;
@@ -12,6 +12,8 @@ export function NewQuizFront() {
     const [description, setDescription] = useState("");
     const [coverImg, setCoverImg] = useState(null);
     const [feedback, setFeedback] = useState("afterQuestion");
+
+    const inputCoverImg = useRef(null);
 
     const navigate = useNavigate();
     const {accessToken} = useAuth();
@@ -75,7 +77,13 @@ export function NewQuizFront() {
               </div>
             )}
             <label htmlFor="Cover-img"> Input a Cover Image:
-                <input name="Cover-img" type="file" accept="image/*" onChange={(e) => setCoverImg(e.target.files[0])}/>
+                <button onClick={() => inputCoverImg.current?.click()} type="button">Add cover image</button>
+                <input 
+                name="Cover-img" 
+                type="file" accept="image/*"
+                ref={inputCoverImg}
+                style={{display: "none"}} 
+                onChange={(e) => setCoverImg(e.target.files[0])}/>
             </label>
             <label htmlFor="Description">Add a description
                 <textarea name="Description" onChange={(e) => setDescription(e.target.value)} required={true}></textarea>
