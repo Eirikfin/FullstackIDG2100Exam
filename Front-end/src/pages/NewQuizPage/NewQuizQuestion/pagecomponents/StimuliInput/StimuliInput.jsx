@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import styles from "./StimuliInput.module.scss";
 import { useAuth } from "../../../../../hooks/useAuth";
 import { ArtifactRender } from "../../../../../components/ArtifactRender/ArtifactRender";
@@ -19,6 +19,13 @@ export default function StimuliInput({
   //states:
   const [error, setError] = useState("");
   const [artifactWindow, setArtifactWindow] = useState(false);
+  const [selectingArtifactSlot, setSelectingArtifactSlot] = useState(null);
+
+  //input refs
+  const fileInputRef1 = useRef(null); // for artifact1
+  const fileInputRef2 = useRef(null); // for artifact2
+  const fileInputRefIsAi = useRef(null); // for "isAi" single artifact mode
+
   //variables:
   const { accessToken } = useAuth();
 
@@ -51,19 +58,41 @@ export default function StimuliInput({
     }
   };
 
-  const toggleArtifacts = () => {
+  const toggleArtifacts = (slot) => {
+    setSelectingArtifactSlot(slot);
     setArtifactWindow(true);
+  };
+
+
+  const handleUploadClick = (slot) => {
+    if (slot === "artifact1") {
+    fileInputRef1.current?.click();
+  } else if (slot === "artifact2") {
+    fileInputRef2.current?.click();
+  } else if (slot === "isAi") {
+    fileInputRefIsAi.current?.click();
+  }
   }
 
-  //use radio buttons select correct answer for selectAi
-  // drop down select for single artifact?
   if (type === "isAi")
     return (
       <div>
         <p>Upload artifact</p>
-        <button onClick={toggleArtifacts} type="button">Choose previous artifact</button>
-        {artifactWindow && <SelectPreviousArtifact/>}
-        
+        <button onClick={() => toggleArtifacts("artifact1")} type="button">
+          Choose previous artifact
+        </button>
+        <button type="button" onClick={() => handleUploadClick("isAi")}>Upload new Artifact</button>
+        {artifactWindow && (
+          <SelectPreviousArtifact
+            setArtifact={
+              selectingArtifactSlot === "artifact1"
+                ? setArtifact1
+                : setArtifact2
+            }
+            setArtifactWindow={setArtifactWindow}
+          />
+        )}
+
         {artifact1 && (
           <div>
             <ArtifactRender artifact={artifact1} />
@@ -71,6 +100,8 @@ export default function StimuliInput({
         )}
         <input
           name="artifact1"
+          ref={fileInputRefIsAi}
+          style={{display: "none"}}
           type="file"
           onChange={(e) => uploadArtifact(e, setArtifact1)}
         />
@@ -92,9 +123,25 @@ export default function StimuliInput({
         <p>Upload artifacts</p>
         <div className={styles.container}>
           <div className={styles.Artifact1}>
+            <button onClick={() => toggleArtifacts("artifact1")} type="button">
+              Choose previous artifact
+            </button>
+            <button type="button" onClick={() => handleUploadClick("artifact1")}>Upload new Artifact</button>
+            {artifactWindow && (
+              <SelectPreviousArtifact
+                setArtifact={
+                  selectingArtifactSlot === "artifact1"
+                    ? setArtifact1
+                    : setArtifact2
+                }
+                setArtifactWindow={setArtifactWindow}
+              />
+            )}
             <input
               name="artifact1"
               type="file"
+              ref={fileInputRef1}
+              style={{display: "none"}}
               onChange={(e) => uploadArtifact(e, setArtifact1)}
             />
             {artifact1 && (
@@ -115,9 +162,25 @@ export default function StimuliInput({
             </label>
           </div>
           <div className={styles.Artifact2}>
+            <button onClick={() => toggleArtifacts("artifact2")} type="button">
+              Choose previous artifact
+            </button>
+            <button type="button" onClick={() => handleUploadClick("artifact2")}>Upload new Artifact</button>
+            {artifactWindow && (
+              <SelectPreviousArtifact
+                setArtifact={
+                  selectingArtifactSlot === "artifact1"
+                    ? setArtifact1
+                    : setArtifact2
+                }
+                setArtifactWindow={setArtifactWindow}
+              />
+            )}
             <input
               name="artifact2"
               type="file"
+              ref={fileInputRef2}
+              style={{ display: "none"}}
               onChange={(e) => uploadArtifact(e, setArtifact2)}
             />
             {artifact2 && (

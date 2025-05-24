@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+/* import mongoose from "mongoose";
 
 const researcherSchema = new mongoose.Schema({
     name: {type: String},
@@ -15,4 +15,4 @@ const researcherSchema = new mongoose.Schema({
 
 const Researcher = mongoose.model("Researchers", researcherSchema);
 
-export default Researcher;
+export default Researcher; */

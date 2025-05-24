@@ -7,7 +7,6 @@ const quizSchema = mongoose.Schema({
         ref: 'User'
     },
     //quiz coverpage / card display: 
-   
     cover: {
         title: {
             type: String,
@@ -18,10 +17,11 @@ const quizSchema = mongoose.Schema({
             required: true
         },
         img: {
-            name: {type: String},
-            path: {type: String}
+            name: { type: String },
+            path: { type: String }
         }
     },
+    published: { type: Boolean, default: false },
     //will feedback be end of question or end of quiz?:
     feedback: {
         type: String,
@@ -33,7 +33,7 @@ const quizSchema = mongoose.Schema({
         //artifacts/stimuli tied to a Question.
         artifacts: [{
             name: { type: String },
-            path: { 
+            path: {
                 type: String,
                 required: true,
             },
@@ -42,7 +42,7 @@ const quizSchema = mongoose.Schema({
                 required: true,
                 enum: ['image', 'video', 'audio', 'text']
             },
-            aiGenerated: { 
+            aiGenerated: {
                 type: Boolean,
                 required: true
             },
@@ -60,7 +60,7 @@ const quizSchema = mongoose.Schema({
         },
         //answer alternatives
         Alternatives: [
-            {type: String}
+            { type: String }
         ],
         //correct answer
         correctAnswer: {
@@ -68,10 +68,10 @@ const quizSchema = mongoose.Schema({
             required: true
         },
         //explaination either after answer or end of quiz
-        explaination:{
-            technical: {type: String}, //why we can see if its aigenerated
-            considerations: {type: String} //implications 
-        }
+        explaination: {
+            technical: { type: String }, //why we can see if its aigenerated
+            considerations: { type: String } //implications 
+        },
     }],
 });
 
