@@ -27,8 +27,10 @@ function App() {
 				<Route path="/login" element={<Pages.Login />} />
 				<Route path="/signup" element={<Pages.Signup />} />
 				<Route path="/verify-email" element={<VerifyEmail />} />
-				<Route path="/new-quiz" element={<NewQuizFront />} />
+        <Route element={<BaseLayout />}>
+        <Route path="/new-quiz" element={<NewQuizFront/>} />
 				<Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/>
+        </Route>
         <Route path="/test" element={<SelectPreviousArtifact/>}/>
 			</Routes>
     </BrowserRouter>
