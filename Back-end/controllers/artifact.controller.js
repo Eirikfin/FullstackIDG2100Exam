@@ -11,7 +11,7 @@ export const addArtifact = async (req, res) => {
       return res.status(400).json({ message: "No file was uploaded" });
     }
 
-    const { filename, path, mimetype } = req.file;
+    const {originalname, filename, path, mimetype } = req.file;
 
     // Determine media type gotten from Webproject: Eirik
     let mediaType;
@@ -28,7 +28,7 @@ export const addArtifact = async (req, res) => {
     const payload = {
       userId: req.user.userId,
       artifact: {
-        name: filename,
+        name: originalname,
         path: path,
         mediaType: mediaType,
       },

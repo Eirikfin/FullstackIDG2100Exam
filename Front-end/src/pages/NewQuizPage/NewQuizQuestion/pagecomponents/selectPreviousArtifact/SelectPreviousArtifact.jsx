@@ -10,7 +10,7 @@ export function SelectPreviousArtifact() {
     useEffect(() => {
         const fetchData = async () => {
             try{
-            const response = await fetch(`${apiUrl}/api/v1/artifact/all?page=1`)
+            const response = await fetch(`${apiUrl}/api/v1/artifact/all?page=3`)
 
             const data = await response.json();
 
@@ -42,9 +42,9 @@ export function SelectPreviousArtifact() {
           {artifacts.map((item) => (
             
             <div className={styles.cell} key={item._id}>
-            
-              <p>{item.artifact.name}</p>
+        
               <ArtifactRender artifact={item.artifact}/>
+            <p>{item.artifact.name}</p>
             </div>
           ))}
         </div>
