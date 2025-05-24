@@ -5,7 +5,8 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import cookieParser from "cookie-parser";
 import dbConnect from "./utils/db.js";
-import { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes } from './routes/index.js';
+import { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes, researcherRoutes } from './routes/index.js';
+
 
 dotenv.config();
 
@@ -36,7 +37,7 @@ app.get("/", (req, res) => {res.send("API is Live!")})
 
 //routes:
 app.use("/api/v1/user", userRoutes);
-app.use("/api/v1/quiz", quizRoutes);
+app.use("/api/v1/quizzes", quizRoutes);
 
 //routes for artifacts:
 app.use("/api/v1/artifact", artifactRoutes);
@@ -46,6 +47,8 @@ app.use("/api/v1/auth", authRoutes);
 
 // user management (currently promoting user authorization level), admin only:
 app.use("/api/v1/visit", visitRoutes);
+
+app.use('/api/v1/researchers', researcherRoutes);
 
 // publicly accessible uploads folder? hmmm
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));

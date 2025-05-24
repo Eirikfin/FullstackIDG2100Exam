@@ -3,5 +3,6 @@ import userRoutes from './user.routes.js';
 import quizRoutes from './quiz.routes.js';
 import artifactRoutes from './artifact.routes.js';
 import visitRoutes from './visit.routes.js';
+import researcherRoutes from './researcher.routes.js';
 
-export { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes };
+export { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes, researcherRoutes };

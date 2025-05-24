@@ -12,6 +12,20 @@ GET http://localhost:4998/api/v1/quiz/count
 
 ###
 GET http://localhost:4998/api/v1/user
+###
+
+// make a test quiz to see that they can be listed
+POST http://localhost:4998/api/v1/quizzes/new
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODJmMzk2MjE0OTVjMmEzNTRjMWRmNWYiLCJyb2xlIjoicmVzZWFyY2hlciIsImlhdCI6MTc0ODAxMzc5MSwiZXhwIjoxNzQ4MDE0NjkxfQ.wHTXBAnTl-RLhzqm6BzELdVY_7UK3Nij-x_bqx44Ftk
+Content-Type: application/json
+
+{
+  "title": "Sample Quiz",
+  "description": "This is a test quiz for demonstration.",
+  "feedback": "afterQuiz",
+  "published": true
+}
 
 ###
 DELETE http://localhost:4998/api/v1/auth/logout
+

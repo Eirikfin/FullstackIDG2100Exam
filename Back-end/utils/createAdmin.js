@@ -13,7 +13,7 @@ await mongoose.connect(process.env.MONGO_URI);
 const password = await bcrypt.hash("Localhost#22", 10);
 
 await User.create({
-  username: "admin",
+  username: "administrator",
   password,
   role: "admin"
 });
