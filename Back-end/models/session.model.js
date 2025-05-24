@@ -51,3 +51,5 @@ const sessionSchema = mongoose.Schema({
 });
 
 const Session = mongoose.model("Sessions", sessionSchema);
+
+export default Session;
