@@ -34,7 +34,7 @@ const Header = ({ variant }) => {
 			<div className={styles.row}>
 				{isDashboard && user ? (
 					<>
-						<span>Hello, { user.username}.</span>
+						<span>Hello, <bold>{ user.username }</bold></span>
 						<button onClick={handleLogout}>Logout</button>
 					</>
 				) : (

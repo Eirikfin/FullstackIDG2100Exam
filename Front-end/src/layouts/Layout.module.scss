@@ -7,7 +7,7 @@
 
 .cont {
     display: flex;
-    height: v.$coverHeight;
+    min-height: v.$coverHeight;
 }
 
 .admin__cont {

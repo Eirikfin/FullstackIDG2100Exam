@@ -24,6 +24,7 @@ const trackVisit = async () => {
             method: 'POST',
             credentials: 'include'
         });
+        
         if (!response.ok) throw new Error('Failed to track visit.');
         return await response.json();
     } catch (err) {
