@@ -2,6 +2,7 @@ import { useState } from "react";
 import styles from "./StimuliInput.module.scss";
 import { useAuth } from "../../../../../hooks/useAuth";
 import { ArtifactRender } from "../../../../../components/ArtifactRender/ArtifactRender";
+import { SelectPreviousArtifact } from "../selectPreviousArtifact/SelectPreviousArtifact";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 export default function StimuliInput({
@@ -17,6 +18,7 @@ export default function StimuliInput({
 }) {
   //states:
   const [error, setError] = useState("");
+  const [artifactWindow, setArtifactWindow] = useState(false);
   //variables:
   const { accessToken } = useAuth();
 
@@ -49,12 +51,19 @@ export default function StimuliInput({
     }
   };
 
+  const toggleArtifacts = () => {
+    setArtifactWindow(true);
+  }
+
   //use radio buttons select correct answer for selectAi
   // drop down select for single artifact?
   if (type === "isAi")
     return (
       <div>
         <p>Upload artifact</p>
+        <button onClick={toggleArtifacts} type="button">Choose previous artifact</button>
+        {artifactWindow && <SelectPreviousArtifact/>}
+        
         {artifact1 && (
           <div>
             <ArtifactRender artifact={artifact1} />
