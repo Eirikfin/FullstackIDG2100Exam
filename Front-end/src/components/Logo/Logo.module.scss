@@ -1,11 +1,13 @@
 @use '@/styles/_fonts.scss' as f;
 
-.cont {
-    max-width: 100%;
-    max-height: 100%;
-    fill: var(--base-color);
-    
-    &:hover {
-        // fill: var(--base-color);
-    }
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.2rem;
+    text-decoration: none;
+    font-weight: f.$font-semi;
+    font-size: f.$font-lg;
+    color: var(--text-color);
+    font-family: f.$orbitron;
 }

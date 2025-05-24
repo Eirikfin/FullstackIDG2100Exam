@@ -1,1 +1,0 @@
-This folder is for things like headers, footers etc that are available on many pages

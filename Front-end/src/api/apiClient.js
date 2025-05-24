@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { useAuth } from '../hooks/useAuth';
+import { useAuth } from '@/hooks/useAuth';
 
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL,
@@ -8,7 +8,6 @@ const api = axios.create({
 
 export function useApi() {
     const { getAccessToken, setAccessToken } = useAuth();
-
 
     api.interceptors.request.use((config) => {
         const token = getAccessToken();

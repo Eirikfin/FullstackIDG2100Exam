@@ -1,17 +1,12 @@
 import express from "express";
-import cors from 'cors';
-import dbConnect from "./db.js";
 import path from 'path'
 import { fileURLToPath } from 'url'; 
-import cookieParser from 'cookie-parser';
-
-import quizRoutes from './routes/quiz.routes.js';
-import authRoutes from './routes/auth.routes.js';
-import userRoutes from './routes/user.routes.js';
-import artifactRoutes from './Routes/artifact.routes.js';
-
-
+import cors from 'cors';
 import dotenv from 'dotenv';
+import cookieParser from "cookie-parser";
+import dbConnect from "./utils/db.js";
+import { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes } from './routes/index.js';
+
 dotenv.config();
 
 //initialize app
@@ -19,8 +14,9 @@ const app = express();
 const port = process.env.PORT || 4998;
 app.use(cookieParser());
 
-//enable json
+//enable json and to handle cookies
 app.use(express.json());
+app.use(cookieParser());
 
 //setup for serving static files:
 const __filename = fileURLToPath(import.meta.url);
@@ -34,23 +30,29 @@ app.use(cors({
     origin: ["http://localhost:5173"],
     credentials: true,
 }));
-app.options('*', cors());
 
+app.options('*', cors());
 app.get("/", (req, res) => {res.send("API is Live!")})
 
-
 //routes:
-//routes for creating, getting quizzes etc:
+app.use("/api/v1/user", userRoutes);
 app.use("/api/v1/quiz", quizRoutes);
+
 //routes for artifacts:
 app.use("/api/v1/artifact", artifactRoutes);
+
 //protected, login, signup etc:
 app.use("/api/v1/auth", authRoutes);
+
 // user management (currently promoting user authorization level), admin only:
-app.use("/api/v1", userRoutes);
+app.use("/api/v1/visit", visitRoutes);
 
 // publicly accessible uploads folder? hmmm
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-
-app.listen(port, () => { console.log(`Listening on Port: ${port}`) }); 
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).json({ message: 'Internal Server Error' });
+});
+  
+app.listen(port, () => { console.log(`Listening on Port: ${port}`) });

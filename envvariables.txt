@@ -3,6 +3,8 @@ PORT=7398
 MONGO_URI=mongodb://localhost:27017/fullstackexam
 ACCESS_TOKEN_SECRET=dev-access-secret-6969
 REFRESH_TOKEN_SECRET=dev-refresh-secret-6969
+EMAIL_USER= email here
+EMAIL_PASS= password here
 
 Frontend:
 VITE_API_URL= url til backend: feks http://localhost:7398

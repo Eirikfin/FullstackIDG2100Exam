@@ -1,29 +1,49 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/hooks/useAuth';
+import { authService } from '@/services';
 import Logo from '../Logo/Logo';
 import NavMenu from '../NavMenu/NavMenu';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import styles from './Header.module.scss'
 
 const Header = ({ variant }) => {
-  const navigate = useNavigate();
-  
-  return (
-    <header className={styles.cont}>
-      <Link to="/" className={styles.logo}>
-        {/* <Logo /> */}
-        Perceptix
-      </Link>
-        {variant !== "quiz" && (
-          <div className={styles.menu}>
-            <NavMenu />
-          </div>      
-                )}
-          <div className={styles.row}>
-            <button onClick={() => navigate('/login')}>Login</button>
-            <ThemeToggle />
-          </div>
-        </header>
-  )
+	const location = useLocation();
+	const navigate = useNavigate();
+
+	const { user, setUser, setAccessToken } = useAuth();
+
+	// check if current path is at `/dashboard`
+	const isDashboard = location.pathname === '/dashboard';
+
+	// logout account by removing token and redirect them to home page
+	const handleLogout = async () => {
+		const logout = await authService.deleteSession();
+
+		// set access token and on client-side to null as well to avoid persiting state
+		setAccessToken(null);
+		setUser(null);
+		if (logout) navigate('/');
+	}
+
+	return (
+		<header className={styles.cont}>
+			<div className={styles.right}>
+				{ !isDashboard && <Logo /> }
+				{ (variant !== "quiz" && !isDashboard ) && <NavMenu /> }
+			</div>
+			<div className={styles.row}>
+				{isDashboard && user ? (
+					<>
+						<span>Hello, { user.username}.</span>
+						<button onClick={handleLogout}>Logout</button>
+					</>
+				) : (
+					<button onClick={() => navigate('/login')}>Login</button> 
+				)}
+				<ThemeToggle />
+			</div>
+		</header>
+	)
 }
 
 export default Header;

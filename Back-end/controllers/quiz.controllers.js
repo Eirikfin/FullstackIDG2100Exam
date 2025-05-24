@@ -1,0 +1,126 @@
+import Quiz from "../models/quizzes.model.js";
+
+// const template = async (req, res) => {
+//     try {
+
+//     } catch (err) {
+        
+//     }
+// }
+
+const getQuizzes = async (req, res) => {
+    try {
+
+    } catch (err) {
+
+    }
+}
+
+export const createQuiz = async (req, res) => {
+    try{
+
+        //if no file was uploade, create a default one:
+        if(!req.file) {
+            req.file = {
+                originalname: "default.jpg",
+                path: "/uploads/temp_profile.jpg"
+            }
+        };
+        if(!req.user){
+            return res.status(403).json({message: "User not logged in"});
+        }
+       if (!(req.user.role === "researcher" || req.user.role === "admin")){
+            return res.status(403).json({message: "Only researcher or admins can create quizzes"});
+        }
+        //get title and description from request
+        const {title, description, feedback} = req.body;
+        
+        //store the cover
+        const cover = {
+            cover: {
+                title: title,
+                description: description,
+                img: {
+                    name: req.file.originalname,
+                    path: req.file.path
+                }
+            },
+            //get id from token:
+            researcherId: req.user.userId,
+            feedback: feedback
+        }
+        //save to db:
+        const quiz = new Quiz(cover)
+        await quiz.save();
+
+
+        return res.status(201).json(quiz);
+    }catch(err){
+        console.log(err)
+        return res.status(500).json({message: err.message});
+    }
+}
+
+export const addQuestion = async (req, res) => {
+    try{
+    
+    if(!req.user){
+            return res.status(403).json({message: "User not logged in"});
+        }
+    
+    const quiz = await Quiz.findById(req.params.id)
+    
+    if(!quiz){
+        return res.status(404).json({message: "Quiz was not found"});
+    }
+    console.log(quiz);
+    if(req.user.userId != quiz.researcherId){
+        return res.status(403).json({message: "can not edit someone elses quiz."});
+    }
+    
+    const {question} = req.body
+
+    quiz.questions.push(question);
+
+    await quiz.save();
+
+    return res.status(200).json({message: "Added Question!", quiz: quiz});
+
+    }catch(err){
+        return res.status(500).json({message: "Server Error", error: err.message});
+    }
+}   
+
+// count how many quizzes exists using `countDocuments()` method
+const countQuizzes = async (req, res) => {
+    try {
+        // calculate the date one week ago
+        const oneWeekAgo = new Date();
+        oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+
+        const counts = await Quiz.aggregate([
+            {
+              $facet: {
+                totalCount: [{ $count: "count" }],
+                lastWeekCount: [
+                  { $match: { createdAt: { $gte: oneWeekAgo } } },
+                  { $count: "count" }
+                ]
+              }
+            }
+          ]);
+          
+          const totalQuizzes = counts[0].totalCount[0]?.count || 0;
+          const quizzesLastWeek = counts[0].lastWeekCount[0]?.count || 0;
+          
+          return res.status(200).json({ totalQuizzes, quizzesLastWeek });          
+    } catch (err) {
+        console.log(err)
+        return res.status(500).json({message: err});
+    }
+}
+
+
+export const quizController = {
+    countQuizzes
+}

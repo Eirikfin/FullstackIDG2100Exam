@@ -4,21 +4,35 @@
 .list {
     display: flex;
     align-items: center;
-    position: relative;
-    gap: 1.2rem;
     list-style-type: none;
-    border: var(--text-color) 1px solid;
     border-radius: 4rem;
-    padding: 0.6rem 1.2rem;
 }
 
 .item {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     text-decoration: none;
     cursor: pointer;
     color: var(--text-color);
+    padding: 0 1.2rem;
+    height: 100%;
 
     &__focus {
         color: var(--gradient-end);
+    }
+
+    &__active {
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0.3rem;
+            background-color: var(--accent-color);
+        }
     }
 
     &:hover {
@@ -29,8 +43,4 @@
 .link {
     text-decoration: inherit;
     color: inherit;
-
-    &__active {
-        text-decoration: underline;
-    }
 }
