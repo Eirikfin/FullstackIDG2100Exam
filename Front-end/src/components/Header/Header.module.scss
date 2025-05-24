@@ -10,12 +10,11 @@
     height: 3.6rem;
     z-index: 2;
     background-color: var(--bg-color);
-    padding: 0 1.2rem;
+    padding: 0 1.6rem;
     border-bottom: var(--bg-darker-color) 1px solid;
 }
 
 .menu {
-
     display: flex;
     gap: 1.2rem;
 }
@@ -25,4 +24,10 @@
     justify-content: center;
     align-items: center;
     gap: 0.8rem;
+}
+
+.right {
+    display: flex;
+    gap: 3.6rem;
+    height: 100%;
 }

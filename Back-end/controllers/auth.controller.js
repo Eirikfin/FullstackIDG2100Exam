@@ -72,27 +72,38 @@ export async function login(req, res) {
     }
 
     const valid = await bcrypt.compare(password, user.password);
-    if (!valid)
-        return res.status(401).json({ message: "Invalid credentials" });
+    if (!valid) return res.status(401).json({ message: "Invalid credentials" });
 
     const accessToken = jwt.sign(
-        { userId: user._id, role: user.role },
+        { userId: user._id, username: user.username, role: user.role },
         ACCESS_TOKEN_SECRET,
         { expiresIn: '15m' }
     );
     const refreshToken = jwt.sign(
-        { userId: user._id, role: user.role },
+        { userId: user._id,  username: user.username, role: user.role },
         REFRESH_TOKEN_SECRET,
         { expiresIn: '7d' }
     );
 
     res.cookie('refreshToken', refreshToken, {
         httpOnly: true,
-        secure: true,
+        secure: process.env.NODE_ENV === 'production',
         sameSite: 'Strict',
         maxAge: 7 * 24 * 60 * 60 * 1000,
     });
+    
     res.json({ accessToken });
+}
+
+// remove token on logout
+export function logout(_, res) {
+    res.clearCookie('refreshToken', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'Strict',
+    });
+
+    return res.sendStatus(204);
 }
 
 export function refresh(req, res) {
@@ -105,7 +116,7 @@ export function refresh(req, res) {
             return res.sendStatus(403);
 
         const newAccessToken = jwt.sign(
-            { userId: payload.userId, role: payload.role },
+            { userId: payload.userId, username: payload.username, role: payload.role },
             ACCESS_TOKEN_SECRET,
             { expiresIn: '15m' }
         );

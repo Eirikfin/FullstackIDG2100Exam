@@ -1,9 +1,9 @@
 import { Outlet } from 'react-router-dom';
-import Header from '../Header/Header';
-import Footer from '../Footer/Footer';
+import Header from '../components/Header/Header';
+import Footer from '../components/Footer/Footer';
 // import styles from './Layout.module.scss';
 
-const Layout = () => {
+const BaseLayout = () => {
     return (
         <>
             <Header />
@@ -15,4 +15,4 @@ const Layout = () => {
     );
 };
 
-export default Layout;
+export default BaseLayout;

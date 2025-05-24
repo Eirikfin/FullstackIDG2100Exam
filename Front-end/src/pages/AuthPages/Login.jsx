@@ -1,6 +1,7 @@
 // imports
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { jwtDecode } from 'jwt-decode';
 import { useAuth } from '@/hooks/useAuth';
 import { login as apiLogin } from '@/api/apiClient';
 import Logo from '@/components/Logo/Logo'
@@ -15,7 +16,7 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
-  const { setAccessToken } = useAuth();
+  const { setAccessToken, setUser } = useAuth();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -29,6 +30,8 @@ export default function Login() {
       const { accessToken } = await apiLogin({ username, password });
       setAccessToken(accessToken);
       navigate('/dashboard', { replace: true });
+      const decodedUser = jwtDecode(accessToken);
+      setUser(decodedUser);
     } catch (err) {
       setError(err.response?.data?.message || 'Login failed');
     } finally {
