@@ -9,7 +9,6 @@ const api = axios.create({
 export function useApi() {
     const { getAccessToken, setAccessToken } = useAuth();
 
-
     api.interceptors.request.use((config) => {
         const token = getAccessToken();
         if (token) {

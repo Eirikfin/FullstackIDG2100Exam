@@ -12,3 +12,6 @@ GET http://localhost:4998/api/v1/quiz/count
 
 ###
 GET http://localhost:4998/api/v1/user
+
+###
+DELETE http://localhost:4998/api/v1/auth/logout

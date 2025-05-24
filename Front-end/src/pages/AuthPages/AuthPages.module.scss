@@ -11,7 +11,7 @@
         padding: 10px;
         border: 1px solid #ccc;
         border-radius: 5px;
-        width: clamp(12rem, 14rem + 6vw, 22rem);
+        width: 100%;
 
         &:focus {
             outline: 2px solid var(--accent-color);
@@ -35,7 +35,7 @@
     flex-direction: column;
     justify-content: center;
     height: 100%;
-    width: fit-content;
+    width: clamp(12rem, 14rem + 6vw, 22rem);
     margin: 0 auto;
 }
 
