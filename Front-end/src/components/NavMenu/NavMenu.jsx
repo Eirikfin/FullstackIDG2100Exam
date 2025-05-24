@@ -16,8 +16,8 @@ const NavMenu = () => {
 
     return (
         <ul className={styles.list}>
-            { navItemsArr.map((item) => <li key={item.label} className={clsx(styles.item, {[styles.item__active]: location.pathname === item.to})}>
-                    <Link to={item.to} className={styles.link}>
+            { navItemsArr.map((item) => <li key={item.label} className={styles.item}>
+                    <Link to={item.to} className={clsx(styles.link, styles.item, {[styles.item__active]: location.pathname === item.to})}>
                         {item.label}
                     </Link>
             </li>)}
