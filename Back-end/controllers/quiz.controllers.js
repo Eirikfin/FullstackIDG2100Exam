@@ -7,14 +7,20 @@ import Quiz from "../models/quizzes.model.js";
         
 //     }
 // }
-//get all quizzes from researcher?
-const getQuizzes = async (req, res) => {
+
+
+export const getQuizzes = async (req, res) => {
     try {
-
+        const { researcherId, published } = req.query;
+        const filter = {};
+        if (researcherId) filter.researcherId = researcherId;
+        if (published !== undefined) filter.published = published === "true";
+        const quizzes = await Quiz.find(filter);
+        res.json({ quizzes });
     } catch (err) {
-
+        res.status(500).json({ error: err.message });
     }
-}
+};
 
 //get a quiz from id:
 export const getQuiz = async (req, res) => {

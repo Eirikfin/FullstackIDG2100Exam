@@ -27,6 +27,7 @@ function App() {
 
 				<Route path="/login" element={<Pages.Login />} />
 				<Route path="/signup" element={<Pages.Signup />} />
+        <Route path="/contributors" element={<Pages.ResearchersPage />} />
 				<Route path="/verify-email" element={<VerifyEmail />} />
         <Route element={<BaseLayout />}>
           <Route path="/new-quiz" element={<NewQuizFront/>} />
@@ -38,6 +39,8 @@ function App() {
           </Route>
         </Route>
         <Route path="/test" element={<SelectPreviousArtifact/>}/>
+        <Route path="/researcher/:id" element={<Pages.ResearcherProfile />} />
+				<Route path="/quizzes" element={<Pages.ListQuizzes />} />
 			</Routes>
     </BrowserRouter>
   );
