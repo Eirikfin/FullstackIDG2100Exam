@@ -58,6 +58,10 @@ export default function QuizQuestion() {
     //when a participant answers:
     const handleAnswer = async (answer) => {
         try{
+            if(!question) {
+                console.warn("Question has not Loaded yet");
+                return
+            }
 
             setAnswered(true);
             setAnsweredQuestions(prev => [...prev, questionIndex] )
@@ -78,9 +82,12 @@ export default function QuizQuestion() {
                 isCorrect: isCorrect,
                 timetaken: Date.now()
             }
-
+            console.log("payload:", payload)
             const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}`, {
                 method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
                 body: JSON.stringify(payload)
             })
 
@@ -129,7 +136,8 @@ export default function QuizQuestion() {
             </div>
         ))}
         </div>
-
+        {!answered && (
+            <>
         {questionType == "selectAi" && (
             <div>
                 <Button onClick={() => handleAnswer("Artifact1")} title={"Artifact 1"}/>
@@ -142,6 +150,8 @@ export default function QuizQuestion() {
                 <Button onClick={() => handleAnswer("false")} title={"False"}/>  
             </div>
         )}
+        </>
+    )}
         {correctAnswer && <p>{correctAnswer}</p>}
         
         {feedback && answered && (
@@ -150,9 +160,12 @@ export default function QuizQuestion() {
                 <p>{explaination?.considerations}</p>
             </div>
         )}
+        {answered && (
+            <div>
             <Button onClick={previousPage} title={"Previous"}/>
             <Button onClick={nextPage} title={"Next"}/>
-       
+            </div>
+        )}
             
             {error && <p>{error}</p>}
        </div>

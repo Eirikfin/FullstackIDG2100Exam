@@ -31,12 +31,13 @@ export const addAnswer = async (req, res) => {
         }
 
         const answer = {
-            questionId,
-            selectedAnswer,
-            isCorrect,
-            timetaken: timetaken - session.startTime
+            questionId: questionId,
+            selectedAnswer: selectedAnswer,
+            isCorrect: isCorrect,
+            timetaken: parseInt(timetaken) - parseInt(session.startTime)
         }
 
+        console.log(answer);
         session.answers.push(answer);
         await session.save()
 
