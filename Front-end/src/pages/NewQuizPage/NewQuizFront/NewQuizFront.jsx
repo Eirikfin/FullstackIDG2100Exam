@@ -1,12 +1,11 @@
 import { useState, useRef } from "react"
-import styles from "./quizfront.module.scss";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../../hooks/useAuth";
+import { useAuth } from "@/hooks/useAuth";
+
+import styles from "./quizfront.module.scss";
 const apiUrl = import.meta.env.VITE_API_URL;
 
-
 export function NewQuizFront() {
-   
     const [error, setError] = useState("");
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
@@ -17,23 +16,25 @@ export function NewQuizFront() {
 
     const navigate = useNavigate();
     const {accessToken} = useAuth();
+
     //upload quiz-cover to api and reroute to creating questions
     const handleSubmit = async (e) => {
         e.preventDefault();
-        try{
+        try {
 
             //payload to api:
             const formData = new FormData();
             formData.append("title", title);
             formData.append("description", description);
             formData.append("feedback", feedback);
-            if(coverImg) {
+
+            if (coverImg) {
                 formData.append("file", coverImg);
             }
             
             console.log(formData)
             
-            const response = await fetch(`${apiUrl}/api/v1/quiz/new`, {
+            const response = await fetch(`${apiUrl}/api/v1/quizzes/new`, {
                 method: "POST",
                 headers: {
                     authorization: `Bearer ${accessToken}`
@@ -48,17 +49,15 @@ export function NewQuizFront() {
                 setError(data?.message)
                 throw Error("Failed to submit data")
             }
+
             //log to see if correct:
             console.log(data);
             await navigate(`${data._id}/question/1`);
 
-
-        }catch(err){
+        } catch(err){
             console.log(err)
-        }
-        
+        }   
     }
-
 
     return (
         <>

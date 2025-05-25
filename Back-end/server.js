@@ -48,7 +48,6 @@ app.use("/api/v1/artifact", artifactRoutes);
 //protected, login, signup etc:
 app.use("/api/v1/auth", authRoutes);
 
-// user management (currently promoting user authorization level), admin only:
 app.use("/api/v1/visit", visitRoutes);
 app.use("/api/v1/request-log", requestLogRoutes)
 

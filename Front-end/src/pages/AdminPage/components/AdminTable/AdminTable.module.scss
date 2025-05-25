@@ -69,6 +69,7 @@ tbody td {
     }
 }
 
+
 .dot {
     width: 0.4rem;
     height: 0.4rem;
@@ -97,24 +98,6 @@ tbody td {
 .yellow {
     background-color: c.$yellow;
 }
-
-// .approve {
-//     background-color: c.$lightGreen;
-//     color: c.$green;
-//     border: 2px solid c.$green;
-// }
-
-// .reject {
-//     background-color: c.$lightYellow;
-//     color: c.$yellow;
-//     border: 2px solid c.$yellow;
-// }
-
-// .ban {
-//     background-color: c.$lightRed;
-//     color: c.$red;
-//     border: 2px solid c.$red;
-// }
 
 .approve {
     background-color: c.$green;

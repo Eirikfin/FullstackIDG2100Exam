@@ -1,13 +1,5 @@
 import Quiz from "../models/quizzes.model.js";
-
-// const template = async (req, res) => {
-//     try {
-
-//     } catch (err) {
-        
-//     }
-// }
-
+import asyncHandler from "../utils/asyncHandler.js";
 
 export const getQuizzes = async (req, res) => {
     try {
@@ -113,8 +105,7 @@ export const addQuestion = async (req, res) => {
 }   
 
 // count how many quizzes exists using `countDocuments()` method
-const countQuizzes = async (req, res) => {
-    try {
+const countQuizzes = asyncHandler(async (req, res) => {
         // calculate the date one week ago
         const oneWeekAgo = new Date();
         oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
@@ -135,12 +126,7 @@ const countQuizzes = async (req, res) => {
           const quizzesLastWeek = counts[0].lastWeekCount[0]?.count || 0;
           
           return res.status(200).json({ totalQuizzes, quizzesLastWeek });          
-    } catch (err) {
-        console.log(err)
-        return res.status(500).json({message: err});
-    }
-}
-
+});
 
 export const quizController = {
     countQuizzes

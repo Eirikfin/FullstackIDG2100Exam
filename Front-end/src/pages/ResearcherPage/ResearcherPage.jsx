@@ -1,8 +1,6 @@
 // Taken from Oblig 3, VulcanicLogic / Adrian
-
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import NavMenu from '../../components/NavMenu/NavMenu';
 
 // shows a list of all researchers 
 export default function ResearchersPage() {
@@ -25,6 +23,7 @@ export default function ResearchersPage() {
                 setLoading(false);
             }
         }
+        
         load();
     }, []);
 
@@ -34,9 +33,7 @@ export default function ResearchersPage() {
 
     // renders the researchers in a list 
     return (
-        <div>
-        <NavMenu />
-        <main className="page-container researchers-page-container">
+        <div className="page-container researchers-page-container">
             <h1>Researchers</h1>
             <p>Click on a profile picture to view details</p>
 
@@ -55,7 +52,6 @@ export default function ResearchersPage() {
                     ))}
                 </div>
             )}
-        </main>
         </div>
     );
 }

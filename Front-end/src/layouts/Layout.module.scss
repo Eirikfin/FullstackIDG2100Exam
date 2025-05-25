@@ -7,6 +7,7 @@
 
 .cont {
     display: flex;
+    flex-direction: column;
     min-height: v.$coverHeight;
 }
 
