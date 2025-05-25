@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from 'react-router-dom';
+import { /* useLocation, */ useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { authService } from '@/services';
 import Logo from '../Logo/Logo';
@@ -7,13 +7,13 @@ import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import styles from './Header.module.scss'
 
 const Header = ({ variant }) => {
-	const location = useLocation();
+	/* const location = useLocation(); */
 	const navigate = useNavigate();
 
 	const { user, setUser, setAccessToken } = useAuth();
 
 	// check if current path is at `/dashboard`
-	const isDashboard = location.pathname === '/dashboard';
+	/* const isDashboard = location.pathname === '/dashboard'; */
 
 	// logout account by removing token and redirect them to home page
 	const handleLogout = async () => {
@@ -28,13 +28,13 @@ const Header = ({ variant }) => {
 	return (
 		<header className={styles.cont}>
 			<div className={styles.right}>
-				{ !isDashboard && <Logo /> }
-				{ (variant !== "quiz" && !isDashboard ) && <NavMenu /> }
+				{ /* !isDashboard && */ <Logo /> }
+				{ (variant !== "quiz" /* && !isDashboard */ ) && <NavMenu /> }
 			</div>
 			<div className={styles.row}>
-				{isDashboard && user ? (
+				{/* isDashboard && */ user ? (
 					<>
-						<span>Hello, <span>{ user.username }</span></span>
+						<span>Hello, <span>{ user.firstname }</span></span>
 						<button onClick={handleLogout}>Logout</button>
 					</>
 				) : (
@@ -43,7 +43,7 @@ const Header = ({ variant }) => {
 				<ThemeToggle />
 			</div>
 		</header>
-	)
+	);
 }
 
 export default Header;

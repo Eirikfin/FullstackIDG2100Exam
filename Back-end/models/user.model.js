@@ -6,6 +6,8 @@ const hash = promisify(bcrypt.hash);
 
 const userSchema = new mongoose.Schema({
     username: { type: String, unique: true, required: true },
+    firstname: { type: String, required: true },
+    lastname: { type: String, required: true },
     email: { type: String, unique: true, required: true },
     password: String,
     role: {

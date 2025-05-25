@@ -9,7 +9,7 @@ dotenv.config();
 const { ACCESS_TOKEN_SECRET, REFRESH_TOKEN_SECRET } = process.env;
 
 export async function signup(req, res) {
-    const { username, email, password } = req.body;
+    const { username, firstname, lastname, email, password } = req.body;
     const usernameRegex = /^[a-zA-Z]{3,16}$/;
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -43,6 +43,8 @@ export async function signup(req, res) {
     try {
         const user = new User({
             username,
+            firstname,
+            lastname,
             email,
             password,
             verificationToken,
@@ -55,15 +57,16 @@ export async function signup(req, res) {
     } catch (err) {
         console.error("Signup error:", err);
         if (err.code === 11000) {
-            return res.status(400).json({ message: "A user with this email or username already exists" });
+            // Purposely vague in order to not reveal if the email is already registered, but this might be too costly when it comes to user clarity?
+            return res.status(400).json({ message: "A user with these details already exists" });
         }
         res.status(500).json({ message: "Signup failed. Please try again later." });
     }
 }
 
 export async function login(req, res) {
-    const { username, password } = req.body;
-    const user = await User.findOne({ username });
+    const { email, password } = req.body;
+    const user = await User.findOne({ email });
 
     if (!user)
         return res.status(401).json({ message: "Invalid credentials" });
@@ -80,12 +83,12 @@ export async function login(req, res) {
     if (!valid) return res.status(401).json({ message: "Invalid credentials" });
 
     const accessToken = jwt.sign(
-        { userId: user._id, username: user.username, role: user.role },
+        { userId: user._id, username: user.username, firstname: user.firstname, lastname: user.lastname, role: user.role },
         ACCESS_TOKEN_SECRET,
         { expiresIn: '15m' }
     );
     const refreshToken = jwt.sign(
-        { userId: user._id, username: user.username, role: user.role },
+        { userId: user._id, username: user.username, firstname: user.firstname, lastname: user.lastname, role: user.role },
         REFRESH_TOKEN_SECRET,
         { expiresIn: '7d' }
     );

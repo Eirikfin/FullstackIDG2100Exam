@@ -44,7 +44,7 @@ export function NewQuizQuestion() {
   }, [questionType, questionText, correctAnswer, artifact1, technical]);
 
   const handleSubmit = async () => {
-    
+
     //array of artifacts add if aigenerated(true or false), check if questionType is "selectAi", if so add second artifact:
     const artifacts = [
       artifact1 ? { ...artifact1, aiGenerated: isAi1 } : null,
@@ -95,36 +95,36 @@ export function NewQuizQuestion() {
     }
   };
 
-	//reset states when form is submitted:
-	const resetForm = () => {
-		setQuestionType("");
-		setQuestionText("");
-		setCorrectAnswer("");
-		setArtifact1(null);
-		setArtifact2(null);
-		setIsAi1(false);
-		setIsAi2(false);
-		setTechnical("");
-		setConsiderations("");
-		setRequired(false);
-		setError("");
-	};
+  //reset states when form is submitted:
+  const resetForm = () => {
+    setQuestionType("");
+    setQuestionText("");
+    setCorrectAnswer("");
+    setArtifact1(null);
+    setArtifact2(null);
+    setIsAi1(false);
+    setIsAi2(false);
+    setTechnical("");
+    setConsiderations("");
+    setRequired(false);
+    setError("");
+  };
 
   const addQuestion = async () => {
     const success = await handleSubmit();
 
-    if(success) {
-    resetForm()
-    navigate(`/new-quiz/${quizId}/question/${parseInt(index) + 1}`);
+    if (success) {
+      resetForm()
+      navigate(`/new-quiz/${quizId}/question/${parseInt(index) + 1}`);
     }
   }
 
   const publishQuiz = async () => {
-     const success = await handleSubmit();
+    const success = await handleSubmit();
 
-    if(success) {
-    resetForm()
-    navigate("/dashboard");
+    if (success) {
+      resetForm()
+      navigate("/dashboard");
     }
   }
 
@@ -201,15 +201,15 @@ export function NewQuizQuestion() {
           </>
         )}
 
-      
+
       </div>
       {error && <p>{error}</p>}
-        {required && (
+      {required && (
         <div className={styles.buttons}>
-        <button type="button" onClick={addQuestion}>Add Question</button>
-        <button type="button" onClick={publishQuiz}>publish quiz</button>
+          <button type="button" onClick={addQuestion}>Add Question</button>
+          <button type="button" onClick={publishQuiz}>publish quiz</button>
         </div>
-        )}
+      )}
     </div>
   );
 }
