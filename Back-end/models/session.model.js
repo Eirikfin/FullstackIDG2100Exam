@@ -46,6 +46,10 @@ const sessionSchema = mongoose.Schema({
         isCorrect: {
             type: Boolean,
             required: true
+        },
+        timetaken: {
+            type: Number,
+
         }
     }]
 });
