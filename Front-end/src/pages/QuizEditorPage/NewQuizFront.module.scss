@@ -1,5 +1,11 @@
 @use "@/styles/_fonts.scss" as f;
 
+.cont {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
 .card {
     display: flex;
     flex-direction: column;
@@ -12,6 +18,7 @@
     border-radius: 0.6rem;
     // #4 taken from https://getcssscan.com/css-box-shadow-examples
     box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    margin: 0 auto;
 }
 
 .form {

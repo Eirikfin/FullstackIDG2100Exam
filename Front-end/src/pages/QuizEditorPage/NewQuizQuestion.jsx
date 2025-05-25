@@ -7,41 +7,41 @@ import { useAuth } from "@/hooks/useAuth";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 export function NewQuizQuestion() {
-  const { quizId, index } = useParams();
-  const { accessToken } = useAuth();
-  const navigate = useNavigate();
-  //states:
-  //quiz elements
-  const [questionType, setQuestionType] = useState("");
-  const [questionText, setQuestionText] = useState("");
-  const [correctAnswer, setCorrectAnswer] = useState("");
-  //artifact files
-  const [artifact1, setArtifact1] = useState(null);
-  const [artifact2, setArtifact2] = useState(null);
-  //if artifact is Ai:
-  const [isAi1, setIsAi1] = useState(false); // checkbox for artifact1
-  const [isAi2, setIsAi2] = useState(false); // checkbox for artifact2
+	const { quizId, index } = useParams();
+	const { accessToken } = useAuth();
+	const navigate = useNavigate();
+	//states:
+	//quiz elements
+	const [questionType, setQuestionType] = useState("");
+	const [questionText, setQuestionText] = useState("");
+	const [correctAnswer, setCorrectAnswer] = useState("");
+	//artifact files
+	const [artifact1, setArtifact1] = useState(null);
+	const [artifact2, setArtifact2] = useState(null);
+	//if artifact is Ai:
+	const [isAi1, setIsAi1] = useState(false); // checkbox for artifact1
+	const [isAi2, setIsAi2] = useState(false); // checkbox for artifact2
 
-  //explainations:
-  const [technical, setTechnical] = useState("");
-  const [considerations, setConsiderations] = useState("");
+	//explainations:
+	const [technical, setTechnical] = useState("");
+	const [considerations, setConsiderations] = useState("");
 
-  const [required, setRequired] = useState(false);
-  const [error, setError] = useState("");
+	const [required, setRequired] = useState(false);
+	const [error, setError] = useState("");
 
-  useEffect(() => {
-    if (
-      questionType &&
-      questionText &&
-      correctAnswer &&
-      artifact1 &&
-      technical
-    ) {
-      setRequired(true);
-    } else {
-      setRequired(false);
-    }
-  }, [questionType, questionText, correctAnswer, artifact1, technical]);
+	useEffect(() => {
+		if (
+			questionType &&
+			questionText &&
+			correctAnswer &&
+			artifact1 &&
+			technical
+		) {
+			setRequired(true);
+		} else {
+			setRequired(false);
+		}
+	}, [questionType, questionText, correctAnswer, artifact1, technical]);
 
   const handleSubmit = async () => {
     
@@ -113,20 +113,20 @@ export function NewQuizQuestion() {
   const addQuestion = async () => {
     const success = await handleSubmit();
 
-    if(success) {
-    resetForm()
-    navigate(`/new-quiz/${quizId}/question/${parseInt(index) + 1}`);
+    if (success) {
+		resetForm()
+		// navigate(`/new-quiz/${quizId}/question/${parseInt(index) + 1}`);
     }
   }
 
-  const publishQuiz = async () => {
-     const success = await handleSubmit();
+	const publishQuiz = async () => {
+		const success = await handleSubmit();
 
-    if(success) {
-    resetForm()
-    navigate("/dashboard");
-    }
-  }
+		if(success) {
+			resetForm()
+			navigate("/dashboard");
+		}
+	}
 
   return (
     <div className={styles.card}>

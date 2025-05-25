@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArtifactRender } from "../../../../../components/ArtifactRender/ArtifactRender";
+import { ArtifactRender } from "../../../../components/ArtifactRender/ArtifactRender";
 import styles from "./previousArtifact.module.scss";
 const apiUrl = import.meta.env.VITE_API_URL;
 

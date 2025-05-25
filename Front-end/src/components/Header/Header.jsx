@@ -28,22 +28,25 @@ const Header = ({ variant }) => {
 	return (
 		<header className={styles.cont}>
 			<div className={styles.right}>
-				{ !isDashboard && <Logo /> }
-				{ (variant !== "quiz" && !isDashboard ) && <NavMenu /> }
+				{!isDashboard && <Logo />}
+				{variant !== "quiz" && variant !== "quizEditor" && !isDashboard && <NavMenu />}
 			</div>
+	
 			<div className={styles.row}>
-				{isDashboard && user ? (
-					<>
-						<span>Hello, <span>{ user.username }</span></span>
-						<button onClick={handleLogout}>Logout</button>
-					</>
-				) : (
-					<button onClick={() => navigate('/login')}>Login</button> 
+				{variant !== "quizEditor" && (
+					isDashboard && user ? (
+						<>
+							<span>Hello, <span>{user.username}</span></span>
+							<button onClick={handleLogout}>Logout</button>
+						</>
+					) : (
+						<button onClick={() => navigate('/login')}>Login</button>
+					)
 				)}
 				<ThemeToggle />
 			</div>
 		</header>
-	)
+	);	
 }
 
 export default Header;

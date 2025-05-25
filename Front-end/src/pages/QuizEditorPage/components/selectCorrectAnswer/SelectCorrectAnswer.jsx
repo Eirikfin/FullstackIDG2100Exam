@@ -1,5 +1,5 @@
 // import { useState } from "react"
-import styles from "./selectCorrectAnswer.module.scss";
+import styles from "./SelectCorrectAnswer.module.scss";
 
 export default function SelectCorrectAnswer({type, correctAnswer, setCorrectAnswer}){
 

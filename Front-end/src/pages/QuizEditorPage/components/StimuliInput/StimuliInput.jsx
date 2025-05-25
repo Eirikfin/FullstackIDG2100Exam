@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import styles from "./StimuliInput.module.scss";
-import { useAuth } from "../../../../../hooks/useAuth";
-import { ArtifactRender } from "../../../../../components/ArtifactRender/ArtifactRender";
+import { useAuth } from "../../../../hooks/useAuth";
+import { ArtifactRender } from "../../../../components/ArtifactRender/ArtifactRender";
 import { SelectPreviousArtifact } from "../selectPreviousArtifact/SelectPreviousArtifact";
 const apiUrl = import.meta.env.VITE_API_URL;
 
