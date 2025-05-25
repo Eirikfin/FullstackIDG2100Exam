@@ -9,33 +9,35 @@ import { SelectPreviousArtifact } from "./pages/NewQuizPage/NewQuizQuestion/page
 import ProtectedRoute from "./components/ProtectedRoute"
 
 function App() {
-  return (
-    <BrowserRouter>
+	return (
+		<BrowserRouter>
 			<Routes>
 				<Route path="/" element={<BaseLayout />}>
 					<Route index element={<Pages.Home />} />
 				</Route>
-  
 
-			<Route path="/dashboard" element={
+
+				<Route path="/dashboard" element={
 					<ProtectedRoute>
 						<DashboardWrapper />
 					</ProtectedRoute>
 				}
-			/>
+				/>
 
 				<Route path="/login" element={<Pages.Login />} />
 				<Route path="/signup" element={<Pages.Signup />} />
-        <Route path="/contributors" element={<Pages.ResearchersPage />} />
+				<Route path="/forgot-password" element={<Pages.ForgotPassword />} />
+				<Route path="/reset-password" element={<Pages.ResetPassword />} />
+				<Route path="/contributors" element={<Pages.ResearchersPage />} />
 				<Route path="/verify-email" element={<VerifyEmail />} />
 				<Route path="/new-quiz" element={<NewQuizFront />} />
-				<Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/>
-        <Route path="/test" element={<SelectPreviousArtifact/>}/>
-        <Route path="/researcher/:id" element={<Pages.ResearcherProfile />} />
+				<Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion />} />
+				<Route path="/test" element={<SelectPreviousArtifact />} />
+				<Route path="/researcher/:id" element={<Pages.ResearcherProfile />} />
 				<Route path="/quizzes" element={<Pages.ListQuizzes />} />
 			</Routes>
-    </BrowserRouter>
-  );
+		</BrowserRouter>
+	);
 }
 
 export default App;

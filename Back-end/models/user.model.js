@@ -23,6 +23,8 @@ const userSchema = new mongoose.Schema({
     },
     isVerified: { type: Boolean, default: false },
     verificationToken: { type: String },
+    resetPasswordToken: { type: String },
+    resetPasswordExpires: { type: Date }
 });
 
 userSchema.pre('save', async function () {

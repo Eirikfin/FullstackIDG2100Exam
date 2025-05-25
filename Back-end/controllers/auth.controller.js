@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 import User from '../models/user.model.js';
 import crypto from 'crypto';
-import { sendVerificationEmail } from '../services/mailService.js';
+import { sendVerificationEmail, sendResetPasswordEmail } from '../services/mailService.js';
 import dotenv from 'dotenv';
 dotenv.config();
 
@@ -80,7 +80,7 @@ export async function login(req, res) {
         { expiresIn: '15m' }
     );
     const refreshToken = jwt.sign(
-        { userId: user._id,  username: user.username, role: user.role },
+        { userId: user._id, username: user.username, role: user.role },
         REFRESH_TOKEN_SECRET,
         { expiresIn: '7d' }
     );
@@ -91,7 +91,7 @@ export async function login(req, res) {
         sameSite: 'Strict',
         maxAge: 7 * 24 * 60 * 60 * 1000,
     });
-    
+
     res.json({ accessToken });
 }
 
@@ -134,4 +134,34 @@ export async function verifyEmail(req, res) {
     user.verificationToken = undefined;
     await user.save();
     res.json({ message: "Email verified! You can now log in." });
+}
+
+export async function forgotPassword(req, res) {
+    const { email } = req.body;
+    const user = await User.findOne({ email });
+    if (!user) {
+        return res.json({ message: "If you registered with this email, you will receive the password reset instructions. Remember to check your spam folder." })
+    }
+    const token = crypto.randomBytes(32).toString('hex');
+    user.resetPasswordToken = token;
+    user.resetPasswordExpires = Date.now() + 3600000;
+    await user.save();
+    await sendResetPasswordEmail(user.email, token);
+    res.json({ message: "If you registered with this email, you will receive the password reset instructions. Remember to check your spam folder." });
+}
+
+export async function resetPassword(req, res) {
+    const { token, password } = req.body;
+    const user = await User.findOne({
+        resetPasswordToken: token,
+        resetPasswordExpires: { $gt: Date.now() }
+    });
+    if (!user) {
+        return res.status(400).json({ message: "Invalid or expired password reset token." });
+    }
+    user.password = password;
+    user.resetPasswordToken = undefined;
+    user.resetPasswordExpires = undefined;
+    await user.save();
+    res.json({ message: "Password reset successful! You can now log in with your new password." });
 }
