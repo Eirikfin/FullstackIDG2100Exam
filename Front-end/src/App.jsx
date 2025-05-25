@@ -1,11 +1,8 @@
 import { Route, Routes, BrowserRouter } from "react-router-dom";
 import BaseLayout from "@/layouts/BaseLayout";
 import * as Pages from "./pages";
-import { NewQuizFront } from "./pages/QuizEditorPage/NewQuizFront";
-import { NewQuizQuestion } from "./pages/QuizEditorPage/NewQuizQuestion";
 import VerifyEmail from "./pages/AuthPages/Verification";
 import DashboardWrapper from "./pages/DashboardWrapper";
-import { SelectPreviousArtifact } from "./pages/QuizEditorPage/components/selectPreviousArtifact/SelectPreviousArtifact";
 import ProtectedRoute from "./components/ProtectedRoute"
 import QuizProvider from "./context/QuizProvider";
 
@@ -37,8 +34,8 @@ function App() {
 			/>
 
 			<Route element={<BaseLayout variant="quizEditor" />}>
-				<Route path="/quiz/new" element={<NewQuizFront/>} />
-				{/* <Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/> */}
+				<Route path="/quiz/new" element={<Pages.QuizEditor/>} />
+				<Route path="/quiz/:quizId/edit" element={<Pages.QuizEditor/>} />
 			</Route>
 
 			<Route element={<BaseLayout variant="quiz" />}>
@@ -48,7 +45,6 @@ function App() {
 					<Route path="session/:sessionId/question/:questionIndex" element={<Pages.QuizQuestion/>}/>
 				</Route>
 			</Route>
-			<Route path="/test" element={<SelectPreviousArtifact/>}/>
 		</Routes>
     </BrowserRouter>
   );

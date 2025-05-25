@@ -1,0 +1,21 @@
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    
+    div {
+        width: 50%;
+        margin: 0.4rem auto;
+
+        input {
+            margin: 0.4rem 0;
+        }
+      
+    }
+    
+}
+
+// select{
+//             display: block;
+//             margin: 0 auto;
+//         }

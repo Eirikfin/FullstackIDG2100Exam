@@ -45,18 +45,18 @@ export default function QuizFront() {
     if(quiz?.cover){
         return (
         <div className="cover">
-        <h1>{quiz?.cover?.title}</h1>
-        {/*Cover image, set a fallback image if getting image fails */}
-        <img 
-        src={`${apiUrl}/${quiz?.cover?.img?.path}`} 
-        alt={quiz.cover.img.name}
-        onError={(e) => {
-            e.currentTarget.onerror = null;
-            e.currentTarget.src = "/carlos.jpg";
-        }}
-        />
-        <p>{quiz.cover.description}</p>
-        <Button onClick={() => console.log("click")} title={"Start Quiz"}/>
+            <h1>{quiz?.cover?.title}</h1>
+            {/*Cover image, set a fallback image if getting image fails */}
+            <img 
+            src={`${apiUrl}/${quiz?.cover?.img?.path}`} 
+            alt={quiz.cover.img.name}
+            onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = "/carlos.jpg";
+            }}
+            />
+            <p>{quiz.cover.description}</p>
+            <Button onClick={() => console.log("click")} title={"Start Quiz"}/>
         </div>
 
         

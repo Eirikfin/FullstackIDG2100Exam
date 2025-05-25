@@ -8,7 +8,7 @@ const QuizCard = ({ quiz }) => {
 
     // the conditional checks are temp in case some quizzes arent fitting the updated schema
     return (
-        <Link to={`/quizzes/${quiz._id}`} className={styles.card}>
+        <Link to={`/quiz/${quiz._id}/edit`} className={styles.card}>
             <div className={styles.img}>
                 {imgUrl && <img src={imgUrl} alt={quiz.cover.img.name} />}
             </div>

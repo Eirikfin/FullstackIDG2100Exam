@@ -11,20 +11,21 @@ export default function SelectCorrectAnswer({type, correctAnswer, setCorrectAnsw
             <option value="false">False</option>
         </select>
     )
+    
 //two artifacts, select one
     if (type === "selectAi") return (
         <>
         <div className={styles.container}>
-        <div>
-        <label> Artifact 1
-        <input type="radio" name="questionAnswer" value="Artifact1" onChange={(e) => setCorrectAnswer(e.target.value)}/>
-        </label>
-        </div>
-        <div>
-        <label> Artifact 2
-        <input type="radio" name="questionAnswer" value="Artifact2" onChange={(e) => setCorrectAnswer(e.target.value)}/>
-        </label>
-        </div>
+            <div>
+                <label> Artifact 1
+                    <input type="radio" name="questionAnswer" value="Artifact1" onChange={(e) => setCorrectAnswer(e.target.value)}/>
+                </label>
+            </div>
+            <div>
+                <label> Artifact 2
+                    <input type="radio" name="questionAnswer" value="Artifact2" onChange={(e) => setCorrectAnswer(e.target.value)}/>
+                </label>
+            </div>
         </div>
         {correctAnswer && <p>{correctAnswer}</p>}
         </>
