@@ -4,8 +4,8 @@
 @use './_mixins' as m;
 
 :root {
-    --bg-color: #{c.$white};
-    --bg-lighter-color: #{c.$gray-100};
+    --bg-color: #{c.$gray-100};
+    --bg-lighter-color: #{c.$white};
     --bg-darker-color: #{c.$gray-200};
     --text-color: #{c.$darkGray-400};
     --base-color: #{c.$blue};

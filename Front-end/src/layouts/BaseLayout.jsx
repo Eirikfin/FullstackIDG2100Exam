@@ -2,12 +2,13 @@ import { Outlet } from 'react-router-dom';
 import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
 import styles from './Layout.module.scss';
+import clsx from 'clsx';
 
-const BaseLayout = () => {
+const BaseLayout = ({ isHomePage = false }) => {
     return (
         <>
             <Header />
-            <main className={styles.cont}>
+            <main className={clsx(styles.cont, { [styles.margin]: !isHomePage })}>
                 <Outlet />
             </main>
             <Footer />

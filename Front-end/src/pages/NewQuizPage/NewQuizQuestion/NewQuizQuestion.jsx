@@ -128,9 +128,6 @@ export function NewQuizQuestion() {
     }
   }
 
- 
-
-
   return (
     <div className={styles.card}>
       <h2>Question {index}</h2>

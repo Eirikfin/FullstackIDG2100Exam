@@ -13,8 +13,11 @@ function App() {
   return (
     <BrowserRouter>
 		<Routes>
-			<Route path="/" element={<BaseLayout />}>
+			<Route path="/" element={<BaseLayout isHomePage={true} />}>
 				<Route index element={<Pages.Home />} />
+			</Route>
+
+			<Route path="/" element={<BaseLayout />}>
 				<Route path="/quizzes" element={<Pages.ListQuizzes />} />
 				<Route path="/contributors" element={<Pages.ResearchersPage />} />
 				<Route path="/researcher/:id" element={<Pages.ResearcherProfile />} />
@@ -34,6 +37,7 @@ function App() {
 			<Route element={<BaseLayout />}>
 				<Route path="/new-quiz" element={<NewQuizFront/>} />
 				<Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/>
+				<Route path="/dashboard/quizzes/:quizId" element={<Pages.EditQuiz/>}/>
 				<Route path="quiz/:quizId" element={<QuizProvider/>}>
 					<Route index element={<Pages.QuizFront/>}/>
 					<Route path="session/:sessionId/question/:questionIndex" element={<Pages.QuizQuestion/>}/>
