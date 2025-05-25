@@ -1,4 +1,5 @@
 import User from "../models/user.model.js";
+import Quiz from "../models/quizzes.model.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
 // promote user to either 'researcher' or 'admin'
@@ -77,10 +78,30 @@ const deleteUser = asyncHandler(async (req, res) => {
     res.status(204).end();
 });
 
+// get quizzes of current user
+const getOwnQuizzes = asyncHandler(async (req, res) => {
+    // get the userId from the middleware (authentication/authorization)
+    const userId = req.user.userId;
+
+    if (!userId) {
+        return res.status(401).json({ message: 'Unauthorized' });
+    }
+    
+    // get all quizzes that belong to user (no pagination yet...)
+    const quizzes = await Quiz.find({ researcherId: userId });
+
+    if (!quizzes.length) {
+        return res.status(404).json({ message: 'No quizzes found.' });
+    }
+    
+    return res.status(200).json({ data: quizzes });
+});
+
 const userController = {
     banUser,
     getUsers,
-    deleteUser
+    deleteUser,
+    getOwnQuizzes
 }
 
 export default userController;

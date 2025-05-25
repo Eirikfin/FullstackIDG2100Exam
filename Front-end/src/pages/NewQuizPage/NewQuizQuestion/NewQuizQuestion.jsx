@@ -1,10 +1,11 @@
+import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import styles from "./newQuestion.module.scss";
-import { useState, useEffect } from "react";
-import StimuliInput from "./pagecomponents/StimuliInput/StimuliInput";
-import SelectCorrectAnswer from "./pagecomponents/selectCorrectAnswer/SelectCorrectAnswer";
-import { useAuth } from "../../../hooks/useAuth";
+import StimuliInput from "./components/StimuliInput/StimuliInput";
+import SelectCorrectAnswer from "./components/selectCorrectAnswer/SelectCorrectAnswer";
+import { useAuth } from "@/hooks/useAuth";
 const apiUrl = import.meta.env.VITE_API_URL;
+
 export function NewQuizQuestion() {
   const { quizId, index } = useParams();
   const { accessToken } = useAuth();
@@ -68,7 +69,7 @@ export function NewQuizQuestion() {
 
     try {
       const response = await fetch(
-        `${apiUrl}/api/v1/quiz/${quizId}/question/new`,
+        `${apiUrl}/api/v1/quizzes/${quizId}/question/new`,
         {
           method: "PATCH",
           headers: {
@@ -94,20 +95,20 @@ export function NewQuizQuestion() {
     }
   };
 
-   //reset states when form is submitted:
- const resetForm = () => {
-  setQuestionType("");
-  setQuestionText("");
-  setCorrectAnswer("");
-  setArtifact1(null);
-  setArtifact2(null);
-  setIsAi1(false);
-  setIsAi2(false);
-  setTechnical("");
-  setConsiderations("");
-  setRequired(false);
-  setError("");
-};
+	//reset states when form is submitted:
+	const resetForm = () => {
+		setQuestionType("");
+		setQuestionText("");
+		setCorrectAnswer("");
+		setArtifact1(null);
+		setArtifact2(null);
+		setIsAi1(false);
+		setIsAi2(false);
+		setTechnical("");
+		setConsiderations("");
+		setRequired(false);
+		setError("");
+	};
 
   const addQuestion = async () => {
     const success = await handleSubmit();
@@ -126,9 +127,6 @@ export function NewQuizQuestion() {
     navigate("/dashboard");
     }
   }
-
- 
-
 
   return (
     <div className={styles.card}>

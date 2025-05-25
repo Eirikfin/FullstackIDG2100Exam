@@ -1,12 +1,9 @@
 import { useContext, useState } from "react";
-import { QuizContext } from "../../../context/QuizContext";
-import Button from "../../../components/Button/Button";
 import { useNavigate, useParams } from "react-router-dom";
+import { QuizContext } from "@/context/QuizContext";
+import Button from "@/components/Button/Button";
 
 const apiUrl = import.meta.env.VITE_API_URL;
-
-
-
 
 export default function QuizFront() {
     const quiz = useContext(QuizContext)
@@ -41,14 +38,12 @@ export default function QuizFront() {
             }
 
             navigate(`session/${data._id}/question/1`);
-        }catch(err){
+        } catch(err){
             console.log(err);
         }
     }
 
-
-
-    if(quiz?.cover){
+    if (quiz?.cover) {
         return (
         <div className="cover">
         <h1>{quiz?.cover?.title}</h1>

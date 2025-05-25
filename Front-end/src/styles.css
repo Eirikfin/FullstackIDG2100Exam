@@ -49,10 +49,10 @@ td {
     padding: 10px;
     text-align: center;
 }
-
+/* 
 main p {
     max-width: 40ch;
-}
+} */
 
 .error {
     color: rgb(245, 18, 18);

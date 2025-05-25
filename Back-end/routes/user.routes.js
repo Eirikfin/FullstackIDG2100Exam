@@ -9,5 +9,6 @@ router.patch('/:id/promote', authenticateToken, authorizeRoles('admin'), promote
 router.patch('/:id/ban', authenticateToken, authorizeRoles('admin'), userController.banUser);
 router.delete('/:id', authenticateToken, authorizeRoles('admin'), userController.deleteUser);
 router.get('/', userController.getUsers);
+router.get('/me/quizzes', authenticateToken, authorizeRoles('researcher'), userController.getOwnQuizzes);
 
 export default router;
