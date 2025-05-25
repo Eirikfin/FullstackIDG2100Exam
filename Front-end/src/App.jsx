@@ -25,6 +25,8 @@ function App() {
 
 			<Route path="/login" element={<Pages.Login />} />
 			<Route path="/signup" element={<Pages.Signup />} />
+			<Route path="/forgot-password" element={<Pages.ForgotPassword />} />
+			<Route path="/reset-password" element={<Pages.ResetPassword />} />
 			<Route path="/verify-email" element={<VerifyEmail />} />
 
 			<Route path="/dashboard" element={
@@ -50,3 +52,4 @@ function App() {
 }
 
 export default App;
+

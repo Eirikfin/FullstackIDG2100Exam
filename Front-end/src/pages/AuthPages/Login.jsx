@@ -74,6 +74,7 @@ export default function Login() {
                   disabled={loading}>{loading ? 'Logging in' : 'Log in'}
                 </button>
               <span className={styles.info}>Don't have an account? <Link to="/signup" className={styles.link}>Sign up</Link></span>
+              <span className={styles.info}>Forgot password? <Link to="/forgot-password" className={styles.link}>Forgot password</Link></span>
               {error && <div>{error}</div>}
             </form>
           </div>
