@@ -10,6 +10,13 @@ const sessionSchema = mongoose.Schema({
     // when they started and ended the quiz
     startTime: {type: Date},
     endTime: {type: Date},
+
+    //state of session
+    status: {
+        type: String,
+        enum: ["active", "abandoned", "finished"],
+        required: true
+    },
     //taken from Oblig 2: Eirik
     demographics: {
         gender:{

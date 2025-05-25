@@ -55,9 +55,24 @@ export function SelectPreviousArtifact({ setArtifact, setArtifactWindow }) {
 
       {artifacts.length > 0 ? (
         <div className={styles.container}>
-          <button className={styles.close_btn} onClick={() => setArtifactWindow(false)}>Close</button>
+          <button
+            className={styles.close_btn}
+            onClick={() => setArtifactWindow(false)}
+          >
+            Close
+          </button>
           {artifacts.map((item) => (
+            // role, tabIndex onKeyDown added for keyboard navigation
             <div
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  setArtifact(item.artifact);
+                  setArtifactWindow(false);
+                }
+         
+              }}
               onClick={() => {
                 setArtifact(item.artifact);
                 setArtifactWindow(false);

@@ -46,7 +46,8 @@ export async function signup(req, res) {
             email,
             password,
             verificationToken,
-            isVerified: false
+            isVerified: false,
+            isBanned: false
         });
         await user.save();
         await sendVerificationEmail(email, verificationToken);
@@ -67,6 +68,10 @@ export async function login(req, res) {
     if (!user)
         return res.status(401).json({ message: "Invalid credentials" });
 
+    if (user.isBanned) {
+        return res.status(403).json({ message: "Your account has been banned. Please contact support for more information." });
+    }
+      
     if (!user.isVerified) {
         return res.status(403).json({ message: "Please verify your email before logging in." });
     }
@@ -130,6 +135,7 @@ export async function verifyEmail(req, res) {
     if (!user) {
         return res.status(400).json({ message: "Invalid or expired verification token." });
     }
+
     user.isVerified = true;
     user.verificationToken = undefined;
     await user.save();

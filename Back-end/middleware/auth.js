@@ -10,6 +10,8 @@ if (!ACCESS_TOKEN_SECRET || !REFRESH_TOKEN_SECRET) {
 //authorize role
 export function authorizeRoles(...roles) {
     return (req, res, next) => {
+        console.log(req.user.role);
+
         if (!roles.includes(req.user.role)) {
             return res.status(403).json({ message: "Forbidden" });
         }
@@ -17,17 +19,22 @@ export function authorizeRoles(...roles) {
     };
 }
 
-
 //authorizing accesstoken
 export const authenticateToken = (req, res, next) => {
     const authHeader = req.headers['authorization'];
     const token = authHeader?.split(' ')[1];
-    if (!token)
-        return res.sendStatus(401);
+
+    console.log(token);
+    if (!token) return res.sendStatus(401);
 
     jwt.verify(token, ACCESS_TOKEN_SECRET, (err, payload) => {
-        if (err)
+        if (err) {
+            // detect expiration specifically
+            console.log(err);
+            if (err.name === 'TokenExpiredError') return res.sendStatus(401);
             return res.sendStatus(403);
+          }
+        
         req.user = payload;
         next();
     });

@@ -7,6 +7,7 @@ import VerifyEmail from "./pages/AuthPages/Verification";
 import DashboardWrapper from "./pages/DashboardWrapper";
 import { SelectPreviousArtifact } from "./pages/NewQuizPage/NewQuizQuestion/pagecomponents/selectPreviousArtifact/SelectPreviousArtifact";
 import ProtectedRoute from "./components/ProtectedRoute"
+import QuizProvider from "./context/QuizProvider";
 
 function App() {
 	return (
@@ -34,6 +35,17 @@ function App() {
 				<Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion />} />
 				<Route path="/test" element={<SelectPreviousArtifact />} />
 				<Route path="/researcher/:id" element={<Pages.ResearcherProfile />} />
+        <Route element={<BaseLayout />}>
+          <Route path="/new-quiz" element={<NewQuizFront/>} />
+				  <Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/>
+
+          <Route path="quiz/:quizId" element={<QuizProvider/>}>
+            <Route index element={<Pages.QuizFront/>}/>
+            <Route path="session/:sessionId/question/:questionIndex" element={<Pages.QuizQuestion/>}/>
+          </Route>
+        </Route>
+        <Route path="/test" element={<SelectPreviousArtifact/>}/>
+        <Route path="/researcher/:id" element={<Pages.ResearcherProfile />} />
 				<Route path="/quizzes" element={<Pages.ListQuizzes />} />
 			</Routes>
 		</BrowserRouter>
