@@ -74,7 +74,7 @@ export async function login(req, res) {
     if (user.isBanned) {
         return res.status(403).json({ message: "Your account has been banned. Please contact support for more information." });
     }
-      
+
     if (!user.isVerified) {
         return res.status(403).json({ message: "Please verify your email before logging in." });
     }
@@ -119,12 +119,21 @@ export function refresh(req, res) {
     if (!token)
         return res.sendStatus(401);
 
-    jwt.verify(token, REFRESH_TOKEN_SECRET, (err, payload) => {
+    jwt.verify(token, REFRESH_TOKEN_SECRET, async (err, payload) => {
         if (err)
             return res.sendStatus(403);
 
+        const user = await User.findById(payload.userId);
+        if (!user) return res.sendStatus(401);
+
         const newAccessToken = jwt.sign(
-            { userId: payload.userId, username: payload.username, role: payload.role },
+            {
+                userId: user._id,
+                username: user.username,
+                firstname: user.firstname,
+                lastname: user.lastname,
+                role: user.role
+            },
             ACCESS_TOKEN_SECRET,
             { expiresIn: '15m' }
         );
