@@ -108,7 +108,7 @@ export default function QuizQuestion() {
     //next page:
     const nextPage = () => {
         if(questionIndex >= quiz.questions.length) {
-            return
+            navigate(`/quiz/${quizId}/session/${sessionId}/demographics`);
         }else{
             navigate(`/quiz/${quizId}/session/${sessionId}/question/${parseInt(questionIndex) + 1}`)
         }
