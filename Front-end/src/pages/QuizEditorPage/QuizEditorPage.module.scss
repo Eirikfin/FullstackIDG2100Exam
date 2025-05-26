@@ -16,7 +16,7 @@
     align-self: center;
     width: 800px;
     background-color: var(--bg-color);
-    border: 1px solid var(--bg-lighter-color);
+    border: 1px solid var(--bg-contrast-color);
     padding: 1.8rem 2.4rem;
     border-radius: 0.6rem;
     // #4 taken from https://getcssscan.com/css-box-shadow-examples
@@ -31,18 +31,39 @@
     width: 100%;
 }
 
-.title {
+.title, .question, .select {
     width: 100%;
-    height: 2.8rem;
-    font-size: f.$font-lg;
-    border: 1px solid var(--bg-darker-color);
+    border: 1px solid var(--bg-contrast-color);
     background: none;
     outline: none;
-    padding: 0.4rem 0.8rem;
     border-radius: 0.4rem;
 
     &:focus {
         outline: 2px solid var(--accent-color);
+    }
+}
+
+.title {
+    height: 2.8rem;
+    font-size: f.$font-lg;
+    padding: 0.4rem 0.8rem;
+}
+
+.question, .select {
+    height: 2.2rem;
+    padding: 0 0.8rem;
+}
+
+.question {
+    &__header {
+        display: flex;
+        width: 100%;
+        gap: 0.8rem;
+    }
+
+    &__label {
+        display: flex;
+        flex: 1;
     }
 }
 
@@ -59,10 +80,10 @@
     position: relative;
     width: 100%;
     height: 200px;
-    margin: 0.8rem 0;
+    margin: 1.2rem 0;
 
     &__dotted {
-        border: dashed 2px var(--bg-darker-color);
+        border: dashed 2px var(--bg-contrast-color);
     }
 
     &__svg {
@@ -83,4 +104,16 @@
 
 .add {
     width: 12rem;
+}
+
+.h1 {
+    font-size: f.$font-lg;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+}
+
+.h2 {
+    font-size: f.$font-md;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
 }

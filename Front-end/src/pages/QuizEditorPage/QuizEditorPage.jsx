@@ -35,27 +35,39 @@ function QuizEditorPage() {
         if (!quizId || newlyCreated) return;
         
         const fetchQuiz = async () => {
-          try {
-            const res = await fetch(`${apiUrl}/api/v1/quizzes/${quizId}`);
-            const data = await res.json();
-      
-            setTitle(data.cover.title || "");
-            setDescription(data.cover.description || "");
-            setFeedback(data.cover.feedback || "afterQuestion");
-            setCoverImg(data.cover.coverImg)
-          } catch (err) {
-            console.error(err);
-            setError("Failed to load quiz",);
-          }
+            try {
+                const res = await fetch(`${apiUrl}/api/v1/quizzes/${quizId}`, {
+                    method: "GET",
+                    headers: {
+                        authorization: `Bearer ${accessToken}`
+                    },
+                });
+                
+                const data = await res.json();
+        
+                console.log(data);
+                setTitle(data.cover.title);
+                setDescription(data.cover.description);
+                setFeedback(data.feedback);
+                setCoverImg(data.cover.img.path);
+                setQuestions(data.questions);
+            } catch (err) {
+                console.error(err);
+                setError("Failed to load quiz",);
+            }
         };
       
         fetchQuiz();
-      }, [quizId, newlyCreated]);
+      }, [quizId, newlyCreated, accessToken]);
       
 
     //upload quiz-cover to api and reroute to creating questions
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        // cannot POST if quiz is getting edited
+
+        if (quizId) return;
         try {
 
             //payload to api:
@@ -101,20 +113,47 @@ function QuizEditorPage() {
         setQuestions((prev) => [...prev, { id: Date.now() }]);
     };
 
-    // const removeQuestion = (id) => {
-    //     setQuestions((prev) => prev.filter((q) => q.id !== id));
-    // };
+    const deleteQuestion = async (id, isCreated) => {
+        if (isCreated) {
+            try {
+                const response = await fetch(`${apiUrl}/api/v1/quizzes/${quizId}/question/${id}`, {
+                    method: "DELETE",
+                    headers: {
+                        authorization: `Bearer ${accessToken}`,
+                    },
+                });
+                if (!response.ok) {
+                    throw new Error("Failed to delete question from server");
+                }
+            } catch (error) {
+                console.error(error);
+                return;
+            }
+        }
+
+        // remove question locally
+        setQuestions(prev => prev.filter(q => (q._id ?? q.id) !== id));
+    };      
  
+    const updateQuestionId = (tempId, realId) => {
+        setQuestions((prevQuestions) =>
+            prevQuestions.map((q) =>
+                q.id === tempId ? { ...q, _id: realId } : q
+            )
+        );
+    };
+
     return (
         <div className={styles.cont}>
             {/* <QuizEditorMenu /> */}
             <div className={styles.card}>
-                <h1 className="title">Quiz Cover</h1>
+                <h1 className={styles.h1}>Quiz Cover</h1>
                 <form className={styles.form} onSubmit={handleSubmit}>
                     <label htmlFor="Title">
                         <input name="Title"
                             className={styles.title}
                             onChange={(e) => setTitle(e.target.value)}
+                            value={title}
                             type="text"
                             required={true}
                             placeholder="Title"
@@ -138,7 +177,7 @@ function QuizEditorPage() {
                     </div>
                     
                     <label htmlFor="Cover-img">
-                        <button onClick={() => inputCoverImg.current?.click()} type="button">Add cover image</button>
+                        <button onClick={() => inputCoverImg.current?.click()} type="button">Upload cover</button>
                         <input 
                         name="Cover-img" 
                         type="file" accept="image/*"
@@ -148,21 +187,29 @@ function QuizEditorPage() {
                     </label>
 
                     <label htmlFor="Description" className={styles.col}>Description
-                        <textarea name="Description" onChange={(e) => setDescription(e.target.value)} required={true}></textarea>
+                        <textarea name="Description" onChange={(e) => setDescription(e.target.value)} value={description} required={true}></textarea>
                     </label>            
                     <label htmlFor="feedback" className={styles.row}> When will participant feedback be given?
-                        <select name="feedback" onChange={(e) => setFeedback(e.target.value)}>
+                        <select name="feedback" onChange={(e) => setFeedback(e.target.value)} value={feedback}>
                             <option value="afterQuestion">After Question</option>
                             <option value="afterQuiz">After Quiz</option>
                         </select>
                     </label>
-                    <input type="submit" value={'Add cover'}/>
+                    <input type="submit" value="Save"/>
                     {error && (<p>{error}</p>)}
                 </form>
             </div>
 
             {questions && questions.map((q, idx) => (
-              <QuizQuestion key={q.id} index={idx + 1} />
+                <QuizQuestion 
+                    key={q._id ?? q.id} 
+                    index={idx + 1} 
+                    id={q._id ?? q.id}
+                    question={q} 
+                    isCreated={!!q._id} 
+                    deleteQuestion={deleteQuestion} 
+                    onSaveIdUpdate={updateQuestionId} 
+                />
             ))}
 
             <button className={styles.add} onClick={addQuestion} disabled={!quizId}>
@@ -172,4 +219,4 @@ function QuizEditorPage() {
     )
 }
 
-export default QuizEditorPage;
+export default QuizEditorPage;1748224340874

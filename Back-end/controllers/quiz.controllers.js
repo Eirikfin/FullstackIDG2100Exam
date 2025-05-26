@@ -14,18 +14,26 @@ export const getQuizzes = async (req, res) => {
     }
 };
 
-//get a quiz from id:
-export const getQuiz = async (req, res) => {
-    try{
+// get a quiz from id, but check if it is either public (for viewers) or is fetched from an authorized researcher
+const getQuiz = async (req, res) => {
+    try {
+        const userId = req?.user.userId;
         const quiz = await Quiz.findById(req.params.id);
 
-        if(!quiz) {
-            return res.status(404).json({ message: "Quiz was not found" })
+        if (!quiz) return res.status(404).json({ message: "Quiz was not found" });
+
+        // compare researcher ID of the one requesting to view the quiz
+        const isOwner = userId && quiz.researcherId.toString() === userId;
+        console.log(isOwner);
+        const isPublic = quiz.status === 'public';
+
+        if (!isPublic && !isOwner) {
+            return res.status(403).json({ message: "You are not authorized to view this quiz" });
         }
 
-        return res.status(200).json(quiz)
-    }catch(err){
-        return res.status(500).json({ message: "Server error", error: err.message});
+        return res.status(200).json(quiz);
+    } catch (err) {
+        return res.status(500).json({ message: "Server error", error: err.message });
     }
 }
 
@@ -97,12 +105,46 @@ export const addQuestion = async (req, res) => {
 
     await quiz.save();
 
-    return res.status(200).json({message: "Added Question!", quiz: quiz});
+    // retrieve the last question after saving (so this one...)
+    const addedQuestion = quiz.questions[quiz.questions.length - 1];
+
+    return res.status(200).json({ message: "Added Question!", quiz: quiz, questionId: addedQuestion._id });
 
     }catch(err){
         return res.status(500).json({message: "Server Error", error: err.message});
     }
 }   
+
+const updateQuestion = asyncHandler(async (req, res) => {
+    //
+})
+
+const deleteQuestion = asyncHandler(async (req, res) => {
+    const quizId = req.params.id;
+    const questionId = req.params.questionId;
+  
+    const quiz = await Quiz.findById(quizId);
+    if (!quiz) return res.status(404).json({ message: "Quiz was not found" });
+
+    if (req.user.userId != quiz.researcherId){
+        return res.status(403).json({message: "Can not edit someone else's quiz."});
+    }
+  
+    const questionIndex = quiz.questions.findIndex(
+        (q) => q._id.toString() === questionId
+    );
+
+    if (questionIndex === -1) {
+      return res.status(404).json({ message: "Question not found in quiz" });
+    }
+  
+    // remove question from array
+    quiz.questions.splice(questionIndex, 1);
+    await quiz.save();
+  
+    res.status(200).json({ message: "Question deleted successfully" });
+});
+  
 
 // count how many quizzes exists using `countDocuments()` method
 const countQuizzes = asyncHandler(async (req, res) => {
@@ -129,5 +171,7 @@ const countQuizzes = asyncHandler(async (req, res) => {
 });
 
 export const quizController = {
+    getQuiz,
+    deleteQuestion,
     countQuizzes
 }

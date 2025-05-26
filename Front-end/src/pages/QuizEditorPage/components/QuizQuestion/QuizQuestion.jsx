@@ -7,7 +7,7 @@ import styles from "@/pages/QuizEditorPage/QuizEditorPage.module.scss";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
-const QuizQuestion = ({ index }) => {
+const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveIdUpdate }) => {
     const { quizId } = useParams();
     const { accessToken } = useAuth();
     // const navigate = useNavigate();
@@ -47,6 +47,18 @@ const QuizQuestion = ({ index }) => {
         }
     }, [questionType, questionText, correctAnswer, artifact1, technical]);
 
+    useEffect(() => {
+        setQuestionType(question.questionType);
+        setQuestionText(question.questionText);
+        setCorrectAnswer(question.correctAnswer);
+        setArtifact1(question.artifacts[0] || null);
+        setArtifact2(question.artifacts[1] || null);
+        setIsAi1(question.artifacts[0]?.aiGenerated || null);
+        setIsAi2(question.artifacts[1]?.aiGenerated || null);
+        setTechnical(question.explaination.technical);
+        setConsiderations(question.explaination.considerations);
+      }, [question]);
+
     const handleSubmit = async () => {
 
         //array of artifacts add if aigenerated(true or false), check if questionType is "selectAi", if so add second artifact:
@@ -80,11 +92,15 @@ const QuizQuestion = ({ index }) => {
                 authorization: `Bearer ${accessToken}`,
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify(payload),
+                body: JSON.stringify(payload),
             }
         );
 
         const data = await response.json();
+
+        // console.log(data.quiz);
+        console.log(id, data.questionId);
+        onSaveIdUpdate(id, data.questionId);
 
         if (!response.ok) {
             setError(data.error);
@@ -100,24 +116,30 @@ const QuizQuestion = ({ index }) => {
     };
 
     //reset states when form is submitted:
-    const resetForm = () => {
-        setQuestionType("");
-        setQuestionText("");
-        setCorrectAnswer("");
-        setArtifact1(null);
-        setArtifact2(null);
-        setIsAi1(false);
-        setIsAi2(false);
-        setTechnical("");
-        setConsiderations("");
-        setRequired(false);
-        setError("");
-    };
+    // const resetForm = () => {
+    //     setQuestionType("");
+    //     setQuestionText("");
+    //     setCorrectAnswer("");
+    //     setArtifact1(null);
+    //     setArtifact2(null);
+    //     setIsAi1(false);
+    //     setIsAi2(false);
+    //     setTechnical("");
+    //     setConsiderations("");
+    //     setRequired(false);
+    //     setError("");
+    // };
 
     const addQuestion = async () => {
-        const success = await handleSubmit();
-        if (success) resetForm()
+        await handleSubmit();
+        // if (success) resetForm()
     }
+
+    const handleDeleteQuestion = () => {
+        deleteQuestion(id, isCreated);
+        console.log('id', id);
+        console.log('isCreated', isCreated);
+    };
 
     // const publishQuiz = async () => {
     //     const success = await handleSubmit();
@@ -130,20 +152,25 @@ const QuizQuestion = ({ index }) => {
 
     return (
         <div className={styles.card}>
-            <h2>Question {index}</h2>
+            <h2 className={styles.h2}>Question {index}</h2>
             <div>
-                <div>
-                    <label htmlFor="questionText">
+                <div className={styles.question__header}>
+                    <label htmlFor="questionText" className={styles.question__label}>
                         <input
                             id="questionText"
+                            className={styles.question}
                             type="text"
                             onChange={(e) => setQuestionText(e.target.value)}
+                            value={questionText}
+                            maxLength={65}
+                            placeholder="Question"
                         />
                     </label>
                     <label htmlFor="questionType">
-                        {" "}
                         <select
                             name="questionType"
+                            id="questionType"
+                            className={styles.select}
                             value={questionType}
                             onChange={(e) => setQuestionType(e.target.value)}
                         >
@@ -205,7 +232,8 @@ const QuizQuestion = ({ index }) => {
 
             </div>
         {error && <p>{error}</p>}
-        <button type="button" onClick={addQuestion} disabled={required}>Save</button>
+        <button type="button" onClick={addQuestion} disabled={!required}>Save</button>
+        <button onClick={handleDeleteQuestion}>Delete</button>
         {/* {required && (
             <div className={styles.buttons}>
             <button type="button" onClick={addQuestion}>Add Question</button>

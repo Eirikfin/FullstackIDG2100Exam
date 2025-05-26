@@ -10,8 +10,6 @@ if (!ACCESS_TOKEN_SECRET || !REFRESH_TOKEN_SECRET) {
 //authorize role
 export function authorizeRoles(...roles) {
     return (req, res, next) => {
-        console.log(req.user.role);
-
         if (!roles.includes(req.user.role)) {
             return res.status(403).json({ message: "Forbidden" });
         }
@@ -25,7 +23,6 @@ export const authenticateToken = (req, res, next) => {
     const authHeader = req.headers['authorization'];
     const token = authHeader?.split(' ')[1];
 
-    console.log(token);
     if (!token) return res.sendStatus(401);
 
     jwt.verify(token, ACCESS_TOKEN_SECRET, (err, payload) => {
@@ -40,3 +37,45 @@ export const authenticateToken = (req, res, next) => {
         next();
     });
 }
+
+// for routes that also serve public content
+export const optionalAuthenticateToken = (req, _, next) => {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader?.split(' ')[1];
+
+    console.log('hi token', token);
+
+    if (!token) {
+        req.user = null;
+        return next();
+    }
+
+    jwt.verify(token, ACCESS_TOKEN_SECRET, (err, payload) => {
+        if (err) {
+            console.error("JWT VERIFY ERROR:", err);
+            req.user = null;
+        } else {
+            console.error("JWT PAYLOAD:", payload);
+            req.user = payload;
+        }
+
+        console.log(next);
+        next();
+    });
+    
+};
+
+export function optionalAuthorizeRoles(...roles) {
+    return (req, res, next) => {
+        // if user is not logged in, just continue (optional access)
+        if (!req.user) return next();
+    
+        // if user is logged in but doesn't have required role
+        if (!roles.includes(req.user.role)) {
+            return res.status(403).json({ message: "Forbidden: insufficient role" });
+        }
+    
+        next();
+    };
+}
+  

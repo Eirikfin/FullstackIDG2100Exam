@@ -3,83 +3,85 @@ import styles from "./StimuliInput.module.scss";
 import { useAuth } from "@/hooks/useAuth";
 import { ArtifactRender } from "@/components/ArtifactRender/ArtifactRender";
 import { SelectPreviousArtifact } from "../SelectPreviousArtifact/SelectPreviousArtifact";
+import clsx from "clsx";
+
 const apiUrl = import.meta.env.VITE_API_URL;
 
 export default function StimuliInput({
-  type,
-  artifact1,
-  artifact2,
-  setArtifact1,
-  setArtifact2,
-  isAi1,
-  isAi2,
-  setIsAi1,
-  setIsAi2,
+	type,
+	artifact1,
+	artifact2,
+	setArtifact1,
+	setArtifact2,
+	isAi1,
+	isAi2,
+	setIsAi1,
+	setIsAi2,
 }) {
-  //states:
-  const [error, setError] = useState("");
-  const [artifactWindow, setArtifactWindow] = useState(false);
-  const [selectingArtifactSlot, setSelectingArtifactSlot] = useState(null);
+	//states:
+	const [error, setError] = useState("");
+	const [artifactWindow, setArtifactWindow] = useState(false);
+	const [selectingArtifactSlot, setSelectingArtifactSlot] = useState(null);
 
-  //input refs
-  const fileInputRef1 = useRef(null); // for artifact1
-  const fileInputRef2 = useRef(null); // for artifact2
-  const fileInputRefIsAi = useRef(null); // for "isAi" single artifact mode
+	//input refs
+	const fileInputRef1 = useRef(null); // for artifact1
+	const fileInputRef2 = useRef(null); // for artifact2
+	const fileInputRefIsAi = useRef(null); // for "isAi" single artifact mode
 
-  //variables:
-  const { accessToken } = useAuth();
+	//variables:
+	const { accessToken } = useAuth();
 
-  //upload artifact to backend:
-  const uploadArtifact = async (e, setArtifact) => {
-    try {
-      const artifact = e.target.files[0];
-      const formData = new FormData();
-      formData.append("file", artifact);
+	//upload artifact to backend:
+	const uploadArtifact = async (e, setArtifact) => {
+		try {
+		const artifact = e.target.files[0];
+		const formData = new FormData();
+		formData.append("file", artifact);
 
-      const response = await fetch(`${apiUrl}/api/v1/artifact/new`, {
-        method: "POST",
-        headers: {
-          authorization: `Bearer ${accessToken}`,
-        },
-        body: formData,
-      });
+		const response = await fetch(`${apiUrl}/api/v1/artifact/new`, {
+			method: "POST",
+			headers: {
+			authorization: `Bearer ${accessToken}`,
+			},
+			body: formData,
+		});
 
-      const data = await response.json();
+		const data = await response.json();
 
-      if (!response.ok) {
-        setError(data.message);
-        throw Error("failed to upload artifact");
-      }
-      console.log(data);
+		if (!response.ok) {
+			setError(data.message);
+			throw Error("failed to upload artifact");
+		}
+		console.log(data);
 
-      setArtifact(data.artifact);
-    } catch (err) {
-      console.log(err);
-    }
-  };
+		setArtifact(data.artifact);
+		} catch (err) {
+		console.log(err);
+		}
+	};
 
-  const toggleArtifacts = (slot) => {
-    setSelectingArtifactSlot(slot);
-    setArtifactWindow(true);
-  };
+	const toggleArtifacts = (slot) => {
+		setSelectingArtifactSlot(slot);
+		setArtifactWindow(true);
+	};
 
 
   const handleUploadClick = (slot) => {
-    if (slot === "artifact1") {
-    fileInputRef1.current?.click();
-  } else if (slot === "artifact2") {
-    fileInputRef2.current?.click();
-  } else if (slot === "isAi") {
-    fileInputRefIsAi.current?.click();
-  }
+	if (slot === "artifact1") {
+		fileInputRef1.current?.click();
+	} else if (slot === "artifact2") {
+		fileInputRef2.current?.click();
+	} else if (slot === "isAi") {
+		fileInputRefIsAi.current?.click();
+	}
   }
 
   if (type === "isAi")
     return (
       <div>
-        <p>Upload artifact</p>
+        <p>Stimuli</p>
         <button onClick={() => toggleArtifacts("artifact1")} type="button">
-          Choose previous artifact
+          Previous stimuli
         </button>
         <button type="button" onClick={() => handleUploadClick("isAi")}>Upload new Artifact</button>
         {artifactWindow && (
@@ -93,11 +95,10 @@ export default function StimuliInput({
           />
         )}
 
-        {artifact1 && (
-          <div>
-            <ArtifactRender artifact={artifact1} />
-          </div>
-        )}
+		<div className={clsx(styles.artifact, { [styles.dashed]: !artifact1 })}>
+			{artifact1 && (<ArtifactRender artifact={artifact1} />)}
+		</div>
+
         <input
           name="artifact1"
           ref={fileInputRefIsAi}
@@ -106,7 +107,7 @@ export default function StimuliInput({
           onChange={(e) => uploadArtifact(e, setArtifact1)}
         />
         <label htmlFor="isAiGenerated">
-          Is artifact ai generated?
+          AI-generated
           <input
             id="isAiGenerated1"
             name="isAiGenerated1"
@@ -120,13 +121,13 @@ export default function StimuliInput({
   if (type === "selectAi")
     return (
       <div>
-        <p>Upload artifacts</p>
+        <p>Stimuli</p>
         <div className={styles.container}>
-          <div className={styles.Artifact1}>
+          <div className={styles.artifact__cont}>
             <button onClick={() => toggleArtifacts("artifact1")} type="button">
-              Choose previous artifact
+              Previous stimuli
             </button>
-            <button type="button" onClick={() => handleUploadClick("artifact1")}>Upload new Artifact</button>
+            <button type="button" onClick={() => handleUploadClick("artifact1")}>Upload new artifact</button>
             {artifactWindow && (
               <SelectPreviousArtifact
                 setArtifact={
@@ -144,14 +145,11 @@ export default function StimuliInput({
               style={{display: "none"}}
               onChange={(e) => uploadArtifact(e, setArtifact1)}
             />
-            {artifact1 && (
-              <div>
-                <h3>Artifact 1</h3>
-                <ArtifactRender artifact={artifact1} />
-              </div>
-            )}
+            <div className={clsx(styles.artifact, { [styles.dashed]: !artifact1 })}>
+				{artifact1 && (<ArtifactRender artifact={artifact1} />)}
+            </div>
             <label htmlFor="isAiGenerated">
-              Is artifact ai generated?
+              AI-generated
               <input
                 id="isAiGenerated1"
                 name="isAiGenerated1"
@@ -161,11 +159,11 @@ export default function StimuliInput({
               />
             </label>
           </div>
-          <div className={styles.Artifact2}>
+          <div className={styles.artifact__cont}>
             <button onClick={() => toggleArtifacts("artifact2")} type="button">
-              Choose previous artifact
+              Previous stimuli
             </button>
-            <button type="button" onClick={() => handleUploadClick("artifact2")}>Upload new Artifact</button>
+            <button type="button" onClick={() => handleUploadClick("artifact2")}>Upload new artifact</button>
             {artifactWindow && (
               <SelectPreviousArtifact
                 setArtifact={
@@ -177,26 +175,23 @@ export default function StimuliInput({
               />
             )}
             <input
-              name="artifact2"
-              type="file"
-              ref={fileInputRef2}
-              style={{ display: "none"}}
-              onChange={(e) => uploadArtifact(e, setArtifact2)}
+				name="artifact2"
+				type="file"
+				ref={fileInputRef2}
+				style={{ display: "none"}}
+				onChange={(e) => uploadArtifact(e, setArtifact2)}
             />
-            {artifact2 && (
-              <div>
-                <h3>Artifact 2</h3>
-                <ArtifactRender artifact={artifact2} />
-              </div>
-            )}
+            <div className={clsx(styles.artifact, { [styles.dashed]: !artifact2 })}>
+				{artifact2 && (<ArtifactRender artifact={artifact2} />)}
+            </div>
             <label htmlFor="isAiGenerated">
-              Is artifact ai generated?
-              <input
-                id="isAiGenerated1"
-                name="isAiGenerated1"
-                type="checkbox"
-                checked={isAi2}
-                onChange={(e) => setIsAi2(e.target.checked)}
+				AI-generated
+				<input
+					id="isAiGenerated1"
+					name="isAiGenerated1"
+					type="checkbox"
+					checked={isAi2}
+					onChange={(e) => setIsAi2(e.target.checked)}
               />
             </label>
           </div>
