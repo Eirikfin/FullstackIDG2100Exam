@@ -39,7 +39,12 @@ function App() {
 			<Route element={<BaseLayout />}>
 				<Route path="/new-quiz" element={<NewQuizFront/>} />
 				<Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/>
-				<Route path="/dashboard/quizzes/:quizId" element={<Pages.EditQuiz/>}/>
+				 <Route path="quiz/:quizId" element={<QuizProvider/>}>
+            <Route index element={<Pages.QuizFront/>}/>
+            <Route path="session/:sessionId/question/:questionIndex" element={<Pages.QuizQuestion/>}/>
+			<Route path="session/:sessionId/demographics" element={<Pages.SessionDemographics/>}/>
+			<Route path="session/:sessionId/results" element={<Pages.SessionResult/>}/>
+          <Route path="/dashboard/quizzes/:quizId" element={<Pages.EditQuiz/>}/>
 				<Route path="quiz/:quizId" element={<QuizProvider/>}>
 					<Route index element={<Pages.QuizFront/>}/>
 					<Route path="session/:sessionId/question/:questionIndex" element={<Pages.QuizQuestion/>}/>
@@ -47,6 +52,7 @@ function App() {
 			</Route>
 			<Route path="/test" element={<SelectPreviousArtifact/>}/>
 		</Routes>
+
     </BrowserRouter>
   );
 }
