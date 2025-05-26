@@ -41,7 +41,7 @@ app.use(requestLogger);
 //routes:
 app.use("/api/v1/user", userRoutes);
 // routes for quizzes
-app.use("/api/v1/quiz", quizRoutes);
+app.use("/api/v1/quizzes", quizRoutes);
 // routes for participant sessions:
 app.use("/api/v1/session", sessionRoutes)
 //routes for artifacts:

@@ -11,7 +11,7 @@ export default function QuizProvider() {
     useEffect(() => {
         const fetchQuiz = async () => {
             try{
-                const response = await fetch(`${apiUrl}/api/v1/quiz/${quizId}`)
+                const response = await fetch(`${apiUrl}/api/v1/quizzes/${quizId}`)
 
                 const data = await response.json()
 
