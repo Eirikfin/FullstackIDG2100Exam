@@ -50,8 +50,25 @@ export const addAnswer = async (req, res) => {
 }
 //add demograpics and conclude the session:
 export const addDemoGraphics = async (req, res) => {
+    try{
+        const {status, demographics} = req.body
 
+        const session = await Session.findByIdAndUpdate(
+            req.params.id, 
+            {status, demographics}, 
+            {new: true});
+
+        if(!session) {
+            return res.status(404).json({message: "Session Id was not found" });
+        }
+
+        return res.status(200).json({session});
+    }catch(err){
+        return res.status(500).json({message: "Server error", error: err.message});
+    }
 }
+
+
 //return how the participant did:
 export const getParticipantResults = async (req, res) => {
 

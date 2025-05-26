@@ -83,7 +83,7 @@ export default function QuizQuestion() {
                 timetaken: Date.now()
             }
             console.log("payload:", payload)
-            const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}`, {
+            const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/answer`, {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json"

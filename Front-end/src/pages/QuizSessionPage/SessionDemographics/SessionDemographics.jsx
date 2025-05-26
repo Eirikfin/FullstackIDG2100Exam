@@ -20,11 +20,14 @@ export default function SessionDemographics() {
  const handleSubmit = async () => {
     try{
         const payload = {
-            gender,
-            ageGroup,
-            aiFamiliarity
+            status: "finished",
+            demographics: {
+                gender,
+                ageGroup,
+                aiFamiliarity
+        
+            }
         }
-
         const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/demographics`, {
             method: "PATCH",
             headers: {
