@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { InactivityRedirect } from "../../../hooks/inactivity
+import { InactivityRedirect } from "../../../hooks/inactivity";
 import { QuizContext } from "@/context/QuizContext";
 import Button from "@/components/Button/Button";
 
