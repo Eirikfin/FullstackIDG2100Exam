@@ -37,6 +37,7 @@ function App() {
             <Route index element={<Pages.QuizFront/>}/>
             <Route path="session/:sessionId/question/:questionIndex" element={<Pages.QuizQuestion/>}/>
 			<Route path="session/:sessionId/demographics" element={<Pages.SessionDemographics/>}/>
+			<Route path="session/:sessionId/results" element={<Pages.SessionResult/>}/>
           </Route>
         </Route>
         <Route path="/test" element={<SelectPreviousArtifact/>}/>

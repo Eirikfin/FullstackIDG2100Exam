@@ -4,6 +4,7 @@ import { QuizContext } from "../../../context/QuizContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArtifactRender } from "../../../components/ArtifactRender/ArtifactRender";
 import styles from "./quizQuestion.module.scss";
+import { InactivityRedirect } from "../../../hooks/inactivity";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -24,6 +25,9 @@ export default function QuizQuestion() {
     const [answered, setAnswered] = useState(false);
     const [answeredQuestions, setAnsweredQuestions] = useState([]);
     
+     //set inactivity timer:
+        InactivityRedirect();
+
     useEffect(() => {
         let index = Number(questionIndex - 1)
         //set to false if new question

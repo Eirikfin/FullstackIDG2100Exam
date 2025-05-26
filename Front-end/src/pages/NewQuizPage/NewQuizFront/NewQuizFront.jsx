@@ -2,6 +2,7 @@ import { useState, useRef } from "react"
 import styles from "./quizfront.module.scss";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../hooks/useAuth";
+import { InactivityRedirect } from "../../../hooks/inactivity";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 
@@ -17,6 +18,10 @@ export function NewQuizFront() {
 
     const navigate = useNavigate();
     const {accessToken} = useAuth();
+
+    //set inactivity timer:
+    InactivityRedirect();
+
     //upload quiz-cover to api and reroute to creating questions
     const handleSubmit = async (e) => {
         e.preventDefault();
