@@ -5,7 +5,10 @@ import userController from "../controllers/user.controller.js"
 
 const router = express.Router();
 
-router.patch('/users/:id/promote', authenticateToken, authorizeRoles('admin'), promoteUser);
+router.patch('/:id/promote', authenticateToken, authorizeRoles('admin'), promoteUser);
+router.patch('/:id/ban', authenticateToken, authorizeRoles('admin'), userController.banUser);
+router.delete('/:id', authenticateToken, authorizeRoles('admin'), userController.deleteUser);
 router.get('/', userController.getUsers);
+router.get('/me/quizzes', authenticateToken, authorizeRoles('researcher'), userController.getOwnQuizzes);
 
 export default router;

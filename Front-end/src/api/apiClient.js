@@ -37,8 +37,8 @@ export function useApi() {
     return api;
 }
 
-export async function login({ username, password }) {
-    const { data } = await api.post('/api/v1/auth/login', { username, password });
+export async function login({ email, password }) {
+    const { data } = await api.post('/api/v1/auth/login', { email, password });
     return data;
 }
 

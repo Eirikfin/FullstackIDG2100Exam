@@ -73,6 +73,20 @@ const quizSchema = mongoose.Schema({
             considerations: { type: String } //implications 
         },
     }],
+    status: {
+        type: String,
+        enum: ['draft', 'closed', 'published'],
+        default: 'draft'
+    },
+    createdAt: {
+        type: Date,
+        default: Date.now,
+        immutable: true
+    },
+    updatedAt: {
+        type: Date,
+        default: Date.now
+    }
 });
 
 const Quiz = mongoose.model("Quizzes", quizSchema);

@@ -7,8 +7,9 @@ import clsx from 'clsx';
 
 export default function Signup() {
     // const navigate = useNavigate();
-
     const [username, setUsername] = useState("");
+    const [firstname, setFirstname] = useState("");
+    const [lastname, setLastname] = useState("");
     const [password, setPassword] = useState("");
     const [email, setEmail] = useState("");
     const [error, setError] = useState("");
@@ -22,8 +23,8 @@ export default function Signup() {
         setError("");
         setSuccess("");
 
-        if (!usernameRegex.test(username)) {
-            setError("Username must be 3-16 characters and only contain letters");
+        if (!usernameRegex.test(username, firstname, lastname)) {
+            setError("Names must be 3-16 characters and only contain letters");
             return;
         }
 
@@ -42,12 +43,14 @@ export default function Signup() {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",
-                body: JSON.stringify({ username, email, password }),
+                body: JSON.stringify({ username, firstname, lastname, email, password }),
             });
             const data = await res.json();
             if (!res.ok) throw new Error(data.message);
             setSuccess("Signup successful! Please check your email to verify your account");
             setUsername("");
+            setFirstname("");
+            setLastname("");
             setPassword("");
             setEmail("");
         } catch (err) {
@@ -58,12 +61,12 @@ export default function Signup() {
     return (
         <div className={styles.container}>
             <div className={styles.panel}>
-                <Logo className={styles.logo}/>
+                <Logo className={styles.logo} />
                 <div className={styles.col}>
                     <h1 className="title">Sign up</h1>
                     <form className={styles.form} onSubmit={handleSubmit}>
                         <div className={styles.input}>
-                        <label htmlFor="username">Email</label>
+                            <label htmlFor="email">Email</label>
                             <input
                                 type="email"
                                 value={email}
@@ -74,7 +77,7 @@ export default function Signup() {
                         </div>
 
                         <div className={styles.input}>
-                        <label htmlFor="username">Username</label>
+                            <label htmlFor="username">Username</label>
                             <input
                                 value={username}
                                 onChange={e => setUsername(e.target.value)}
@@ -82,7 +85,23 @@ export default function Signup() {
                         </div>
 
                         <div className={styles.input}>
-                        <label htmlFor="username">Password</label>
+                            <label htmlFor="firstname">First Name</label>
+                            <input
+                                value={firstname}
+                                onChange={e => setFirstname(e.target.value)}
+                                placeholder="First Name" />
+                        </div>
+
+                        <div className={styles.input}>
+                            <label htmlFor="lastname">Last Name</label>
+                            <input
+                                value={lastname}
+                                onChange={e => setLastname(e.target.value)}
+                                placeholder="Last Name" />
+                        </div>
+
+                        <div className={styles.input}>
+                            <label htmlFor="password">Password</label>
                             <input
                                 type="password"
                                 value={password}

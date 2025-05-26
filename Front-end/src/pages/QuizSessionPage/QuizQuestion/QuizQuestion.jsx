@@ -1,3 +1,4 @@
+
 import { useContext, useState, useEffect } from "react"
 import Button from '../../../components/Button/Button';
 import { QuizContext } from "../../../context/QuizContext";
@@ -176,4 +177,5 @@ export default function QuizQuestion() {
     ) : (
         <p>Loading...</p>
     )
+
 }
