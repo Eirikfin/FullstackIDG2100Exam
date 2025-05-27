@@ -1,7 +1,6 @@
 // Taken from Oblig 3, VulcanicLogic / Adrian
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import NavMenu from '../../components/NavMenu/NavMenu';
 
 // grabs the researchers from the database and uses it to render their profile
 export default function ResearcherProfile() {
@@ -32,18 +31,15 @@ export default function ResearcherProfile() {
 
     return (
         <div>
-            <NavMenu />
-            <main className="page-container">
-                <section className='page-container'>
-                    <h1>Currently Available Quizzes</h1>
-                    <p>Click on a quiz to participate</p>
-                    {quizzes.map(q => (
-                        <div className='researcher-quizzes' key={q._id}>
-                            <Link to={`${q._id}`}>{q.cover.title}</Link>
-                        </div>
-                    ))}
-                </section>
-            </main>
+            <section className='page-container'>
+                <h1>Currently Available Quizzes</h1>
+                <p>Click on a quiz to participate</p>
+                {quizzes.map(q => (
+                    <div className='researcher-quizzes' key={q._id}>
+                        <Link to={`${q._id}`}>{q.cover.title}</Link>
+                    </div>
+                ))}
+            </section>
         </div>
     );
 }

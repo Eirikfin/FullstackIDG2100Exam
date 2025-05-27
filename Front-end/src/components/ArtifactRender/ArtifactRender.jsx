@@ -20,5 +20,5 @@ export function ArtifactRender({artifact}){
     if(artifact.mediaType === "text"){
         return <iframe className={styles.artifact} src={`${apiUrl}/${artifact?.path}`} title="Artifact" frameborder="0"></iframe>
     }
-    return <p>Unsuported media format</p>
+    return <p>Unsupported media format</p>
 }

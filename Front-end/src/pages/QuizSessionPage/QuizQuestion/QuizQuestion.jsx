@@ -1,9 +1,11 @@
-import { useContext, useState, useEffect } from "react";
-import Button from "../../../components/Button/Button";
+
+import { useContext, useState, useEffect } from "react"
+import Button from '../../../components/Button/Button';
 import { QuizContext } from "../../../context/QuizContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArtifactRender } from "../../../components/ArtifactRender/ArtifactRender";
 import styles from "./quizQuestion.module.scss";
+import { InactivityRedirect } from "../../../hooks/inactivity";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 //TODO:
@@ -17,21 +19,23 @@ export default function QuizQuestion() {
   const { quizId, sessionId, questionIndex } = useParams();
   const navigate = useNavigate();
 
-  //states:
-  const [error, setError] = useState("");
-  const [question, setQuestion] = useState(null);
-  const [correctAnswer, setCorrectAnswer] = useState("");
-  const [questionType, setQuestionType] = useState("");
-  const [feedback, setFeedback] = useState(false);
-  const [explaination, setExplaination] = useState(null);
-  const [answered, setAnswered] = useState(false);
-  const [answeredQuestions, setAnsweredQuestions] = useState([]);
+    //states:
+    const [error, setError] = useState("");
+    const [question, setQuestion] = useState(null);
+    const [correctAnswer, setCorrectAnswer] = useState("");
+    const [questionType, setQuestionType] = useState("")
+    const [feedback, setFeedback] = useState(false);
+    const [explaination, setExplaination] = useState(null);
+    const [answered, setAnswered] = useState(false);
+    const [answeredQuestions, setAnsweredQuestions] = useState([]);
+    
+     //set inactivity timer:
+        InactivityRedirect();
 
-  // Side effects:
-  useEffect(() => {
-    let index = Number(questionIndex - 1);
-    //set to false if new question
-    setAnswered(false);
+    useEffect(() => {
+        let index = Number(questionIndex - 1)
+        //set to false if new question
+        setAnswered(false);
 
     if (quiz?.questions) {
       setQuestion(quiz.questions[index]);
@@ -93,21 +97,21 @@ useEffect(() => {
         isCorrect = false;
       }
 
-      //payload to API:
-      const payload = {
-        questionId: question._id,
-        selectedAnswer: answer,
-        isCorrect: isCorrect,
-        timetaken: Date.now(),
-      };
-
-      const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}`, {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+            //payload to API:
+            const payload = {
+                questionId: question._id,
+                selectedAnswer: answer,
+                isCorrect: isCorrect,
+                timetaken: Date.now()
+            }
+            console.log("payload:", payload)
+            const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/answer`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            })
 
       const data = await response.json();
 
@@ -122,16 +126,13 @@ useEffect(() => {
     }
   };
 
-  //next page:
-  const nextPage = () => {
-    if (questionIndex >= quiz.questions.length) {
-      navigate(`/quiz/${quizId}/session/${sessionId}/demographics`);
-    } else {
-      navigate(
-        `/quiz/${quizId}/session/${sessionId}/question/${
-          parseInt(questionIndex) + 1
-        }`
-      );
+    //next page:
+    const nextPage = () => {
+        if(questionIndex >= quiz.questions.length) {
+            navigate(`/quiz/${quizId}/session/${sessionId}/demographics`);
+        }else{
+            navigate(`/quiz/${quizId}/session/${sessionId}/question/${parseInt(questionIndex) + 1}`)
+        }
     }
   };
   //previous page:
@@ -184,24 +185,26 @@ useEffect(() => {
             </div>
           )}
         </>
-      )}
+    )}
+        {correctAnswer && <p>{correctAnswer}</p>}
+        
+        {feedback && answered && (
+            <div>
+                <p>{explaination?.technical}</p>
+                <p>{explaination?.considerations}</p>
+            </div>
+        )}
+        {answered && (
+            <div>
+            <Button onClick={previousPage} title={"Previous"}/>
+            <Button onClick={nextPage} title={"Next"}/>
+            </div>
+        )}
+            
+            {error && <p>{error}</p>}
+       </div>
+    ) : (
+        <p>Loading...</p>
+    )
 
-      {feedback && answered && (
-        <div>
-          <p>{explaination?.technical}</p>
-          <p>{explaination?.considerations}</p>
-        </div>
-      )}
-      {answered && (
-        <div>
-          <Button onClick={previousPage} title={"Previous"} />
-          <Button onClick={nextPage} title={"Next"} />
-        </div>
-      )}
-
-      {error && <p>{error}</p>}
-    </div>
-  ) : (
-    <p>Loading...</p>
-  );
 }

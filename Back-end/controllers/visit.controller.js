@@ -22,7 +22,7 @@ const addAndUpdateVisitor = asyncHandler(async (req, res) => {
 		{ upsert: true }
 	);
 
-	res.status(200).json({ success: true });
+	return res.status(200).json({ success: true });
 });
 
 // get visitors within the last week

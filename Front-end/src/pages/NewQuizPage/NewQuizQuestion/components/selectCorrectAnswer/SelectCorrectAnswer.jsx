@@ -1,10 +1,7 @@
-import { useState } from "react"
+// import { useState } from "react"
 import styles from "./selectCorrectAnswer.module.scss";
 
-
-
 export default function SelectCorrectAnswer({type, correctAnswer, setCorrectAnswer}){
-
 
 //single artifact, just true or false
     if(type === "isAi") return (

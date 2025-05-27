@@ -20,6 +20,7 @@ export default function AuthProvider({ children }) {
                 
                 if (res.ok) {
                     const data = await res.json();
+                    // console.log(data.accessToken);
                     setAccessToken(data.accessToken);
                     const decoded = jwtDecode(data.accessToken);
                     setUser(decoded);

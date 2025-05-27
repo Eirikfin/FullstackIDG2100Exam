@@ -1,37 +1,37 @@
 const baseUrl = import.meta.env.VITE_API_URL;
 
 const getQuizzes = async () => {
-    const url = `${baseUrl}/api/v1/quiz`;
+    const url = `${baseUrl}/api/v1/quizzes`;
 
-    try {
-        const response = await fetch(url, {
-            method: 'GET',
-            credentials: 'include'
-        });
+    const response = await fetch(url, {
+        method: 'GET',
+        credentials: 'include'
+    });
 
-        if (!response.ok) throw new Error('Failed to get quizzes.');
-        return await response.json();
-    } catch (err) {
-        console.error(err);
-        return { message: 'Error to get quizzes. Please try again.' };
+    if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(errText || 'Failed to get quizzes.');
     }
-}
+
+    return await response.json();
+};
 
 const getQuizzesCount = async () => {
-    const url = `${baseUrl}/api/v1/quiz/count`;
+    const url = `${baseUrl}/api/v1/quizzes/count`;
 
-    try {
-        const response = await fetch(url, {
-            method: 'GET',
-            credentials: 'include'
-        });
-        if (!response.ok) throw new Error('Failed to get count of quizzes.');
-        return await response.json();
-    } catch (err) {
-        console.error(err);
-        return { message: 'Error to get count of quizzes. Please try again.' };
+    const response = await fetch(url, {
+        method: 'GET',
+        credentials: 'include'
+    });
+
+    if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(errText || 'Failed to get count of quizzes.');
     }
-}
+
+    return await response.json();
+};
+
 
 const quizService = {
     getQuizzes,

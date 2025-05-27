@@ -3,92 +3,92 @@
 @use "@/styles/_fonts.scss" as f;
 
 .hero {
-  display: flex;
-  align-items: center;
-  height: v.$coverHeight;
-  background-image:
-    radial-gradient(at 100% 60%, rgba(2, 48, 255, 0.3) 0px, transparent 30%),
-    radial-gradient(at 65% 90%, var(--accent-color), transparent 30%);
-  background-blend-mode: overlay;
-  filter: contrast(120%);
+	display: flex;
+	align-items: center;
+	height: v.$coverHeight;
+	background-image:
+		radial-gradient(at 100% 60%, rgba(2, 48, 255, 0.3) 0px, transparent 30%),
+		radial-gradient(at 65% 90%, var(--accent-color), transparent 30%);
+	background-blend-mode: overlay;
+	filter: contrast(120%);
 
-  &__headline, .highlight {
-    font-weight: 400;
-    font-size: f.$font-xl;
-    font-size: 1.8rem;
-  }
+	&__headline, .highlight {
+		font-weight: 400;
+		font-size: f.$font-xl;
+		font-size: 1.8rem;
+	}
 
-  &__text {
-    max-width: 70ch;
-  }
+	&__text {
+		max-width: 70ch;
+	}
 
-  &__image {
-    width: fit-content;
-    height: 100%;
-    fill: var(--text-color);
-  }
+	&__image {
+		width: fit-content;
+		height: 100%;
+		fill: var(--text-color);
+	}
 }
 
 .side {
-  height: 100%;
-  min-width: 50vw;
-  overflow: hidden;
+	height: 100%;
+	min-width: 50vw;
+	overflow: hidden;
 
-  &__left {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 1.2rem;
-  }
+	&__left {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		gap: 1.2rem;
+	}
 }
 
 .statement {
-  display: flex;
-  flex-direction: column;
-  // background-color: var(--bg-darker-color);
-  width: 100%;
-  // height: fit-content;
-  color: var(--text-color);
-  padding: 1.2rem;
+	display: flex;
+	flex-direction: column;
+	// background-color: var(--bg-darker-color);
+	width: 100%;
+	// height: fit-content;
+	color: var(--text-color);
+	padding: 1.2rem;
 }
 
 .buttons {
-  display: flex;
-  gap: 0.8rem;
+	display: flex;
+	gap: 0.8rem;
 }
 
 .button {
-  position: relative;
-  background-color: var(--accent-color);
-  color: white;
-  padding: 0.6rem 0.8rem;
-  border-radius: 4rem;
-  border: white 1px solid;
+	position: relative;
+	background-color: var(--accent-color);
+	color: white;
+	padding: 0.6rem 0.8rem;
+	border-radius: 4rem;
+	border: white 1px solid;
 
-  &:after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    border-radius: inherit;
-    opacity: 0.6;
-    box-shadow: 0 0 0.6rem 0.4rem var(--accent-color);
-  }
+	&:after {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		border-radius: inherit;
+		opacity: 0.6;
+		box-shadow: 0 0 0.6rem 0.4rem var(--accent-color);
+	}
 }
 
 .highlight {
-  background-image: linear-gradient(var(--text-color), var(--accent-color));
-  color: transparent;
-  background-clip: text;
+	background-image: linear-gradient(var(--text-color), var(--accent-color));
+	color: transparent;
+	background-clip: text;
 }
 
 .section {
-  display: flex;
-  height: 100vh;
-  background-color: var(--bg-color);
+	display: flex;
+	height: 100vh;
+	background-color: var(--bg-color);
 }
 
 .text {
-  width: 75ch;
+	width: 75ch;
 }

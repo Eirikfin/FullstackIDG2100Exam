@@ -1,10 +1,11 @@
+import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import styles from "./newQuestion.module.scss";
-import { useState, useEffect } from "react";
-import StimuliInput from "./pagecomponents/StimuliInput/StimuliInput";
-import SelectCorrectAnswer from "./pagecomponents/selectCorrectAnswer/SelectCorrectAnswer";
-import { useAuth } from "../../../hooks/useAuth";
+import StimuliInput from "./components/StimuliInput/StimuliInput";
+import SelectCorrectAnswer from "./components/selectCorrectAnswer/SelectCorrectAnswer";
+import { useAuth } from "@/hooks/useAuth";
 const apiUrl = import.meta.env.VITE_API_URL;
+
 export function NewQuizQuestion() {
   const { quizId, index } = useParams();
   const { accessToken } = useAuth();
@@ -28,6 +29,7 @@ export function NewQuizQuestion() {
   const [required, setRequired] = useState(false);
   const [error, setError] = useState("");
 
+
   useEffect(() => {
     if (
       questionType &&
@@ -43,7 +45,7 @@ export function NewQuizQuestion() {
   }, [questionType, questionText, correctAnswer, artifact1, technical]);
 
   const handleSubmit = async () => {
-    
+
     //array of artifacts add if aigenerated(true or false), check if questionType is "selectAi", if so add second artifact:
     const artifacts = [
       artifact1 ? { ...artifact1, aiGenerated: isAi1 } : null,
@@ -68,7 +70,7 @@ export function NewQuizQuestion() {
 
     try {
       const response = await fetch(
-        `${apiUrl}/api/v1/quiz/${quizId}/question/new`,
+        `${apiUrl}/api/v1/quizzes/${quizId}/question/new`,
         {
           method: "PATCH",
           headers: {
@@ -94,41 +96,38 @@ export function NewQuizQuestion() {
     }
   };
 
-   //reset states when form is submitted:
- const resetForm = () => {
-  setQuestionType("");
-  setQuestionText("");
-  setCorrectAnswer("");
-  setArtifact1(null);
-  setArtifact2(null);
-  setIsAi1(false);
-  setIsAi2(false);
-  setTechnical("");
-  setConsiderations("");
-  setRequired(false);
-  setError("");
-};
+  //reset states when form is submitted:
+  const resetForm = () => {
+    setQuestionType("");
+    setQuestionText("");
+    setCorrectAnswer("");
+    setArtifact1(null);
+    setArtifact2(null);
+    setIsAi1(false);
+    setIsAi2(false);
+    setTechnical("");
+    setConsiderations("");
+    setRequired(false);
+    setError("");
+  };
 
   const addQuestion = async () => {
     const success = await handleSubmit();
 
-    if(success) {
-    resetForm()
-    navigate(`/new-quiz/${quizId}/question/${parseInt(index) + 1}`);
+    if (success) {
+      resetForm()
+      navigate(`/new-quiz/${quizId}/question/${parseInt(index) + 1}`);
     }
   }
 
   const publishQuiz = async () => {
-     const success = await handleSubmit();
+    const success = await handleSubmit();
 
-    if(success) {
-    resetForm()
-    navigate("/dashboard");
+    if (success) {
+      resetForm()
+      navigate("/dashboard");
     }
   }
-
- 
-
 
   return (
     <div className={styles.card}>
@@ -203,15 +202,15 @@ export function NewQuizQuestion() {
           </>
         )}
 
-      
+
       </div>
       {error && <p>{error}</p>}
-        {required && (
+      {required && (
         <div className={styles.buttons}>
-        <button type="button" onClick={addQuestion}>Add Question</button>
-        <button type="button" onClick={publishQuiz}>publish quiz</button>
+          <button type="button" onClick={addQuestion}>Add Question</button>
+          <button type="button" onClick={publishQuiz}>publish quiz</button>
         </div>
-        )}
+      )}
     </div>
   );
 }

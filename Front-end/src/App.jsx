@@ -5,6 +5,7 @@ import { NewQuizFront } from "./pages/NewQuizPage/NewQuizFront/NewQuizFront";
 import { NewQuizQuestion } from "./pages/NewQuizPage/NewQuizQuestion/NewQuizQuestion";
 import VerifyEmail from "./pages/AuthPages/Verification";
 import DashboardWrapper from "./pages/DashboardWrapper";
+import { SelectPreviousArtifact } from "./pages/NewQuizPage/NewQuizQuestion/components/selectPreviousArtifact/SelectPreviousArtifact";
 import ProtectedRoute from "./components/ProtectedRoute"
 import QuizProvider from "./context/QuizProvider";
 
@@ -34,18 +35,24 @@ function App() {
 					</ProtectedRoute>
 				}
 			/>
+			
 			<Route element={<BaseLayout />}>
 				<Route path="/new-quiz" element={<NewQuizFront/>} />
 				<Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/>
-				<Route path="/dashboard/quizzes/:quizId" element={<Pages.EditQuiz/>}/>
+				 <Route path="quiz/:quizId" element={<QuizProvider/>}>
+            <Route index element={<Pages.QuizFront/>}/>
+            <Route path="session/:sessionId/question/:questionIndex" element={<Pages.QuizQuestion/>}/>
+			<Route path="session/:sessionId/demographics" element={<Pages.SessionDemographics/>}/>
+			<Route path="session/:sessionId/results" element={<Pages.SessionResult/>}/>
+          <Route path="/dashboard/quizzes/:quizId" element={<Pages.EditQuiz/>}/>
 				<Route path="quiz/:quizId" element={<QuizProvider/>}>
 					<Route index element={<Pages.QuizFront/>}/>
 					<Route path="session/:sessionId/question/:questionIndex" element={<Pages.QuizQuestion/>}/>
-          <Route path="session/:sessionId/demographics" element={<Pages.SessionDemographics/>}/>
 				</Route>
 			</Route>
-	
+			<Route path="/test" element={<SelectPreviousArtifact/>}/>
 		</Routes>
+
     </BrowserRouter>
   );
 }
