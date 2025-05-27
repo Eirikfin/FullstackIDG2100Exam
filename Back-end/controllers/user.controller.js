@@ -25,19 +25,19 @@ const banUser = asyncHandler(async (req, res) => {
     // find target account to ban
     const target = await User.findById(req.params.id);
     if (!target) return res.sendStatus(404);
-  
+
     console.log(target);
     // prevent banning other admins
     if (target.role === 'admin') {
-      return res.status(403).json({ message: "Cannot ban admin accounts" });
+        return res.status(403).json({ message: "Cannot ban admin accounts" });
     }
-  
+
     // return early if it is already the correct state
     if (target.isBanned === banned) {
         return res.status(400).json({
-          message: banned
-            ? "User is already banned."
-            : "User is not currently banned."
+            message: banned
+                ? "User is already banned."
+                : "User is not currently banned."
         });
     }
 
@@ -58,22 +58,22 @@ const getUsers = asyncHandler(async (req, res) => {
     if (users.length === 0) {
         return res.status(404).json({ message: "Users not found." });
     }
-    
+
     return res.status(200).json({ data: users });
 });
 
 const deleteUser = asyncHandler(async (req, res) => {
     const target = await User.findById(req.params.id);
     if (!target) return res.sendStatus(404);
-  
+
     // prevent deleting fellow admins
     if (target.role === 'admin') {
         return res.status(403).json({ message: "Cannot delete admin accounts" });
     }
-  
+
     // delete account
-    await target.deleteOne();   
-    
+    await target.deleteOne();
+
     // respond with no body
     res.status(204).end();
 });
@@ -86,14 +86,14 @@ const getOwnQuizzes = asyncHandler(async (req, res) => {
     if (!userId) {
         return res.status(401).json({ message: 'Unauthorized' });
     }
-    
+
     // get all quizzes that belong to user (no pagination yet...)
     const quizzes = await Quiz.find({ researcherId: userId });
 
     if (!quizzes.length) {
         return res.status(404).json({ message: 'No quizzes found.' });
     }
-    
+
     return res.status(200).json({ data: quizzes });
 });
 

@@ -11,8 +11,8 @@ const addAndUpdateVisitor = asyncHandler(async (req, res) => {
 		// generate a UUID for the `vistorId` as the value, and set the max age of cookie to a month
 		visitorId = uuidv4();
 		res.cookie("visitorId", visitorId, {
-		httpOnly: true,
-		maxAge: 1000 * 60 * 60 * 24 * 30,
+			httpOnly: true,
+			maxAge: 1000 * 60 * 60 * 24 * 30,
 		});
 	}
 

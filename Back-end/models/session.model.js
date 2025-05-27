@@ -7,6 +7,11 @@ const sessionSchema = mongoose.Schema({
         required: true,
         ref: "Quizzes"
     },
+    email: {
+        type: String,
+        //email validation
+        match: /.+\@.+\..+/
+    },
     // when they started and ended the quiz
     startTime: {type: Number},
     endTime: {type: Number},
