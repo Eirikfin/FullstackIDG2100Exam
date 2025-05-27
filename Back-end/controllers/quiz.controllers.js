@@ -108,7 +108,7 @@ export const addQuestion = async (req, res) => {
     // retrieve the last question after saving (so this one...)
     const addedQuestion = quiz.questions[quiz.questions.length - 1];
 
-    return res.status(200).json({ message: "Added Question!", quiz: quiz, questionId: addedQuestion._id });
+    return res.status(200).json({ message: "Added Question!", quiz: quiz, question: addedQuestion });
 
     }catch(err){
         return res.status(500).json({message: "Server Error", error: err.message});

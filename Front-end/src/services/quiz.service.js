@@ -16,6 +16,25 @@ const getQuizzes = async () => {
     return await response.json();
 };
 
+const deleteQuiz = async (accessToken) => {
+        const response = await fetch(url, {
+        method: 'DELETE',
+            headers: {
+                Authorization: `Bearer ${accessToken}`,
+            }
+    });
+}
+
+// const getOwnQuizzes = async (accessToken) => {
+//     const url = `${baseUrl}/api/v1/user/me/quizzes`;
+
+//     const response = await fetch(url, {
+//         method: 'GET',
+//         headers: {
+//             Authorization: `Bearer ${accessToken}`,
+//         },
+//     });
+
 const getQuizzesCount = async () => {
     const url = `${baseUrl}/api/v1/quizzes/count`;
 

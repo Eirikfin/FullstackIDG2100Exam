@@ -12,23 +12,34 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
     const { accessToken } = useAuth();
     // const navigate = useNavigate();
 
-    //states:
-    //quiz elements
-    const [questionType, setQuestionType] = useState("isAi");
-    const [questionText, setQuestionText] = useState("");
-    const [correctAnswer, setCorrectAnswer] = useState("");
+    // //states:
+    // //quiz elements
+    // const [questionType, setQuestionType] = useState("isAi");
+    // const [questionText, setQuestionText] = useState("");
+    // const [correctAnswer, setCorrectAnswer] = useState("");
 
-    //artifact files
-    const [artifact1, setArtifact1] = useState(null);
-    const [artifact2, setArtifact2] = useState(null);
+    // //artifact files
+    // const [artifact1, setArtifact1] = useState(null);
+    // const [artifact2, setArtifact2] = useState(null);
 
-    //if artifact is Ai:
-    const [isAi1, setIsAi1] = useState(false); // checkbox for artifact1
-    const [isAi2, setIsAi2] = useState(false); // checkbox for artifact2
+    // //if artifact is Ai:
+    // const [isAi1, setIsAi1] = useState(false); // checkbox for artifact1
+    // const [isAi2, setIsAi2] = useState(false); // checkbox for artifact2
 
-    //explainations:
-    const [technical, setTechnical] = useState("");
-    const [considerations, setConsiderations] = useState("");
+    // //explainations:
+    // const [technical, setTechnical] = useState("");
+    // const [considerations, setConsiderations] = useState("");
+
+    const [questionType, setQuestionType] = useState(question?.questionType ?? "isAi");
+    const [questionText, setQuestionText] = useState(question?.questionText ?? "");
+    const [correctAnswer, setCorrectAnswer] = useState(question?.correctAnswer ?? "");
+    const [artifact1, setArtifact1] = useState(question?.artifacts?.[0] ?? null);
+    const [artifact2, setArtifact2] = useState(question?.artifacts?.[1] ?? null);
+    const [isAi1, setIsAi1] = useState(question?.artifacts?.[0]?.aiGenerated ?? false);
+    const [isAi2, setIsAi2] = useState(question?.artifacts?.[1]?.aiGenerated ?? false);
+    const [technical, setTechnical] = useState(question?.explaination?.technical ?? "");
+    const [considerations, setConsiderations] = useState(question?.explaination?.considerations ?? "");
+
 
     const [required, setRequired] = useState(false);
     const [error, setError] = useState("");
@@ -46,18 +57,6 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
             setRequired(false);
         }
     }, [questionType, questionText, correctAnswer, artifact1, technical]);
-
-    useEffect(() => {
-        setQuestionType(question.questionType);
-        setQuestionText(question.questionText);
-        setCorrectAnswer(question.correctAnswer);
-        setArtifact1(question.artifacts[0] || null);
-        setArtifact2(question.artifacts[1] || null);
-        setIsAi1(question.artifacts[0]?.aiGenerated || null);
-        setIsAi2(question.artifacts[1]?.aiGenerated || null);
-        setTechnical(question.explaination.technical);
-        setConsiderations(question.explaination.considerations);
-      }, [question]);
 
     const handleSubmit = async () => {
 
@@ -84,23 +83,23 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
         };
 
         try {
-        const response = await fetch(
-            `${apiUrl}/api/v1/quizzes/${quizId}/question/new`,
-            {
-            method: "PATCH",
-            headers: {
-                authorization: `Bearer ${accessToken}`,
-                "Content-Type": "application/json",
-            },
-                body: JSON.stringify(payload),
-            }
-        );
+            const response = await fetch(
+                `${apiUrl}/api/v1/quizzes/${quizId}/question/new`,
+                {
+                method: "PATCH",
+                headers: {
+                    authorization: `Bearer ${accessToken}`,
+                    "Content-Type": "application/json",
+                },
+                    body: JSON.stringify(payload),
+                }
+            );
 
         const data = await response.json();
 
         // console.log(data.quiz);
-        console.log(id, data.questionId);
-        onSaveIdUpdate(id, data.questionId);
+        console.log(id, data.question);
+        onSaveIdUpdate(id, data.question);
 
         if (!response.ok) {
             setError(data.error);
@@ -161,7 +160,7 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                             className={styles.question}
                             type="text"
                             onChange={(e) => setQuestionText(e.target.value)}
-                            value={questionText}
+                            value={questionText || ''}
                             maxLength={65}
                             placeholder="Question"
                         />
@@ -171,7 +170,7 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                             name="questionType"
                             id="questionType"
                             className={styles.select}
-                            value={questionType}
+                            value={questionType || ''}
                             onChange={(e) => setQuestionType(e.target.value)}
                         >
                             <option value="" disabled>
@@ -215,6 +214,7 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                         name="technical"
                         type="text"
                         onChange={(e) => setTechnical(e.target.value)}
+                        value={technical}
                     />
                     </label>
                     <label htmlFor="considerations">
@@ -224,6 +224,7 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                         name="considerations"
                         type="text"
                         onChange={(e) => setConsiderations(e.target.value)}
+                        value={considerations}
                     />
                     </label>
                 </>

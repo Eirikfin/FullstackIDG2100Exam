@@ -60,6 +60,10 @@ function QuizEditorPage() {
         fetchQuiz();
       }, [quizId, newlyCreated, accessToken]);
       
+    useEffect(() => {
+        console.log("Questions:", questions);
+    }, [questions]);
+    
 
     //upload quiz-cover to api and reroute to creating questions
     const handleSubmit = async (e) => {
@@ -110,8 +114,19 @@ function QuizEditorPage() {
 
     // append new element to `questions` state to begin creating a new question
     const addQuestion = () => {
-        setQuestions((prev) => [...prev, { id: Date.now() }]);
+        const tempQuestion = {
+          id: crypto.randomUUID(),
+          questionText: "",
+          correctAnswer: "",
+          questionType: "isAi",
+          artifacts: [],
+          explaination: { technical: "", considerations: "" },
+          isCreated: false,
+        };
+
+        setQuestions(prev => [...prev, tempQuestion]);
     };
+      
 
     const deleteQuestion = async (id, isCreated) => {
         if (isCreated) {
@@ -134,12 +149,12 @@ function QuizEditorPage() {
         // remove question locally
         setQuestions(prev => prev.filter(q => (q._id ?? q.id) !== id));
     };      
- 
-    const updateQuestionId = (tempId, realId) => {
-        setQuestions((prevQuestions) =>
-            prevQuestions.map((q) =>
-                q.id === tempId ? { ...q, _id: realId } : q
-            )
+
+    const updateQuestionId = (oldId, updatedQuestion) => {
+        setQuestions(prevQuestions =>
+          prevQuestions.map(q =>
+            q.id === oldId ? updatedQuestion : q
+          )
         );
     };
 
@@ -202,9 +217,9 @@ function QuizEditorPage() {
 
             {questions && questions.map((q, idx) => (
                 <QuizQuestion 
-                    key={q._id ?? q.id} 
+                    key={q._id || q.id} 
                     index={idx + 1} 
-                    id={q._id ?? q.id}
+                    id={q._id || q.id}
                     question={q} 
                     isCreated={!!q._id} 
                     deleteQuestion={deleteQuestion} 
