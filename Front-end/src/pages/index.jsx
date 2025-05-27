@@ -7,5 +7,7 @@ export { default as QuizQuestion} from './QuizSessionPage/QuizQuestion/QuizQuest
 export { default as ResearchersPage } from './ResearcherPage/ResearcherPage.jsx';
 export { default as ResearcherProfile } from './ResearcherPage/ResearcherProfile.jsx';
 export { default as ListQuizzes } from './ListQuizzes/ListQuizzes.jsx';
+export { default as SessionDemographics} from './QuizSessionPage/SessionDemographics/SessionDemographics.jsx';
+export { default as SessionResult} from './QuizSessionPage/SessionResult/SessionResult.jsx'
 export { default as ForgotPassword } from './AuthPages/ForgotPassword.jsx';
 export { default as ResetPassword } from './AuthPages/ResetPassword.jsx';

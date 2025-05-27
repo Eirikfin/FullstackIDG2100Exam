@@ -1,3 +1,181 @@
+
+import { useContext, useState, useEffect } from "react"
+import Button from '../../../components/Button/Button';
+import { QuizContext } from "../../../context/QuizContext";
+import { useNavigate, useParams } from "react-router-dom";
+import { ArtifactRender } from "../../../components/ArtifactRender/ArtifactRender";
+import styles from "./quizQuestion.module.scss";
+import { InactivityRedirect } from "../../../hooks/inactivity";
+
+const apiUrl = import.meta.env.VITE_API_URL;
+
+
 export default function QuizQuestion() {
-    return <p>hallllllla</p>
+    
+    const quiz = useContext(QuizContext);
+    const {quizId, sessionId, questionIndex } = useParams();
+    const navigate = useNavigate();
+
+    //states:
+    const [error, setError] = useState("");
+    const [question, setQuestion] = useState(null);
+    const [correctAnswer, setCorrectAnswer] = useState("");
+    const [questionType, setQuestionType] = useState("")
+    const [feedback, setFeedback] = useState(false);
+    const [explaination, setExplaination] = useState(null);
+    const [answered, setAnswered] = useState(false);
+    const [answeredQuestions, setAnsweredQuestions] = useState([]);
+    
+     //set inactivity timer:
+        InactivityRedirect();
+
+    useEffect(() => {
+        let index = Number(questionIndex - 1)
+        //set to false if new question
+        setAnswered(false);
+
+        if (quiz?.questions) {
+        setQuestion(quiz.questions[index]);
+        setCorrectAnswer(quiz.questions[index].correctAnswer);
+        setQuestionType(quiz.questions[index].questionType);
+        setExplaination(quiz.questions[index].explaination);
+
+        if(quiz.feedback === "afterQuestion") {
+            setFeedback(true);
+        }
+        } else {
+            setQuestion(null);
+            setCorrectAnswer("");
+            setExplaination(null);
+        }
+
+    }, [questionIndex, quiz])
+    
+    //gotten from oblig 3: Eirik
+     useEffect(() => {
+        if (answeredQuestions.includes(questionIndex)){
+        //set to true if already answered:
+        setAnswered(true)
+        }
+    },[questionIndex, answeredQuestions])
+
+
+    //when a participant answers:
+    const handleAnswer = async (answer) => {
+        try{
+            if(!question) {
+                console.warn("Question has not Loaded yet");
+                return
+            }
+
+            setAnswered(true);
+            setAnsweredQuestions(prev => [...prev, questionIndex] )
+            //initialize variable
+            let isCorrect;
+            
+            //check is answer is correct:
+            if(answer == correctAnswer){
+                isCorrect = true;
+            }else{
+                isCorrect = false;
+            }
+
+            //payload to API:
+            const payload = {
+                questionId: question._id,
+                selectedAnswer: answer,
+                isCorrect: isCorrect,
+                timetaken: Date.now()
+            }
+            console.log("payload:", payload)
+            const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/answer`, {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            })
+
+            const data = await response.json();
+
+            if(!response.ok) {
+                setError(data.message)
+                throw Error(data.error || "failed to add answer")
+            }
+
+            console.log(data.message);
+
+        }catch(err){
+            console.log(err);
+        }
+    }
+
+    //next page:
+    const nextPage = () => {
+        if(questionIndex >= quiz.questions.length) {
+            navigate(`/quiz/${quizId}/session/${sessionId}/demographics`);
+        }else{
+            navigate(`/quiz/${quizId}/session/${sessionId}/question/${parseInt(questionIndex) + 1}`)
+        }
+    }
+    //previous page:
+    const previousPage = () => {
+        if(questionIndex <= 1) {
+            return
+        }else{
+            navigate(`/quiz/${quizId}/session/${sessionId}/question/${parseInt(questionIndex) - 1}`)
+        }
+    }
+
+    console.log(quiz)
+    return question ?(
+        <div>
+        <p>question {questionIndex} out of {quiz.questions.length}</p>
+        <h1>{question.questionText}</h1>
+        <p>{questionType}</p>
+        <div className={styles.container}>
+        {question.artifacts.map((item, index) => (
+            <div key={item._id}>
+            <h3>Artifact: {index + 1}</h3>
+            <ArtifactRender artifact={item}/>
+            </div>
+        ))}
+        </div>
+        {!answered && (
+            <>
+        {questionType == "selectAi" && (
+            <div>
+                <Button onClick={() => handleAnswer("Artifact1")} title={"Artifact 1"}/>
+                <Button onClick={() => handleAnswer("Artifact2")} title={"Artifact 2"}/>  
+            </div>
+        )}
+        {questionType === "isAi" && (
+            <div>
+                <Button onClick={() => handleAnswer("true")} title={"True"}/>
+                <Button onClick={() => handleAnswer("false")} title={"False"}/>  
+            </div>
+        )}
+        </>
+    )}
+        {correctAnswer && <p>{correctAnswer}</p>}
+        
+        {feedback && answered && (
+            <div>
+                <p>{explaination?.technical}</p>
+                <p>{explaination?.considerations}</p>
+            </div>
+        )}
+        {answered && (
+            <div>
+            <Button onClick={previousPage} title={"Previous"}/>
+            <Button onClick={nextPage} title={"Next"}/>
+            </div>
+        )}
+            
+            {error && <p>{error}</p>}
+       </div>
+    ) : (
+        <p>Loading...</p>
+    )
+
 }

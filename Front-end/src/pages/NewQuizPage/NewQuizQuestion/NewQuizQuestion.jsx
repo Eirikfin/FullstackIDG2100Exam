@@ -29,6 +29,7 @@ export function NewQuizQuestion() {
   const [required, setRequired] = useState(false);
   const [error, setError] = useState("");
 
+
   useEffect(() => {
     if (
       questionType &&

@@ -8,8 +8,8 @@ const sessionSchema = mongoose.Schema({
         ref: "Quizzes"
     },
     // when they started and ended the quiz
-    startTime: {type: Date},
-    endTime: {type: Date},
+    startTime: {type: Number},
+    endTime: {type: Number},
 
     //state of session
     status: {
@@ -46,8 +46,14 @@ const sessionSchema = mongoose.Schema({
         isCorrect: {
             type: Boolean,
             required: true
+        },
+        timetaken: {
+            type: Number,
+
         }
     }]
 });
 
 const Session = mongoose.model("Sessions", sessionSchema);
+
+export default Session;

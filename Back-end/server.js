@@ -6,7 +6,7 @@ import dotenv from 'dotenv';
 import cookieParser from "cookie-parser";
 import dbConnect from "./utils/db.js";
 import requestLogger from "./middleware/requestLogger.js";
-import { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes, requestLogRoutes, researcherRoutes } from './routes/index.js';
+import { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes, requestLogRoutes, sessionRoutes, researcherRoutes } from './routes/index.js';
 
 dotenv.config();
 
@@ -40,8 +40,10 @@ app.use(requestLogger);
 
 //routes:
 app.use("/api/v1/user", userRoutes);
+// routes for quizzes
 app.use("/api/v1/quizzes", quizRoutes);
-
+// routes for participant sessions:
+app.use("/api/v1/session", sessionRoutes)
 //routes for artifacts:
 app.use("/api/v1/artifact", artifactRoutes);
 

@@ -1,7 +1,9 @@
 import { useContext, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { InactivityRedirect } from "../../../hooks/inactivity";
 import { QuizContext } from "@/context/QuizContext";
 import Button from "@/components/Button/Button";
+
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -12,6 +14,10 @@ export default function QuizFront() {
     
 
     const [error, setError] = useState("");
+    
+     //set inactivity timer:
+       InactivityRedirect();
+
     //start a user session and reroute to first question:
     const handleStartQuiz = async () => {
         try{
@@ -36,7 +42,7 @@ export default function QuizFront() {
                 setError(data.message)
                 throw Error(data.error || "Failed to start session");
             }
-
+            console.log(data)
             navigate(`session/${data._id}/question/1`);
         } catch(err){
             console.log(err);
@@ -57,7 +63,9 @@ export default function QuizFront() {
         }}
         />
         <p>{quiz.cover.description}</p>
-        <Button onClick={() => console.log("click")} title={"Start Quiz"}/>
+        <Button onClick={handleStartQuiz} title={"Start Quiz"}/>
+        
+        {error && <p>{error}</p>}
         </div>
 
         

@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import styles from "./NewQuizFront.module.scss";
 import clsx from "clsx";
 
+
 const apiUrl = import.meta.env.VITE_API_URL;
 
 export function NewQuizFront() {
@@ -17,6 +18,7 @@ export function NewQuizFront() {
 
     const navigate = useNavigate();
     const {accessToken} = useAuth();
+
 
     //upload quiz-cover to api and reroute to creating questions
     const handleSubmit = async (e) => {
