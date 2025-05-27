@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { InactivityRedirect } from "../../../hooks/inactivity
+import { InactivityRedirect } from "../../../hooks/inactivity";
 import { QuizContext } from "@/context/QuizContext";
 import Button from "@/components/Button/Button";
 
@@ -14,9 +14,7 @@ export default function QuizFront() {
     
 
     const [error, setError] = useState("");
-    
-     //set inactivity timer:
-       InactivityRedirect();
+ 
 
     //start a user session and reroute to first question:
     const handleStartQuiz = async () => {

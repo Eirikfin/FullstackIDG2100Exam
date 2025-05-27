@@ -68,6 +68,21 @@ export const addDemoGraphics = async (req, res) => {
     }
 }
 
+export const abandonSession = async (req, res) => {
+    try{
+        const {status} = req.body
+
+        const session = await Session.findByIdAndUpdate(req.params.id, {status}, { new:true });
+
+        if(!session) {
+            return res.status(404).json({ message: "Session Id was not found" });
+        }
+
+        return res.status(200).json({ message: "Session was abandoned" })
+    }catch(err){
+        return res.status(500).json({message: "Server error", error: err.message});
+    }
+}
 
 //return how the participant did:
 export const getParticipantResults = async (req, res) => {

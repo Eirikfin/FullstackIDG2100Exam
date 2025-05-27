@@ -18,7 +18,7 @@ export default function SessionDemographics() {
   const navigate = useNavigate();
 
      //set inactivity timer:
-        InactivityRedirect();
+        InactivityRedirect(sessionId);
 
   const handleSubmit = async () => {
     try {

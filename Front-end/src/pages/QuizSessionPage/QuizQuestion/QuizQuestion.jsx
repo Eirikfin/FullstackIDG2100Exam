@@ -30,7 +30,7 @@ export default function QuizQuestion() {
     const [answeredQuestions, setAnsweredQuestions] = useState([]);
     
      //set inactivity timer:
-        InactivityRedirect();
+        InactivityRedirect(sessionId);
 
     useEffect(() => {
         let index = Number(questionIndex - 1)
@@ -134,7 +134,7 @@ useEffect(() => {
             navigate(`/quiz/${quizId}/session/${sessionId}/question/${parseInt(questionIndex) + 1}`)
         }
     }
-  };
+
   //previous page:
   const previousPage = () => {
     if (questionIndex <= 1) {
