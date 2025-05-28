@@ -48,7 +48,7 @@ function App() {
 			</Route>
 			</Route>
 			<Route path="/test" element={<SelectPreviousArtifact/>}/>
-		</Routes>
+	
 
         <Route element={<BaseLayout />}>
 		  <Route
