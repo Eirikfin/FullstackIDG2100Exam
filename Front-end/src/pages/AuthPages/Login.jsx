@@ -12,7 +12,7 @@ import clsx from 'clsx';
 export default function Login() {
   const navigate = useNavigate();
 
-  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -21,13 +21,13 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    if (!username || !password) {
+    if (!email || !password) {
       setError('Both fields are required');
       return;
     }
     setLoading(true);
     try {
-      const { accessToken } = await apiLogin({ username, password });
+      const { accessToken } = await apiLogin({ email, password });
       setAccessToken(accessToken);
       navigate('/dashboard', { replace: true });
       const decodedUser = jwtDecode(accessToken);
@@ -48,13 +48,13 @@ export default function Login() {
             <h1 className="title">Login</h1>
             <form className={styles.form} onSubmit={handleSubmit}>
               <div className={styles.input}>
-                <label htmlFor="username">Username</label>
-                <input
-                  id="username"
-                  type="text"
-                  value={username}
-                  onChange={e => setUsername(e.target.value)}
-                  placeholder="Username"
+                <label htmlFor="email">Email</label>
+                <input 
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  placeholder="Email"
                 />
               </div>
 
@@ -66,7 +66,8 @@ export default function Login() {
                   onChange={e => setPassword(e.target.value)}
                   placeholder="Password"
                 />
-                <Link className={styles.link}>Forgotten password?</Link>
+                {/* Are we gonna get roasted by Carlos because there are 3 redirecting buttons very close to each other? Easy misclick for users? */}
+                <span className={styles.info}><Link to="/forgot-password" className={styles.link}>Forgotten password?</Link></span>
               </div>
               <button
                   className={styles.button}
@@ -74,7 +75,6 @@ export default function Login() {
                   disabled={loading}>{loading ? 'Logging in' : 'Log in'}
                 </button>
               <span className={styles.info}>Don't have an account? <Link to="/signup" className={styles.link}>Sign up</Link></span>
-              <span className={styles.info}>Forgot password? <Link to="/forgot-password" className={styles.link}>Forgot password</Link></span>
               {error && <div>{error}</div>}
             </form>
           </div>

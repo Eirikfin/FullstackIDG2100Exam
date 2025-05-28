@@ -17,7 +17,7 @@ function App() {
 			<Route path="/" element={<BaseLayout />}>
 				<Route path="/quizzes" element={<Pages.ListQuizzes />} />
 				<Route path="/contributors" element={<Pages.ResearchersPage />} />
-				<Route path="/researcher/:id" element={<Pages.ResearcherProfile />} />
+			<Route path="/researcher/:id" element={<Pages.ResearcherProfile />} />
 			</Route>
 
 			<Route path="/login" element={<Pages.Login />} />
@@ -42,10 +42,11 @@ function App() {
 			</Route>
 
 			<Route element={<BaseLayout variant="quiz" />}>
-				{/* <Route path="/dashboard/quizzes/:quizId" element={<Pages.EditQuiz/>}/> */}
-				<Route path="quiz/:quizId" element={<QuizProvider/>}>
-					<Route index element={<Pages.QuizFront/>}/>
+				<Route index element={<Pages.QuizFront/>}/>
+					<Route path="quiz/:quizId" element={<QuizProvider/>}>
 					<Route path="session/:sessionId/question/:questionIndex" element={<Pages.QuizQuestion/>}/>
+					<Route path="session/:sessionId/demographics" element={<Pages.SessionDemographics/>}/>
+					<Route path="session/:sessionId/results" element={<Pages.SessionResult/>}/>
 				</Route>
 			</Route>
 		</Routes>

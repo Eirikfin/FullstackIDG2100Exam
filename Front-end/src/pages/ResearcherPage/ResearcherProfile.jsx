@@ -43,7 +43,6 @@ export default function ResearcherProfile() {
     // renders the researcher profile
     return (
         <div>
-            <NavMenu />
             <main className="page-container">
                 <img
                     src={`${import.meta.env.VITE_API_URL}${researcher.profilePicFilename}`}

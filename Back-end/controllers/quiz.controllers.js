@@ -15,76 +15,66 @@ export const getQuizzes = async (req, res) => {
 };
 
 // get a quiz from id, but check if it is either public (for viewers) or is fetched from an authorized researcher
-const getQuiz = async (req, res) => {
-    try {
-        const userId = req.user?.userId;
-        const quiz = await Quiz.findById(req.params.id);
+const getQuiz = asyncHandler(async (req, res) => {
+    const userId = req.user?.userId;
+    const quiz = await Quiz.findById(req.params.id);
 
-        if (!quiz) return res.status(404).json({ message: "Quiz was not found" });
+    if (!quiz) return res.status(404).json({ message: "Quiz was not found" });
 
-        // compare researcher ID of the one requesting to view the quiz
-        const isOwner = userId && quiz.researcherId.toString() === userId;
-        const isPublic = quiz.status === 'public';
+    // compare researcher ID of the one requesting to view the quiz
+    const isOwner = userId && quiz.researcherId.toString() === userId;
+    const isPublic = quiz.status === 'public';
 
-        if (!isPublic && !isOwner) {
-            return res.status(403).json({ message: "You are not authorized to view this quiz" });
-        }
-
-        return res.status(200).json(quiz);
-    } catch (err) {
-        return res.status(500).json({ message: "Server error", error: err.message });
+    if (!isPublic && !isOwner) {
+        return res.status(403).json({ message: "You are not authorized to view this quiz" });
     }
-}
 
-export const createQuiz = async (req, res) => {
+    return res.status(200).json(quiz);
+})
+
+export const createQuiz = asyncHandler(async (req, res) => {
     //get title and description from request
     const { title, description, feedback } = req.body;
 
-    try {
-
-        //if no file was uploade, create a default one:
-        // TODO: could probably just have a temp image on the client-side it defaults to
-        if (!req.file) {
-            req.file = {
-                originalname: "default.jpg",
-                path: "/uploads/temp_profile.jpg"
-            }
-        };
-
-        if (!req.user) {
-            return res.status(403).json({message: "User not logged in"});
+    //if no file was uploade, create a default one:
+    // TODO: could probably just have a temp image on the client-side it defaults to
+    if (!req.file) {
+        req.file = {
+            originalname: "default.jpg",
+            path: "/uploads/temp_profile.jpg"
         }
-        
-        // TODO: change to just use middleware to check for authorization
-        if (!(req.user.role === "researcher" || req.user.role === "admin")){
-            return res.status(403).json({message: "Only researcher or admins can create quizzes"});
-        }
+    };
 
-        //store the cover
-        const cover = {
-            cover: {
-                title: title,
-                description: description,
-                img: {
-                    name: req.file.originalname,
-                    path: req.file.path
-                }
-            },
-            //get id from token:
-            researcherId: req.user.userId,
-            feedback: feedback
-        }
-
-        //save to db:
-        const quiz = new Quiz(cover)
-        await quiz.save();
-
-        return res.status(201).json(quiz);
-    } catch(err) {
-        console.log(err)
-        return res.status(500).json({message: err.message});
+    if (!req.user) {
+        return res.status(403).json({message: "User not logged in"});
     }
-}
+    
+    // TODO: change to just use middleware to check for authorization
+    if (!(req.user.role === "researcher" || req.user.role === "admin")){
+        return res.status(403).json({message: "Only researcher or admins can create quizzes"});
+    }
+
+    //store the cover
+    const cover = {
+        cover: {
+            title: title,
+            description: description,
+            img: {
+                name: req.file.originalname,
+                path: req.file.path
+            }
+        },
+        //get id from token:
+        researcherId: req.user.userId,
+        feedback: feedback
+    }
+
+    //save to db:
+    const quiz = new Quiz(cover)
+    await quiz.save();
+
+    return res.status(201).json(quiz);
+})
 
 const deleteQuiz = asyncHandler(async (req, res) => {
     const id = req.params.id;
@@ -101,17 +91,16 @@ const deleteQuiz = asyncHandler(async (req, res) => {
     res.status(204).json({ message: "Quiz deleted successfully" });
 });
 
-export const addQuestion = async (req, res) => {
-    try {
-        if (!req.user) return res.status(403).json({message: "User not logged in"});
+export const addQuestion = asyncHandler(async (req, res) => {
+    if (!req.user) return res.status(403).json({message: "User not logged in"});
 
-        const quiz = await Quiz.findById(req.params.id)        
+    const quiz = await Quiz.findById(req.params.id)        
 
-        if (!quiz) return res.status(404).json({message: "Quiz was not found"});
-        console.log(quiz);
+    if (!quiz) return res.status(404).json({message: "Quiz was not found"});
+    console.log(quiz);
 
-        if (req.user.userId != quiz.researcherId){
-            return res.status(403).json({message: "Can not edit someone else's quiz."});
+    if (req.user.userId != quiz.researcherId){
+        return res.status(403).json({message: "Can not edit someone else's quiz."});
     }
     
     const { question } = req.body
@@ -122,13 +111,8 @@ export const addQuestion = async (req, res) => {
 
     // retrieve the last question after saving (so this one...)
     const addedQuestion = quiz.questions[quiz.questions.length - 1];
-
     return res.status(200).json({ message: "Added Question!", quiz: quiz, question: addedQuestion });
-
-    } catch(err) {
-        return res.status(500).json({message: "Server Error", error: err.message});
-    }
-}   
+})   
 
 const updateQuizCover = asyncHandler(async (req, res) => {
     const quizId = req.params.id;
@@ -257,11 +241,11 @@ const countQuizzes = asyncHandler(async (req, res) => {
             }
         }
         ]);
-        
-        const totalQuizzes = counts[0].totalCount[0]?.count || 0;
-        const quizzesLastWeek = counts[0].lastWeekCount[0]?.count || 0;
-        
-        return res.status(200).json({ totalQuizzes, quizzesLastWeek });          
+    
+    const totalQuizzes = counts[0].totalCount[0]?.count || 0;
+    const quizzesLastWeek = counts[0].lastWeekCount[0]?.count || 0;
+    
+    return res.status(200).json({ totalQuizzes, quizzesLastWeek });          
 });
 
 export const quizController = {

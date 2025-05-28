@@ -6,7 +6,7 @@ import dotenv from 'dotenv';
 import cookieParser from "cookie-parser";
 import dbConnect from "./utils/db.js";
 import requestLogger from "./middleware/requestLogger.js";
-import { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes, requestLogRoutes, researcherRoutes } from './routes/index.js';
+import { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes, requestLogRoutes, sessionRoutes, researcherRoutes } from './routes/index.js';
 
 dotenv.config();
 
@@ -33,15 +33,17 @@ app.use(cors({
 }));
 
 app.options('*', cors());
-app.get("/", (req, res) => {res.send("API is Live!")})
+app.get("/", (req, res) => {res.send("API is Live!")});
 
 // log every API request
 app.use(requestLogger);
 
 //routes:
 app.use("/api/v1/user", userRoutes);
+// routes for quizzes
 app.use("/api/v1/quizzes", quizRoutes);
-
+// routes for participant sessions:
+app.use("/api/v1/session", sessionRoutes)
 //routes for artifacts:
 app.use("/api/v1/artifact", artifactRoutes);
 
@@ -49,7 +51,7 @@ app.use("/api/v1/artifact", artifactRoutes);
 app.use("/api/v1/auth", authRoutes);
 
 app.use("/api/v1/visit", visitRoutes);
-app.use("/api/v1/request-log", requestLogRoutes)
+app.use("/api/v1/request-log", requestLogRoutes);
 
 app.use('/api/v1/researchers', researcherRoutes);
 
