@@ -6,6 +6,7 @@ import { QuizContext } from "../../../context/QuizContext";
 import styles from './sessionResult.module.scss';
 import Button from "../../../components/Button/Button";
 const apiUrl = import.meta.env.VITE_API_URL;
+import SessionEmail from "./ResultEmail";
 
 export default function SessionResult() {
     //states
@@ -93,7 +94,7 @@ export default function SessionResult() {
           )}
           )}
           <div>
-            
+            <SessionEmail />
           </div>
           <Button onClick={() => navigate("/quizzes")} title={"Return to Quiizes"}/>
         </main>

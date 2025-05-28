@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { InactivityRedirect } from "../../../hooks/inactivity";
 
-export default function SessionResult() {
+export default function SessionEmail() {
     InactivityRedirect();
 
     const [email, setEmail] = useState("");
@@ -14,7 +14,7 @@ export default function SessionResult() {
         e.preventDefault();
         setError("");
         try {
-            const res = await fetch(`/api/v1/session/${sessionId}/email`, {
+            const res = await fetch(import.meta.env.VITE_API_URL + `/api/v1/session/${sessionId}/email`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email }),
@@ -31,7 +31,6 @@ export default function SessionResult() {
 
     return (
         <div>
-            <h1>Results</h1>
             {!sent ? (
                 <form onSubmit={handleSubmit}>
                     <label>
