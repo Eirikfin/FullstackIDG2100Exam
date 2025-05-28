@@ -4,7 +4,6 @@ import newQuestionValidator from "../validators/newQuestion.validator.js"
 import { uploadFile } from "../middleware/fileUpload.js"
 import quizController from "../controllers/quiz.controllers.js"
 import { authenticateToken, optionalAuthenticateToken, optionalAuthorizeRoles, requireResearcher } from "../middleware/auth.js"
-import { listQuizzes } from "../controllers/quiz.controllers.js"
 
 const router = express.Router();
 
@@ -24,6 +23,6 @@ router.get("/:id", optionalAuthenticateToken, optionalAuthorizeRoles('researcher
 router.delete("/:id", requireResearcher, quizController.deleteQuiz);
 router.patch("/:id/cover", requireResearcher, uploadFile, quizController.updateQuizCover);
 router.patch('/:id/status', requireResearcher, quizController.updateQuizStatus);
-router.get("/", getQuizzes, listQuizzes);
+router.get("/", quizController.getQuizzes);
 
 export default router;

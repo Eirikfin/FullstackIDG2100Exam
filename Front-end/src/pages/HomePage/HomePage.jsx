@@ -60,7 +60,7 @@ const HomePage = () => {
           <p>Click on a quiz to participate</p>
           {quizzes.map(q => (
             <div className='researcher-quizzes' key={q._id}>
-              <Link to={`/quiz/${q._id}`}>{q.cover.title} ({q.responseCount} participants)</Link>
+              <Link to={`/quizzes/${q._id}`}>{q.cover.title} ({q.responseCount} participants)</Link>
             </div>
           ))}
         </div>

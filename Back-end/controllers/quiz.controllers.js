@@ -1,17 +1,48 @@
 import Quiz from "../models/quiz.model.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
-const getQuizzes = asyncHandler(async (req, res) => {
-    const { researcherId } = req.query;
-    const filter = {};
+const getQuizzes = asyncHandler(async (req, res, next) => {
+    const { researcherId, sortBy, limit } = req.query;
 
-    // always get 'published' quizzes, but filter quizzes by researcher conditionally
-    if (researcherId) filter.researcherId = researcherId;
-    filter.status = 'published';
+    // always get published quizzes only
+    const matchStage = { status: 'published' };
 
-    const quizzes = await Quiz.find(filter);
+    if (researcherId) {
+        matchStage.researcherId = researcherId;
+    }
+
+    const pipeline = [
+        { $match: matchStage },
+        {
+            $lookup: {
+                from: 'sessions',
+                localField: '_id',
+                foreignField: 'quizId',
+                as: 'responses',
+            },
+        },
+        {
+            $addFields: {
+                responseCount: { $size: '$responses' },
+            },
+        },
+        { $project: { responses: 0 } },
+    ];
+
+    if (sortBy) {
+        const dir = sortBy.startsWith('-') ? -1 : 1;
+        const field = sortBy.replace(/^[-+]/, '');
+        pipeline.push({ $sort: { [field]: dir } });
+    }
+
+    if (limit) {
+        pipeline.push({ $limit: parseInt(limit, 10) });
+    }
+
+    const quizzes = await Quiz.aggregate(pipeline);
     res.json({ quizzes });
 });
+
 
 // get a quiz from id, but check if it is either public (for viewers) or is fetched from an authorized researcher
 const getQuiz = asyncHandler(async (req, res) => {
@@ -204,7 +235,6 @@ const updateQuizStatus = asyncHandler(async (req, res) => {
 
     // get status the quiz should be updated to
     const { status } = req.body;
-    console.log('body yaya', req.body);
 
     // find the quiz the participant is planning to take
     const quiz = await Quiz.findById(id);
@@ -259,47 +289,3 @@ const quizController = {
 }
 
 export default quizController;
-
-export async function listQuizzes(req, res, next) {
-    try {
-        const { published, sortBy, limit } = req.query;
-
-        const matchStage = {};
-        if (published != null) {
-            matchStage.published = published === 'true';
-        }
-
-        const pipeline = [
-            { $match: matchStage },
-            {
-                $lookup: {
-                    from: 'sessions',
-                    localField: '_id',
-                    foreignField: 'quiz',
-                    as: 'responses'
-                }
-            },
-            {
-                $addFields: {
-                    responseCount: { $size: '$responses' }
-                }
-            },
-            { $project: { responses: 0 } }
-        ];
-
-        if (sortBy) {
-            const dir = sortBy.startsWith('-') ? -1 : 1;
-            const field = sortBy.replace(/^[-+]/, '');
-            pipeline.push({ $sort: { [field]: dir } });
-        }
-
-        if (limit) {
-            pipeline.push({ $limit: parseInt(limit, 10) });
-        }
-
-        const quizzes = await Quiz.aggregate(pipeline);
-        res.json({ quizzes });
-    } catch (err) {
-        next(err);
-    }
-}
