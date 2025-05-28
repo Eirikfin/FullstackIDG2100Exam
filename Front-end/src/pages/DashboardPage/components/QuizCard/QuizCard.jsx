@@ -1,10 +1,13 @@
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/hooks/useAuth';
+import { quizService } from "@/services";
 import { formatDate } from "@/utils/dateFormatter";
 import styles from "./QuizCard.module.scss";
 
-const QuizCard = ({ quiz }) => {
+const QuizCard = ({ quiz, onDelete }) => {
     const navigate = useNavigate();
+    const { accessToken } = useAuth();
     const [isOpened, setIsOpened] = useState(false);
 
     const modalRef = useRef(null);
@@ -43,8 +46,16 @@ const QuizCard = ({ quiz }) => {
         };
     }, [isOpened]);
 
-    const deleteQuiz = () => {
+    const deleteQuiz = async (e) => {
+        e.stopPropagation();
 
+        try {
+            await quizService.deleteQuiz(accessToken, quiz._id);
+            // handle function to notify parent to remove this quiz from list
+            onDelete(quiz._id);
+        } catch (err) {
+            console.error(err);
+        }  
     }
 
     return (
@@ -66,7 +77,7 @@ const QuizCard = ({ quiz }) => {
                             </svg>
                         </button>
                         {isOpened && (
-                            <div className={styles.modal} ref={modalRef} onClick={deleteQuiz}>
+                            <div className={styles.modal} ref={modalRef} onClick={(e) => deleteQuiz(e)}>
                                 Delete
                             </div>
                         )}

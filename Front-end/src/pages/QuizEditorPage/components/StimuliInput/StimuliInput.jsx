@@ -106,7 +106,7 @@ export default function StimuliInput({
           type="file"
           onChange={(e) => uploadArtifact(e, setArtifact1)}
         />
-        <label htmlFor="isAiGenerated">
+        <label htmlFor="isAiGenerated1">
           AI-generated
           <input
             id="isAiGenerated1"

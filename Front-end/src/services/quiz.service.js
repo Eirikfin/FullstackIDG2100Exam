@@ -16,24 +16,41 @@ const getQuizzes = async () => {
     return await response.json();
 };
 
-const deleteQuiz = async (accessToken) => {
-        const response = await fetch(url, {
-        method: 'DELETE',
-            headers: {
-                Authorization: `Bearer ${accessToken}`,
-            }
+const deleteQuiz = async (accessToken, quizId) => {
+    const url = `${baseUrl}/api/v1/quizzes/${quizId}`;
+
+    const response = await fetch(url, {
+    method: 'DELETE',
+        headers: {
+            Authorization: `Bearer ${accessToken}`,
+        }
     });
+
+    if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(errText || 'Failed to delete quiz.');
+    }
+
+    return { message: 'Quiz deleted successfully.'};
 }
 
-// const getOwnQuizzes = async (accessToken) => {
-//     const url = `${baseUrl}/api/v1/user/me/quizzes`;
+const getOwnQuizzes = async (accessToken) => {
+    const url = `${baseUrl}/api/v1/user/me/quizzes`;
 
-//     const response = await fetch(url, {
-//         method: 'GET',
-//         headers: {
-//             Authorization: `Bearer ${accessToken}`,
-//         },
-//     });
+    const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+            Authorization: `Bearer ${accessToken}`,
+        },
+    });
+
+    if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(errText || 'Failed to get own quizzes.');
+    }
+
+    return await response.json();
+}
 
 const getQuizzesCount = async () => {
     const url = `${baseUrl}/api/v1/quizzes/count`;
@@ -54,6 +71,8 @@ const getQuizzesCount = async () => {
 
 const quizService = {
     getQuizzes,
+    deleteQuiz,
+    getOwnQuizzes,
     getQuizzesCount
 }
 

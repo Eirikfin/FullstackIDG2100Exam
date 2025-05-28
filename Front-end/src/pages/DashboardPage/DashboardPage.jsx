@@ -21,10 +21,15 @@ const DashboardPage = () => {
         getQuizzes()
     }, [accessToken]);
 
+    // remove quiz on client-side as well
+    const handleDelete = (deletedQuizId) => {
+        setQuizzes((prevQuizzes) => prevQuizzes.filter(q => q._id !== deletedQuizId));
+    };
+
     return (
         <section className={styles.cont}>
             {quizzes && quizzes.map((quiz) => {
-                    return <QuizCard key={quiz._id} quiz={quiz} />
+                    return <QuizCard key={quiz._id} quiz={quiz} onDelete={handleDelete}/>
                 })
             }
         </section>

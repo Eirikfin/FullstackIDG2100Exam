@@ -12,24 +12,6 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
     const { accessToken } = useAuth();
     // const navigate = useNavigate();
 
-    // //states:
-    // //quiz elements
-    // const [questionType, setQuestionType] = useState("isAi");
-    // const [questionText, setQuestionText] = useState("");
-    // const [correctAnswer, setCorrectAnswer] = useState("");
-
-    // //artifact files
-    // const [artifact1, setArtifact1] = useState(null);
-    // const [artifact2, setArtifact2] = useState(null);
-
-    // //if artifact is Ai:
-    // const [isAi1, setIsAi1] = useState(false); // checkbox for artifact1
-    // const [isAi2, setIsAi2] = useState(false); // checkbox for artifact2
-
-    // //explainations:
-    // const [technical, setTechnical] = useState("");
-    // const [considerations, setConsiderations] = useState("");
-
     const [questionType, setQuestionType] = useState(question?.questionType ?? "isAi");
     const [questionText, setQuestionText] = useState(question?.questionText ?? "");
     const [correctAnswer, setCorrectAnswer] = useState(question?.correctAnswer ?? "");
@@ -40,6 +22,7 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
     const [technical, setTechnical] = useState(question?.explaination?.technical ?? "");
     const [considerations, setConsiderations] = useState(question?.explaination?.considerations ?? "");
 
+    const [initialData, setInitialData] = useState(null);
 
     const [required, setRequired] = useState(false);
     const [error, setError] = useState("");
@@ -76,34 +59,45 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                 correctAnswer: correctAnswer,
                 artifacts: artifacts,
                 explaination: {
-                technical: technical,
-                considerations: considerations,
+                    technical: technical,
+                    considerations: considerations,
                 },
             },
         };
 
+
+        let url;
+
+        if (isCreated) {
+            // if question already have a `_id`, it is already create -> update existing question
+            url = `${apiUrl}/api/v1/quizzes/${quizId}/questions/${id}`;
+        } else {
+            url = `${apiUrl}/api/v1/quizzes/${quizId}/questions/new`;
+        }
+
         try {
             const response = await fetch(
-                `${apiUrl}/api/v1/quizzes/${quizId}/question/new`,
+                url,
                 {
                 method: "PATCH",
                 headers: {
-                    authorization: `Bearer ${accessToken}`,
+                    Authorization: `Bearer ${accessToken}`,
                     "Content-Type": "application/json",
                 },
-                    body: JSON.stringify(payload),
+                    body: JSON.stringify(payload)
                 }
             );
 
         const data = await response.json();
 
-        // console.log(data.quiz);
-        console.log(id, data.question);
+        // update question in parent
         onSaveIdUpdate(id, data.question);
+
+        console.log(response);
 
         if (!response.ok) {
             setError(data.error);
-            throw Error("failed to submit question.");
+            throw Error("Failed to submit question.");
         }
 
             console.log(data);
@@ -114,45 +108,18 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
         }
     };
 
-    //reset states when form is submitted:
-    // const resetForm = () => {
-    //     setQuestionType("");
-    //     setQuestionText("");
-    //     setCorrectAnswer("");
-    //     setArtifact1(null);
-    //     setArtifact2(null);
-    //     setIsAi1(false);
-    //     setIsAi2(false);
-    //     setTechnical("");
-    //     setConsiderations("");
-    //     setRequired(false);
-    //     setError("");
-    // };
-
     const addQuestion = async () => {
         await handleSubmit();
         // if (success) resetForm()
     }
 
-    const handleDeleteQuestion = () => {
-        deleteQuestion(id, isCreated);
-        console.log('id', id);
-        console.log('isCreated', isCreated);
-    };
-
-    // const publishQuiz = async () => {
-    //     const success = await handleSubmit();
-
-    //     if (success) {
-    //     resetForm()
-    //         navigate("/dashboard");
-    //     }
-    // }
+    // delete question from database if `isCreated`, else just remove from `questions` with splice
+    const handleDeleteQuestion = () => deleteQuestion(id, isCreated);
 
     return (
         <div className={styles.card}>
             <h2 className={styles.h2}>Question {index}</h2>
-            <div>
+            <div className={styles.form}>
                 <div className={styles.question__header}>
                     <label htmlFor="questionText" className={styles.question__label}>
                         <input
@@ -176,8 +143,8 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                             <option value="" disabled>
                             Select a question type
                             </option>
-                            <option value="isAi">Is stimuli Ai generated?</option>
-                            <option value="selectAi">Select AI generated stimuli</option>
+                            <option value="isAi">Is stimuli AI-generated?</option>
+                            <option value="selectAi">Select AI-generated stimuli</option>
                         </select>
                     </label>
                 </div>
@@ -195,7 +162,6 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                         setIsAi2={setIsAi2}
                     />
                     <label htmlFor="correctAnswer">
-                    {" "}
                     Select the correct Answer
                     <SelectCorrectAnswer
                         type={questionType}
@@ -208,39 +174,31 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                 {correctAnswer && (
                 <>
                     <label htmlFor="technical">
-                    {" "}
-                    Add a technical explanation:
-                    <input
-                        name="technical"
-                        type="text"
-                        onChange={(e) => setTechnical(e.target.value)}
-                        value={technical}
-                    />
+                        Add a technical explanation:
+                        <input
+                            id="technical"
+                            name="technical"
+                            type="text"
+                            onChange={(e) => setTechnical(e.target.value)}
+                            value={technical}
+                        />
                     </label>
                     <label htmlFor="considerations">
-                    {" "}
-                    Add considerations:
-                    <input
-                        name="considerations"
-                        type="text"
-                        onChange={(e) => setConsiderations(e.target.value)}
-                        value={considerations}
-                    />
+                        Add considerations:
+                        <input
+                            id="considerations"
+                            name="considerations"
+                            type="text"
+                            onChange={(e) => setConsiderations(e.target.value)}
+                            value={considerations}
+                        />
                     </label>
                 </>
                 )}
-
-
+                {error && <p>{error}</p>}
+                <button type="button" onClick={addQuestion} disabled={!required}>Save</button>
+                <button onClick={handleDeleteQuestion}>Delete</button>
             </div>
-        {error && <p>{error}</p>}
-        <button type="button" onClick={addQuestion} disabled={!required}>Save</button>
-        <button onClick={handleDeleteQuestion}>Delete</button>
-        {/* {required && (
-            <div className={styles.buttons}>
-            <button type="button" onClick={addQuestion}>Add Question</button>
-            <button type="button" onClick={publishQuiz}>publish quiz</button>
-            </div>
-        )} */}
         </div>
     );
 }

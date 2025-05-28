@@ -43,6 +43,7 @@ export const optionalAuthenticateToken = (req, _, next) => {
     const authHeader = req.headers['authorization'];
     const token = authHeader?.split(' ')[1];
 
+    console.log(authHeader, token);
     console.log('hi token', token);
 
     if (!token) {
@@ -79,3 +80,4 @@ export function optionalAuthorizeRoles(...roles) {
     };
 }
   
+export const requireResearcher = [authenticateToken, authorizeRoles('researcher')];

@@ -88,7 +88,10 @@ const getOwnQuizzes = asyncHandler(async (req, res) => {
     }
     
     // get all quizzes that belong to user (no pagination yet...)
-    const quizzes = await Quiz.find({ researcherId: userId });
+    // only return specific fields using .select()
+    const quizzes = await Quiz.find({ researcherId: userId }).select(
+        '_id researcherId status createdAt updatedAt cover.title cover.img.path'
+    );
 
     if (!quizzes.length) {
         return res.status(404).json({ message: 'No quizzes found.' });
