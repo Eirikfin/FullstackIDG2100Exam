@@ -1,14 +1,50 @@
 import Quiz from "../models/quiz.model.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
-const getQuizzes = asyncHandler(async (req, res, next) => {
-    const { researcherId, sortBy, limit } = req.query;
+export const getQuizzes = async (req, res) => {
+    try {
+        const { researcherId, published, sortBy = "-responseCount", limit } = req.query;
 
-    // always get published quizzes only
-    const matchStage = { status: 'published' };
+        const match = {};
+        if (researcherId) match.researcherId = researcherId;
+        if (published !== undefined) match.published = published === "true";
 
-    if (researcherId) {
-        matchStage.researcherId = researcherId;
+        const pipeline = [
+            { $match: match },
+            {
+                $lookup: {
+                    from: "sessions",
+                    localField: "_id",
+                    foreignField: "quizId",
+                    as: "responses"
+                }
+            },
+            {
+                $addFields: {
+                    responseCount: { $size: "$responses" }
+                }
+            },
+            {
+                $project: { responses: 0 }
+            }
+        ];
+
+        if (sortBy) {
+            const dir = sortBy.startsWith("-") ? -1 : 1;
+            const field = sortBy.replace(/^[-+]/, "");
+            pipeline.push({ $sort: { [field]: dir } });
+        }
+
+        if (limit != null) {
+            pipeline.push({ $limit: parseInt(limit, 10) });
+        }
+
+        const quizzes = await Quiz.aggregate(pipeline);
+
+        res.json({ quizzes });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: err.message });
     }
 
     const pipeline = [
