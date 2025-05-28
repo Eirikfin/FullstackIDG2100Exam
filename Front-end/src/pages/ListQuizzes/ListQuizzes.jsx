@@ -11,7 +11,7 @@ export default function ListQuizzes() {
     useEffect(() => {
         async function loadQuizzes() {
             try {
-                const res2 = await fetch(import.meta.env.VITE_API_URL + `/api/v1/quizzes?published=true`);
+                const res2 = await fetch(import.meta.env.VITE_API_URL + `/api/v1/quizzes`);
                 if (!res2.ok) throw new Error(`HTTP ${res2.status}`);
                 const data2 = await res2.json();
                 setQuizzes(data2.quizzes || data2);

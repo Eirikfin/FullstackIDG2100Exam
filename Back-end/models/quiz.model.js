@@ -58,11 +58,6 @@ const quizSchema = mongoose.Schema({
             required: true,
             enum: ["isAi", "selectAi", "other"]
         },
-        //answer alternatives
-        // Capital A here?
-        Alternatives: [
-            { type: String }
-        ],
         //correct answer
         correctAnswer: {
             type: String,

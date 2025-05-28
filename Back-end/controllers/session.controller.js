@@ -1,4 +1,4 @@
-import Session from "../Models/session.model.js"
+import Session from "../models/session.model.js"
 import { sendQuizResultsEmail } from "../services/mailService.js";
 import Quiz from "../models/quiz.model.js";
 

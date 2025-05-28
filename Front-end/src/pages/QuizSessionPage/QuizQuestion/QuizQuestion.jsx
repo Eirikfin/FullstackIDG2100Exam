@@ -126,10 +126,10 @@ export default function QuizQuestion() {
   //next page:
   const nextPage = () => {
     if (questionIndex >= quiz.questions.length) {
-      navigate(`/quiz/${quizId}/session/${sessionId}/demographics`);
+      navigate(`/quizzes/${quizId}/session/${sessionId}/demographics`);
     } else {
       navigate(
-        `/quiz/${quizId}/session/${sessionId}/question/${
+        `/quizzes/${quizId}/session/${sessionId}/question/${
           parseInt(questionIndex) + 1
         }`
       );
@@ -142,7 +142,7 @@ export default function QuizQuestion() {
       return;
     } else {
       navigate(
-        `/quiz/${quizId}/session/${sessionId}/question/${
+        `/quizzes/${quizId}/session/${sessionId}/question/${
           parseInt(questionIndex) - 1
         }`
       );

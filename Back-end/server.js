@@ -60,7 +60,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 app.use((err, req, res, next) => {
     console.error(err);
-    res.status(500).json({ message: 'Internal Server Error' });
+    res.status(500).json({ message: 'Internal Server Error', error: err.message });
 });
   
 app.listen(port, () => { console.log(`Listening on Port: ${port}`) });

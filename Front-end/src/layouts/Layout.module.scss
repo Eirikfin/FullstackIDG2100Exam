@@ -8,7 +8,7 @@
 .cont {
     display: flex;
     flex-direction: column;
-    min-height: v.$coverHeight;
+    min-height: calc(v.$coverHeight - 4.8rem);
 }
 
 .admin__cont {

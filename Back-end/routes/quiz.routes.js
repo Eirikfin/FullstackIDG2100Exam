@@ -2,25 +2,28 @@ import express from "express"
 import NewQuizValidator from "../validators/newQuiz.validator.js"
 import newQuestionValidator from "../validators/newQuestion.validator.js"
 import { uploadFile } from "../middleware/fileUpload.js"
-import { addQuestion, createQuiz, getQuiz, quizController } from "../controllers/quiz.controllers.js"
-import { authenticateToken } from "../middleware/auth.js"
-import { getQuizzes, listQuizzes } from "../controllers/quiz.controllers.js"
-
-
+import quizController from "../controllers/quiz.controllers.js"
+import { authenticateToken, optionalAuthenticateToken, optionalAuthorizeRoles, requireResearcher } from "../middleware/auth.js"
+import { listQuizzes } from "../controllers/quiz.controllers.js"
 
 const router = express.Router();
 
-// router.get('/', quizController.getQuizzes);
+router.get("/", quizController.getQuizzes);
+router.get('/count', quizController.countQuizzes); // check if admin before fetching... will add later tihi
 
 //creating a new Quiz:
-router.post("/new", authenticateToken, uploadFile, NewQuizValidator, createQuiz);
+router.post("/new", authenticateToken, uploadFile, NewQuizValidator, quizController.createQuiz);
 
-//add Question
-router.patch("/:id/question/new", authenticateToken, newQuestionValidator, addQuestion);
-router.get('/count', quizController.countQuizzes); // check if admin before fetching... will add later tihi
-//get a quiz on id:
-router.get("/:id", getQuiz);
+// add, update, and delete question
+router.patch("/:id/questions/new", authenticateToken, newQuestionValidator, quizController.addQuestion);
+router.patch("/:id/questions/:questionId", requireResearcher, quizController.updateQuestion);
+router.delete("/:id/questions/:questionId", requireResearcher, quizController.deleteQuestion);
 
+// get, update, and delete a quiz on id:
+router.get("/:id", optionalAuthenticateToken, optionalAuthorizeRoles('researcher'), quizController.getQuiz);
+router.delete("/:id", requireResearcher, quizController.deleteQuiz);
+router.patch("/:id/cover", requireResearcher, uploadFile, quizController.updateQuizCover);
+router.patch('/:id/status', requireResearcher, quizController.updateQuizStatus);
 router.get("/", getQuizzes, listQuizzes);
 
 export default router;
