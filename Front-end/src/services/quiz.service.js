@@ -52,6 +52,26 @@ const getOwnQuizzes = async (accessToken) => {
     return await response.json();
 }
 
+const updateQuizStatus = async (accessToken, quizId, status) => {
+    const url = `${baseUrl}/api/v1/quizzes/${quizId}/status`;
+    console.log(status);
+    const response = await fetch(url, {
+        method: 'PATCH',
+        headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ status })
+    });
+
+    if (!response.ok) {
+        const errText = await response.text();
+        throw new Error(errText || 'Failed to update status of quiz.');
+    }
+
+    return await response.json();
+}
+
 const getQuizzesCount = async () => {
     const url = `${baseUrl}/api/v1/quizzes/count`;
 
@@ -73,6 +93,7 @@ const quizService = {
     getQuizzes,
     deleteQuiz,
     getOwnQuizzes,
+    updateQuizStatus,
     getQuizzesCount
 }
 

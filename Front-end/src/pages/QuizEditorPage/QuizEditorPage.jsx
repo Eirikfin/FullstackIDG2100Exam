@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react"
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
+import { quizService } from "@/services";
 import QuizQuestion from './components/QuizQuestion/QuizQuestion';
-import Buttons from "./components/Buttons/Buttons";
 import styles from "./QuizEditorPage.module.scss";
 import clsx from "clsx";
 
@@ -35,6 +35,11 @@ function QuizEditorPage() {
     // construct the image path to get cover img
     const imgUrl = `${import.meta.env.VITE_API_URL}/${coverImg}`;
     const inputCoverImg = useRef(null);
+
+    // 
+    // const isDraft = (status === 'draft');
+    const isPublished = (status === 'published');
+    const isClosed = (status === 'closed');
 
     // if quizId is in URL and the quiz wasn't newly created, fetch existing quiz
     useEffect(() => {
@@ -208,7 +213,22 @@ function QuizEditorPage() {
         );
     };
 
-    //
+    // a valid quiz is one with at least one existing question
+    const isValidQuiz = questions.some(q => q._id);
+
+    const handleStatusUpdate = async (newStatus) => {
+        try {
+            const res = await quizService.updateQuizStatus(accessToken, quizId, newStatus);
+            console.log(res);
+            if (res) {
+                setStatus(newStatus);
+            };
+        } catch (err) {
+            console.error('Error updating status:', err);
+        }
+    }
+
+    // check if current fields has changed from the last fetched updated fields
     const hasChanges = () => {
         if (!initialData) return true;
     
@@ -224,7 +244,6 @@ function QuizEditorPage() {
 
     return (
         <div>
-            <Buttons status={status} />
             <div className={styles.cont}>
                 {/* <QuizEditorMenu /> */}
                 <div className={styles.card}>
@@ -241,6 +260,7 @@ function QuizEditorPage() {
                                 required={true}
                                 placeholder="Title"
                                 maxLength={60}
+                                disabled={isClosed}
                             />
                         </label>
                         {/*Preview the image being uploaded*/}
@@ -260,13 +280,14 @@ function QuizEditorPage() {
                         </div>
                         
                         <label htmlFor="cover_img">
-                            <button onClick={() => inputCoverImg.current?.click()} type="button">Upload cover</button>
+                            {!isClosed && <button onClick={() => inputCoverImg.current?.click()} type="button">Upload cover</button>}
                             <input 
                                 name="cover_img"
                                 id="cover_img" 
                                 type="file" accept="image/*"
                                 ref={inputCoverImg}
                                 style={{display: "none"}} 
+                                disabled={isClosed}
                                 onChange={(e) => {
                                     const file = e.target.files[0];
                                     if (!file) return;
@@ -278,19 +299,20 @@ function QuizEditorPage() {
                         </label>
 
                         <label htmlFor="description" className={styles.col}>Description
-                            <textarea id="description" name="description" onChange={(e) => setDescription(e.target.value)} value={description} required={true}></textarea>
+                            <textarea id="description" name="description" onChange={(e) => setDescription(e.target.value)} value={description} required={true} disabled={isClosed}></textarea>
                         </label>            
                         <label htmlFor="feedback" className={styles.row}> When will participant feedback be given?
                             <select name="feedback"
                                 id="feedback"
                                 onChange={(e) => setFeedback(e.target.value)}
                                 value={feedback}
+                                disabled={isClosed}
                             >
                                 <option value="afterQuestion">After Question</option>
                                 <option value="afterQuiz">After Quiz</option>
                             </select>
                         </label>
-                        <input type="submit" value="Save" disabled={!hasChanges()} />
+                        {!isClosed && <input type="submit" value="Save" disabled={!hasChanges()} />}
                         {error && (<p>{error}</p>)}
                     </form>
                 </div>
@@ -300,6 +322,7 @@ function QuizEditorPage() {
                         key={q._id || q.id} 
                         index={idx + 1} 
                         id={q._id || q.id}
+                        status={status}
                         question={q} 
                         isCreated={!!q._id} 
                         deleteQuestion={deleteQuestion} 
@@ -307,9 +330,24 @@ function QuizEditorPage() {
                     />
                 ))}
 
-                <button className={styles.add} onClick={addQuestion} disabled={!quizId}>
+                {!isClosed && (<button className={styles.add} onClick={addQuestion} disabled={!quizId}>
                     Add question
-                </button>
+                </button>)}
+
+            <button
+                className={styles.button}
+                onClick={() => {
+                    const nextStatus = isPublished ? 'unpublish' : 'publish';
+                    const confirmationMessage = `Are you sure you want to ${nextStatus} the study?`;
+                
+                    if (window.confirm(confirmationMessage)) {
+                        handleStatusUpdate(isPublished ? 'closed' : 'published');
+                    }
+                }}
+                disabled={(!isValidQuiz)}
+            >
+                {isPublished ? 'Unpublish' : 'Publish'}
+            </button>
             </div>
         </div>
     )

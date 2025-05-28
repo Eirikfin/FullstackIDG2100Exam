@@ -35,7 +35,10 @@ function App() {
 
 			<Route element={<BaseLayout variant="quizEditor" />}>
 				<Route path="/quiz/new" element={<Pages.QuizEditor/>} />
+				<Route path="/quiz/:quizId" element={<Pages.QuizEditor/>} />
 				<Route path="/quiz/:quizId/edit" element={<Pages.QuizEditor/>} />
+				<Route path="/quiz/:quizId/analytics" element={<Pages.QuizEditor/>} />
+				<Route path="/quiz/:quizId/details" element={<Pages.QuizEditor/>} />
 			</Route>
 
 			<Route element={<BaseLayout variant="quiz" />}>

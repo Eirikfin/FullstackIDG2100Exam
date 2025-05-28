@@ -33,21 +33,18 @@ export function SelectPreviousArtifact({ setArtifact, setArtifactWindow }) {
     fetchData();
   }, [page]);
 
-  const nextPage = () => {
-    if (page == parseInt(totalPages)) {
-      return;
-    } else {
-      setPage(page + 1);
-    }
-  };
+	const nextPage = () => {
+		if (page == parseInt(totalPages)) {
+			return;
+		} else {
+			setPage(page + 1);
+		}
+	};
 
-  const previousPage = () => {
-    if (page == 1) {
-      return;
-    } else {
-      setPage(page - 1);
-    }
-  };
+	const previousPage = () => {
+		if (page == 1) return;
+		setPage(page - 1);
+	};
 
 	return (
 		<>

@@ -7,7 +7,7 @@ import styles from "@/pages/QuizEditorPage/QuizEditorPage.module.scss";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
-const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveIdUpdate }) => {
+const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, onSaveIdUpdate }) => {
     const { quizId } = useParams();
     const { accessToken } = useAuth();
     // const navigate = useNavigate();
@@ -22,24 +22,32 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
     const [technical, setTechnical] = useState(question?.explaination?.technical ?? "");
     const [considerations, setConsiderations] = useState(question?.explaination?.considerations ?? "");
 
-    const [initialData, setInitialData] = useState(null);
+    // const [initialData, setInitialData] = useState(null);
 
     const [required, setRequired] = useState(false);
     const [error, setError] = useState("");
 
+    const isPublished = (status === 'published');
+    const isClosed = (status === 'closed');
+
     useEffect(() => {
+        const hasSecondArtifact = () => {
+            return questionType === 'selectAi';
+        };
+
         if (
             questionType &&
             questionText &&
             correctAnswer &&
             artifact1 &&
-            technical
+            technical &&
+            (hasSecondArtifact ? artifact2 : null)
         ) {
             setRequired(true);
         } else {
             setRequired(false);
         }
-    }, [questionType, questionText, correctAnswer, artifact1, technical]);
+    }, [questionType, questionText, correctAnswer, artifact1, artifact2, technical]);
 
     const handleSubmit = async () => {
 
@@ -64,7 +72,6 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                 },
             },
         };
-
 
         let url;
 
@@ -127,9 +134,10 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                             className={styles.question}
                             type="text"
                             onChange={(e) => setQuestionText(e.target.value)}
-                            value={questionText || ''}
+                            value={questionText}
                             maxLength={65}
                             placeholder="Question"
+                            disabled={isClosed}
                         />
                     </label>
                     <label htmlFor="questionType">
@@ -137,8 +145,9 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                             name="questionType"
                             id="questionType"
                             className={styles.select}
-                            value={questionType || ''}
+                            value={questionType}
                             onChange={(e) => setQuestionType(e.target.value)}
+                            disabled={isClosed}
                         >
                             <option value="" disabled>
                             Select a question type
@@ -160,14 +169,16 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                         isAi2={isAi2}
                         setIsAi1={setIsAi1}
                         setIsAi2={setIsAi2}
+                        isClosed={isClosed}
                     />
                     <label htmlFor="correctAnswer">
-                    Select the correct Answer
-                    <SelectCorrectAnswer
-                        type={questionType}
-                        correctAnswer={correctAnswer}
-                        setCorrectAnswer={setCorrectAnswer}
-                    />
+                        Select the correct answer
+                        <SelectCorrectAnswer
+                            type={questionType}
+                            correctAnswer={correctAnswer}
+                            setCorrectAnswer={setCorrectAnswer}
+                            isClosed={isClosed}
+                        />
                     </label>
                 </div>
                 )}
@@ -181,6 +192,7 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                             type="text"
                             onChange={(e) => setTechnical(e.target.value)}
                             value={technical}
+                            disabled={isClosed}
                         />
                     </label>
                     <label htmlFor="considerations">
@@ -191,13 +203,28 @@ const QuizQuestion = ({ id, index, question, isCreated, deleteQuestion, onSaveId
                             type="text"
                             onChange={(e) => setConsiderations(e.target.value)}
                             value={considerations}
+                            disabled={isClosed}
                         />
                     </label>
                 </>
                 )}
                 {error && <p>{error}</p>}
-                <button type="button" onClick={addQuestion} disabled={!required}>Save</button>
-                <button onClick={handleDeleteQuestion}>Delete</button>
+                {!isClosed && <button onClick={addQuestion} disabled={!required}>Save</button>}
+                {!isClosed && (
+                <button
+                    onClick={() => {
+                    const message = isPublished
+                        ? "This study is published. Deleting this question may impact ongoing responses. Are you sure you want to continue?"
+                        : "Are you sure you want to delete this question?";
+                    if (window.confirm(message)) {
+                        handleDeleteQuestion();
+                    }
+                    }}
+                >
+                    Delete
+                </button>
+                )}
+
             </div>
         </div>
     );

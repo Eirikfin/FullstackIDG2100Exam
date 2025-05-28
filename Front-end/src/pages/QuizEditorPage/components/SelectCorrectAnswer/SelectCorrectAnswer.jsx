@@ -1,12 +1,10 @@
-// import { useState } from "react"
 import styles from "./SelectCorrectAnswer.module.scss";
 
-export default function SelectCorrectAnswer({type, correctAnswer, setCorrectAnswer}){
+export default function SelectCorrectAnswer({ type, correctAnswer, setCorrectAnswer, isClosed }) {
 
     //single artifact, just true or false
     if (type === "isAi") return (
-        <select name="questionAnswer" value={correctAnswer} required onChange={(e) => setCorrectAnswer(e.target.value)}>
-            <option value="" disabled></option>
+        <select name="questionAnswer" value={correctAnswer} required onChange={(e) => setCorrectAnswer(e.target.value)} disabled={isClosed}>
             <option value="true">True</option>
             <option value="false">False</option>
         </select>
@@ -23,6 +21,7 @@ export default function SelectCorrectAnswer({type, correctAnswer, setCorrectAnsw
                         value="Artifact1"
                         onChange={(e) => setCorrectAnswer(e.target.value)}
                         checked={correctAnswer === "Artifact1"}
+                        disabled={isClosed}
                     />
                 </label>
             </div>
@@ -33,6 +32,7 @@ export default function SelectCorrectAnswer({type, correctAnswer, setCorrectAnsw
                         value="Artifact2"
                         onChange={(e) => setCorrectAnswer(e.target.value)}
                         checked={correctAnswer === "Artifact2"}
+                        disabled={isClosed}
                     />
                 </label>
             </div>

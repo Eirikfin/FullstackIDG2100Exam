@@ -217,6 +217,28 @@ const deleteQuestion = asyncHandler(async (req, res) => {
     res.status(200).json({ message: "Question deleted successfully" });
 });
   
+// taken from Christine (oblig 2)
+const updateQuizStatus = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+
+    // get status the quiz should be updated to
+    const { status } = req.body;
+    console.log('body yaya', req.body);
+
+    // find the quiz the participant is planning to take
+    const quiz = await Quiz.findById(id);
+    if (!quiz) return res.status(404).json({ message: 'Quiz not found' });
+
+    // make sure the status
+    if (quiz.status !== status) {
+        quiz.status = status;
+        await quiz.save();
+        return res.status(200).json({ message: 'Quiz status changed successfully', quiz })
+    }
+
+    // return a 200 OK, and the quiz data
+    return res.status(200).json({ message: 'Quiz status is already the same', quiz });
+});
 
 // count how many quizzes exists using `countDocuments()` method
 const countQuizzes = asyncHandler(async (req, res) => {
@@ -248,5 +270,6 @@ export const quizController = {
     deleteQuiz,
     updateQuestion,
     deleteQuestion,
+    updateQuizStatus,
     countQuizzes
 }

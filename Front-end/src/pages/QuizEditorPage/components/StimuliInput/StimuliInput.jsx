@@ -17,6 +17,7 @@ export default function StimuliInput({
 	isAi2,
 	setIsAi1,
 	setIsAi2,
+	isClosed
 }) {
 	//states:
 	const [error, setError] = useState("");
@@ -34,29 +35,28 @@ export default function StimuliInput({
 	//upload artifact to backend:
 	const uploadArtifact = async (e, setArtifact) => {
 		try {
-		const artifact = e.target.files[0];
-		const formData = new FormData();
-		formData.append("file", artifact);
+			const artifact = e.target.files[0];
+			const formData = new FormData();
+			formData.append("file", artifact);
 
-		const response = await fetch(`${apiUrl}/api/v1/artifact/new`, {
-			method: "POST",
-			headers: {
-			authorization: `Bearer ${accessToken}`,
-			},
-			body: formData,
-		});
+			const response = await fetch(`${apiUrl}/api/v1/artifact/new`, {
+				method: "POST",
+				headers: {
+					authorization: `Bearer ${accessToken}`,
+				},
+					body: formData,
+			});
 
-		const data = await response.json();
+			const data = await response.json();
 
-		if (!response.ok) {
-			setError(data.message);
-			throw Error("failed to upload artifact");
-		}
-		console.log(data);
-
-		setArtifact(data.artifact);
+			if (!response.ok) {
+				setError(data.message);
+				throw Error("failed to upload artifact");
+			}
+			console.log(data);
+			setArtifact(data.artifact);
 		} catch (err) {
-		console.log(err);
+			console.log(err);
 		}
 	};
 
@@ -66,139 +66,145 @@ export default function StimuliInput({
 	};
 
 
-  const handleUploadClick = (slot) => {
-	if (slot === "artifact1") {
-		fileInputRef1.current?.click();
-	} else if (slot === "artifact2") {
-		fileInputRef2.current?.click();
-	} else if (slot === "isAi") {
-		fileInputRefIsAi.current?.click();
+	const handleUploadClick = (slot) => {
+		if (slot === "artifact1") {
+			fileInputRef1.current?.click();
+		} else if (slot === "artifact2") {
+			fileInputRef2.current?.click();
+		} else if (slot === "isAi") {
+			fileInputRefIsAi.current?.click();
+		}
 	}
-  }
 
-  if (type === "isAi")
-    return (
-      <div>
-        <p>Stimuli</p>
-        <button onClick={() => toggleArtifacts("artifact1")} type="button">
-          Previous stimuli
-        </button>
-        <button type="button" onClick={() => handleUploadClick("isAi")}>Upload new Artifact</button>
-        {artifactWindow && (
-          <SelectPreviousArtifact
-            setArtifact={
-              selectingArtifactSlot === "artifact1"
-                ? setArtifact1
-                : setArtifact2
-            }
-            setArtifactWindow={setArtifactWindow}
-          />
-        )}
+	if (type === "isAi")
+		return (
+			<div>
+				<p>Stimuli</p>
+				{!isClosed && (<button onClick={() => toggleArtifacts("artifact1")} type="button">
+					Previous stimuli
+				</button>)}
+				{!isClosed && (<button type="button" onClick={() => handleUploadClick("isAi")}>Upload new stimuli</button>)}
+				{artifactWindow && (
+				<SelectPreviousArtifact
+					setArtifact={
+					selectingArtifactSlot === "artifact1"
+						? setArtifact1
+						: setArtifact2
+					}
+					setArtifactWindow={setArtifactWindow}
+				/>
+				)}
 
-		<div className={clsx(styles.artifact, { [styles.dashed]: !artifact1 })}>
-			{artifact1 && (<ArtifactRender artifact={artifact1} />)}
-		</div>
+				<div className={clsx(styles.artifact, { [styles.dashed]: !artifact1 })}>
+					{artifact1 && (<ArtifactRender artifact={artifact1} />)}
+				</div>
 
-        <input
-          name="artifact1"
-          ref={fileInputRefIsAi}
-          style={{display: "none"}}
-          type="file"
-          onChange={(e) => uploadArtifact(e, setArtifact1)}
-        />
-        <label htmlFor="isAiGenerated1">
-          AI-generated
-          <input
-            id="isAiGenerated1"
-            name="isAiGenerated1"
-            type="checkbox"
-            checked={isAi1}
-            onChange={(e) => setIsAi1(e.target.checked)}
-          />
-        </label>
-      </div>
-    );
-  if (type === "selectAi")
-    return (
-      <div>
-        <p>Stimuli</p>
-        <div className={styles.container}>
-          <div className={styles.artifact__cont}>
-            <button onClick={() => toggleArtifacts("artifact1")} type="button">
-              Previous stimuli
-            </button>
-            <button type="button" onClick={() => handleUploadClick("artifact1")}>Upload new artifact</button>
-            {artifactWindow && (
-              <SelectPreviousArtifact
-                setArtifact={
-                  selectingArtifactSlot === "artifact1"
-                    ? setArtifact1
-                    : setArtifact2
-                }
-                setArtifactWindow={setArtifactWindow}
-              />
-            )}
-            <input
-              name="artifact1"
-              type="file"
-              ref={fileInputRef1}
-              style={{display: "none"}}
-              onChange={(e) => uploadArtifact(e, setArtifact1)}
-            />
-            <div className={clsx(styles.artifact, { [styles.dashed]: !artifact1 })}>
-				{artifact1 && (<ArtifactRender artifact={artifact1} />)}
-            </div>
-            <label htmlFor="isAiGenerated">
-              AI-generated
-              <input
-                id="isAiGenerated1"
-                name="isAiGenerated1"
-                type="checkbox"
-                checked={isAi1}
-                onChange={(e) => setIsAi1(e.target.checked)}
-              />
-            </label>
-          </div>
-          <div className={styles.artifact__cont}>
-            <button onClick={() => toggleArtifacts("artifact2")} type="button">
-              Previous stimuli
-            </button>
-            <button type="button" onClick={() => handleUploadClick("artifact2")}>Upload new artifact</button>
-            {artifactWindow && (
-              <SelectPreviousArtifact
-                setArtifact={
-                  selectingArtifactSlot === "artifact1"
-                    ? setArtifact1
-                    : setArtifact2
-                }
-                setArtifactWindow={setArtifactWindow}
-              />
-            )}
-            <input
-				name="artifact2"
-				type="file"
-				ref={fileInputRef2}
-				style={{ display: "none"}}
-				onChange={(e) => uploadArtifact(e, setArtifact2)}
-            />
-            <div className={clsx(styles.artifact, { [styles.dashed]: !artifact2 })}>
-				{artifact2 && (<ArtifactRender artifact={artifact2} />)}
-            </div>
-            <label htmlFor="isAiGenerated">
-				AI-generated
 				<input
-					id="isAiGenerated1"
-					name="isAiGenerated1"
-					type="checkbox"
-					checked={isAi2}
-					onChange={(e) => setIsAi2(e.target.checked)}
-              />
-            </label>
-          </div>
-        </div>
-        {error && <p>{error}</p>}
-      </div>
-    );
+					name="artifact1"
+					ref={fileInputRefIsAi}
+					style={{display: "none"}}
+					type="file"
+					onChange={(e) => uploadArtifact(e, setArtifact1)}
+					disabled={isClosed}
+				/>
+
+				<label htmlFor="isAiGenerated1">
+					AI-generated
+					<input
+						id="isAiGenerated1"
+						name="isAiGenerated1"
+						type="checkbox"
+						checked={isAi1}
+						onChange={(e) => setIsAi1(e.target.checked)}
+						disabled={isClosed}
+					/>
+				</label>
+			</div>
+	);
+
+	if (type === "selectAi")
+		return (
+		<div>
+			<p>Stimuli</p>
+			<div className={styles.container}>
+			<div className={styles.artifact__cont}>
+				{!isClosed && (<button onClick={() => toggleArtifacts("artifact1")} type="button">
+					Previous stimuli
+				</button>)}
+				{!isClosed && <button type="button" onClick={() => handleUploadClick("artifact1")}>Upload new stimuli</button>}
+				{artifactWindow && (
+				<SelectPreviousArtifact
+					setArtifact={
+					selectingArtifactSlot === "artifact1"
+						? setArtifact1
+						: setArtifact2
+					}
+					setArtifactWindow={setArtifactWindow}
+				/>
+				)}
+				<input
+				name="artifact1"
+				type="file"
+				ref={fileInputRef1}
+				style={{display: "none"}}
+				onChange={(e) => uploadArtifact(e, setArtifact1)}
+				/>
+				<div className={clsx(styles.artifact, { [styles.dashed]: !artifact1 })}>
+					{artifact1 && (<ArtifactRender artifact={artifact1} />)}
+				</div>
+				<label htmlFor="isAiGenerated">
+					AI-generated
+					<input
+						id="isAiGenerated1"
+						name="isAiGenerated1"
+						type="checkbox"
+						checked={isAi1}
+						onChange={(e) => setIsAi1(e.target.checked)}
+						disabled={isClosed}
+					/>
+				</label>
+			</div>
+			<div className={styles.artifact__cont}>
+				{!isClosed && (<button onClick={() => toggleArtifacts("artifact2")} type="button">
+					Previous stimuli
+				</button>)}
+				{!isClosed && <button type="button" onClick={() => handleUploadClick("artifact2")}>Upload new artifact</button>}
+				{artifactWindow && (
+				<SelectPreviousArtifact
+					setArtifact={
+					selectingArtifactSlot === "artifact1"
+						? setArtifact1
+						: setArtifact2
+					}
+					setArtifactWindow={setArtifactWindow}
+				/>
+				)}
+				<input
+					name="artifact2"
+					type="file"
+					ref={fileInputRef2}
+					style={{ display: "none"}}
+					onChange={(e) => uploadArtifact(e, setArtifact2)}
+				/>
+				<div className={clsx(styles.artifact, { [styles.dashed]: !artifact2 })}>
+					{artifact2 && (<ArtifactRender artifact={artifact2} />)}
+				</div>
+				<label htmlFor="isAiGenerated">
+					AI-generated
+					<input
+						id="isAiGenerated1"
+						name="isAiGenerated1"
+						type="checkbox"
+						checked={isAi2}
+						onChange={(e) => setIsAi2(e.target.checked)}
+						disabled={isClosed}
+					/>
+				</label>
+			</div>
+			</div>
+			{error && <p>{error}</p>}
+		</div>
+	);
 
   return;
 }

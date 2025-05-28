@@ -25,13 +25,13 @@ const Header = ({ variant }) => {
 		if (logout) navigate('/');
 	}
 
-	const isQuizEditor = variant == "quizEditor";
+	const isQuizEditor = (variant === 'quizEditor');
 
 	return (
 		<header className={styles.cont}>
 			<div className={styles.right}>
 				{!isDashboard && <Logo  link={isQuizEditor ? '/dashboard' : '/'} />}
-				{variant !== "quiz" && !isQuizEditor && !isDashboard && <NavMenu />}
+				{variant !== "quiz" && !isDashboard && <NavMenu isQuizEditor={isQuizEditor} />}
 			</div>
 	
 			<div className={styles.row}>

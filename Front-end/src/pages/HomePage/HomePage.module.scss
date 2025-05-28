@@ -83,12 +83,19 @@
 	background-clip: text;
 }
 
-.section {
+.sections {
 	display: flex;
-	height: 100vh;
+	min-height: 100vh;
+	flex-direction: column;
 	background-color: var(--bg-color);
 }
 
+.section {
+	&__cards {
+		padding: 2.4rem 0;
+		background-color: var(--accent-color);
+	}
+}
 .text {
 	width: 75ch;
 }
