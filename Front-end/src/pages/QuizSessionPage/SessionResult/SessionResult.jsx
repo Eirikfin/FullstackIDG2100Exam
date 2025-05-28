@@ -1,3 +1,4 @@
+
 import { useNavigate, useParams } from "react-router-dom";
 import { InactivityRedirect } from "../../../hooks/inactivity"
 import { useEffect, useState, useContext } from "react";
@@ -84,4 +85,3 @@ export default function SessionResult() {
         )}
         </div>
     )
-}

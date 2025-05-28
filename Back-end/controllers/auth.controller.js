@@ -96,7 +96,7 @@ export async function login(req, res) {
     res.cookie('refreshToken', refreshToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
-        sameSite: 'Strict',
+/*         sameSite: 'Strict', */
         maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
@@ -108,7 +108,7 @@ export function logout(_, res) {
     res.clearCookie('refreshToken', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
-        sameSite: 'Strict',
+/*         sameSite: 'Strict', */
     });
 
     return res.sendStatus(204);

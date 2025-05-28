@@ -33,7 +33,7 @@ app.use(cors({
 }));
 
 app.options('*', cors());
-app.get("/", (req, res) => {res.send("API is Live!")})
+app.get("/", (req, res) => {res.send("API is Live!")});
 
 // log every API request
 app.use(requestLogger);
@@ -41,7 +41,7 @@ app.use(requestLogger);
 //routes:
 app.use("/api/v1/user", userRoutes);
 // routes for quizzes
-app.use("/api/v1/quiz", quizRoutes);
+app.use("/api/v1/quizzes", quizRoutes);
 // routes for participant sessions:
 app.use("/api/v1/session", sessionRoutes)
 //routes for artifacts:
@@ -51,7 +51,7 @@ app.use("/api/v1/artifact", artifactRoutes);
 app.use("/api/v1/auth", authRoutes);
 
 app.use("/api/v1/visit", visitRoutes);
-app.use("/api/v1/request-log", requestLogRoutes)
+app.use("/api/v1/request-log", requestLogRoutes);
 
 app.use('/api/v1/researchers', researcherRoutes);
 

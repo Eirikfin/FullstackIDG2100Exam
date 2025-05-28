@@ -11,7 +11,7 @@ export const addArtifact = async (req, res) => {
       return res.status(400).json({ message: "No file was uploaded" });
     }
 
-    const {originalname, filename, path, mimetype } = req.file;
+    const { originalname, filename, path, mimetype } = req.file;
 
     // Determine media type gotten from Webproject: Eirik
     let mediaType;
@@ -72,42 +72,42 @@ export const getArtifact = async (req, res) => {
   try {
     const artifact = Artifact.findById(req.params.id);
 
-    if(!artifact) {
+    if (!artifact) {
       return res.status(404).json({ message: "Artifact not found" })
     }
 
     return res.status(200).json(artifact)
-  }catch(err){
-    return res.status(500).json({ message: "Server Error", error: err.message});
+  } catch (err) {
+    return res.status(500).json({ message: "Server Error", error: err.message });
   }
-} 
+}
 
 //find all artifacts with pagination and queries:
 export const getAllArtifacts = async (req, res) => {
-  try{
-      const page = parseInt(req.query.page) || 1;
-      const limit = parseInt(req.query.limit) || 8;
-      const mediaType = req.query.mediaType;
+  try {
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 8;
+    const mediaType = req.query.mediaType;
 
-      const query = {};
-      if(mediaType) {
-        query["artifact.mediaType"] = mediaType;
-      }
+    const query = {};
+    if (mediaType) {
+      query["artifact.mediaType"] = mediaType;
+    }
 
-      const artifacts = await Artifact.find(query).skip((page - 1) * limit).limit(limit)
+    const artifacts = await Artifact.find(query).skip((page - 1) * limit).limit(limit)
 
-      const totalArtifacts = await Artifact.countDocuments(query);
+    const totalArtifacts = await Artifact.countDocuments(query);
 
-      return res.status(200).json({
-        artifacts, 
-        page, 
-        limit, 
-        totalPages: Math.ceil(totalArtifacts / limit),
-        totalArtifacts
-      });
+    return res.status(200).json({
+      artifacts,
+      page,
+      limit,
+      totalPages: Math.ceil(totalArtifacts / limit),
+      totalArtifacts
+    });
 
 
-  }catch(err){
+  } catch (err) {
     return res.status(500).json({ message: "Server Error", error: err.message });
   }
 }

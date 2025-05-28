@@ -1,32 +1,34 @@
 import Session from "../Models/session.model.js"
+import { sendQuizResultsEmail } from "../services/mailService.js";
+import Quiz from "../models/quizzes.model.js";
 
 //starting a session
 export const createSession = async (req, res) => {
-    try{
-        const {quizId, startTime, status} = req.body;
+    try {
+        const { quizId, startTime, status } = req.body;
 
 
         const session = new Session({
             quizId,
             startTime,
             status
-    })
+        })
 
         await session.save()
 
         return res.status(200).json(session);
-    }catch(err){
-        return res.status(500).json({message: "Server error", error: err.message});
+    } catch (err) {
+        return res.status(500).json({ message: "Server error", error: err.message });
     }
 }
 //adding answer to session
 export const addAnswer = async (req, res) => {
-    try{
-        const {questionId, selectedAnswer, isCorrect, timetaken} = req.body;
+    try {
+        const { questionId, selectedAnswer, isCorrect, timetaken } = req.body;
         //participant session
         const session = await Session.findById(req.params.id);
 
-        if(!session){
+        if (!session) {
             return res.status(404).json({ message: "Session not found" });
         }
 
@@ -44,12 +46,13 @@ export const addAnswer = async (req, res) => {
         return res.status(200).json(answer)
 
 
-    }catch(err){
-        return res.status(500).json({message: "Server error", error: err.message});
+    } catch (err) {
+        return res.status(500).json({ message: "Server error", error: err.message });
     }
 }
 //add demograpics and conclude the session:
 export const addDemoGraphics = async (req, res) => {
+
     try{
         const {status, demographics, endTime} = req.body
 
@@ -58,13 +61,13 @@ export const addDemoGraphics = async (req, res) => {
             {status, demographics, endTime}, 
             {new: true});
 
-        if(!session) {
-            return res.status(404).json({message: "Session Id was not found" });
+        if (!session) {
+            return res.status(404).json({ message: "Session Id was not found" });
         }
 
-        return res.status(200).json({session});
-    }catch(err){
-        return res.status(500).json({message: "Server error", error: err.message});
+        return res.status(200).json({ session });
+    } catch (err) {
+        return res.status(500).json({ message: "Server error", error: err.message });
     }
 }
 
@@ -86,6 +89,7 @@ export const abandonSession = async (req, res) => {
 
 //return how the participant did:
 export const getParticipantResults = async (req, res) => {
+  
     try{
         const session = await Session.findById(req.params.id).lean();
         
@@ -119,7 +123,47 @@ export const getParticipantResults = async (req, res) => {
         return res.status(500).json({ message: "Server error", error: err.message});
     }
 } 
+
 //return results of all participants in a quiz:
 export const getQuizResults = async (req, res) => {
 
+}
+
+export async function getParticipantResultsForSession(session) {
+    const quiz = await Quiz.findById(session.quizId);
+    if (!quiz) throw new Error("Quiz not found");
+
+    const detailedAnswers = session.answers.map(answer => {
+        const question = quiz.questions.id(answer.questionId);
+        return {
+            questionText: question?.questionText || "Question not found",
+            selectedAnswer: answer.selectedAnswer,
+            isCorrect: answer.isCorrect,
+            explanation: question?.explanation || {},
+        };
+    });
+
+    return {
+        totalQuestions: session.answers.length,
+        correctAnswers: session.answers.filter(a => a.isCirrect).length,
+        timeTaken: session.answers.reduce((total, a) => total + a.timetaken, 0),
+        demographics: session.demographics || {},
+        answers: detailedAnswers,
+    };
+}
+
+export async function addSessionEmail(req, res) {
+    const { id } = req.params;
+    const { email } = req.body;
+    try {
+        const session = await Session.findByIdAndUpdate(id, { email }, { new: true });
+        if (!session) return res.status(404).json({ message: 'Session not found' });
+
+        const results = await getParticipantResultsForSession(session);
+
+        await sendQuizResultsEmail(email, session.answers);
+        res.json({ message: 'Email saved and results sent' });
+    } catch (err) {
+        res.status(500).json({ message: 'Server error' });
+    }
 }

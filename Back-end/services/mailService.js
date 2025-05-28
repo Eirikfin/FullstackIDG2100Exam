@@ -39,3 +39,32 @@ export async function sendResetPasswordEmail(to, token) {
         `
     });
 }
+
+export async function sendQuizResultsEmail(to, results) {
+const totalSeconds = Math.floor(results.timeTaken / 1000);
+const minutes = Math.floor(totalSeconds / 60);
+const seconds = totalSeconds % 60;
+const timeFormatted = `${minutes}m ${seconds}s`;
+
+
+    const answerHtml = results.answers.map((a, i) => `
+        <h3>Question ${i + 1}: ${a.questionText}</h3>
+        <p>Your answer: ${a.selectedAnswer} (${a.isCorrect ? "Correct" : "Incorrect"})</p>
+        <p><strong>Explanation:</strong> ${a.explanation?.technical || ""} ${a.explanation?.considerations || ""}</p>
+        <hr/>
+    `).join("");
+
+    await transporter.sendMail({
+        from: `"Perceptix" <${process.env.EMAIL_USER}>`,
+        to,
+        subject: 'Perceptix Quiz Results',
+        html: `
+            <h2>Your Quiz Results</h2>
+            <p>Total Questions: ${results.totalQuestions}</p>
+            <p>Correct Answers: ${results.correctAnswers}</p>
+            <p>Time Taken: ${timeFormatted}</p>
+            ${answerHtml}
+            <p>Thank you for participating!</p>
+        `
+    });
+}
