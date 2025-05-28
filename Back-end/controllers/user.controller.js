@@ -1,5 +1,5 @@
 import User from "../models/user.model.js";
-import Quiz from "../models/quizzes.model.js";
+import Quiz from "../models/quiz.model.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
 // promote user to either 'researcher' or 'admin'

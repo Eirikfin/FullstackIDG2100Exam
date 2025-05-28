@@ -1,10 +1,18 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { visitService } from '@/services';
 import HeroImage from './components/HeroImage';
 import styles from './HomePage.module.scss';
 import clsx from 'clsx';
+import { useQuizzes } from '../../hooks/useQuizzes';
 
 const HomePage = () => {
+  const { quizzes, loading, error } = useQuizzes({
+    published: true,
+    sortBy: '-responseCount',
+    limit: 5
+  })
+
   const trackVisit = async () => {
     try {
       await visitService.trackVisit();
@@ -16,6 +24,11 @@ const HomePage = () => {
   useEffect(() => {
     trackVisit();
   }, [])
+
+
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p className="error">Error: {error}</p>;
 
   return (
     <>
@@ -33,7 +46,7 @@ const HomePage = () => {
           </div>
         </div>
         <div className={styles.side}>
-          <HeroImage className={styles.hero__image}/>
+          <HeroImage className={styles.hero__image} />
         </div>
       </section>
       <section className={styles.section}>
@@ -42,10 +55,22 @@ const HomePage = () => {
           <p className={styles.text}>
             With the rise of AI, this platform aims to serve as a tool
             for researchers and educators to create interactive quizzes that test
-            the public’s understanding surrounding it. The quizzes are designed to
+            the public's understanding surrounding it. The quizzes are designed to
             challenge users to think critically and identify AI-generated content
             across various media formats like text, images, and audio.
           </p>
+        </div>
+      </section>
+
+      <section>
+        <div className='page-container'>
+          <h1>Currently Popular Quizzes</h1>
+          <p>Click on a quiz to participate</p>
+          {quizzes.map(q => (
+            <div className='researcher-quizzes' key={q._id}>
+              <Link to={`/quiz/${q._id}`}>{q.cover.title} ({q.responseCount} participants)</Link>
+            </div>
+          ))}
         </div>
       </section>
     </>

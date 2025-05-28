@@ -1,22 +1,21 @@
-// copied from Christine (Oblig 3)
-
-import { useState, useEffect } from "react";
+// Taken from Oblig 3 VulcanicLogic / Adrian
+import useTheme from '../../hooks/useTheme';
 import styles from './ThemeToggle.module.scss';
 
-const ThemeToggle = () => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  const toggleTheme = () => setIsDarkMode(prev => !prev);
-
-  useEffect(() => {
-    document.body.classList.toggle("dark-mode", isDarkMode);
-  }, [isDarkMode]);
+export default function ThemeToggle() {
+  const { theme, toggle } = useTheme();
+  const isDark = theme === 'dark';
 
   return (
-    <div className={styles.thumb} onClick={toggleTheme}>
-      <div className={`${styles.circle} ${isDarkMode ? styles.shifted : styles.default}`} />
-    </div>
+    <button
+      onClick={toggle}
+      className={styles.thumb}
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+    >
+      <span
+        className={`${styles.circle} ${isDark ? styles.shifted : styles.default
+          }`}
+      />
+    </button>
   );
-};
-
-export default ThemeToggle;
+}

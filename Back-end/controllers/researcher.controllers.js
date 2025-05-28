@@ -1,6 +1,6 @@
 // Taken from Oblig 3, VulcanicLogic / Adrian
 import User from '../models/user.model.js';
-import Quiz from '../models/quizzes.model.js';
+import Quiz from '../models/quiz.model.js';
 
 /* // Get all researchers in the Db
 exports.getAllResearchers = async (req, res) => {

@@ -4,7 +4,9 @@ import newQuestionValidator from "../validators/newQuestion.validator.js"
 import { uploadFile } from "../middleware/fileUpload.js"
 import { addQuestion, createQuiz, getQuiz, quizController } from "../controllers/quiz.controllers.js"
 import { authenticateToken } from "../middleware/auth.js"
-import { getQuizzes } from "../controllers/quiz.controllers.js"
+import { getQuizzes, listQuizzes } from "../controllers/quiz.controllers.js"
+
+
 
 const router = express.Router();
 
@@ -19,6 +21,6 @@ router.get('/count', quizController.countQuizzes); // check if admin before fetc
 //get a quiz on id:
 router.get("/:id", getQuiz);
 
-router.get("/", getQuizzes);
+router.get("/", getQuizzes, listQuizzes);
 
 export default router;

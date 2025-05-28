@@ -43,10 +43,25 @@ export default function SessionResult() {
     
     //set questions
     useEffect(() => {
-        if(quiz?.questions){
-        setQuestions(quiz.questions)
+        const fetchData = async () => {
+            try{
+                const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/result`)
+
+                const data = await response.json();
+
+                if(!response.ok){
+                    setError(data.message);
+                    throw Error(data.error || "failed to fetch results");
+                }
+                console.log(data);
+                setSessionResult(data);
+            }catch(err){
+                console.log(err)
+            }
         }
-    }, [quiz]);
+
+        fetchData();
+    }, [sessionId]);
 
     //set inactivity timer:
     InactivityRedirect(sessionId, quizId);

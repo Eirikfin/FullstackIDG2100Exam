@@ -10,7 +10,7 @@ router.post("/new", validateSession, createSession);
 router.patch("/:id/answer", addAnswer);
 //add demographics to session:
 router.patch("/:id/demographics", addDemoGraphics);
-
+// send an email with answers to the user if they input their email
 //abandon a session:
 router.patch("/:id/abandon", abandonSession);
 //get a participants results:
