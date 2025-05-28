@@ -1,0 +1,25 @@
+.page {
+  margin: 0 auto;
+}
+.page h1 {
+  font-size: 3rem;
+  text-align: center;
+}
+.page label {
+  font-size: 2rem;
+  font-weight: bold;
+}
+.page label input {
+  margin-right: 10px;
+}
+.page fieldset {
+  max-width: 700px;
+  padding: 10px 30px;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+}
+.page button {
+  margin: 50px auto;
+  display: block;
+}/*# sourceMappingURL=demographics.module.css.map */

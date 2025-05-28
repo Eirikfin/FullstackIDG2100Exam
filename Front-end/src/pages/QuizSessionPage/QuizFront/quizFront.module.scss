@@ -1,0 +1,12 @@
+.cover{
+    margin: 0 auto;
+    max-width: 900px;
+
+    * {
+        margin: 20px auto;
+        text-align: center;
+    }
+    .coverimg img{
+        width: 80%;
+    }
+}
