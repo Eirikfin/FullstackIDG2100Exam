@@ -118,3 +118,14 @@ main p {
 .timeout-timer {
     margin: 1rem;
 }
+
+.light {
+    background: rgb(248, 248, 248);
+    color: #000;
+}
+
+
+.dark {
+    background: #121212;
+    color: rgb(248, 248, 248);
+}

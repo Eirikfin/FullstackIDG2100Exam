@@ -1,6 +1,6 @@
 import Session from "../models/session.model.js"
 import { sendQuizResultsEmail } from "../services/mailService.js";
-import Quiz from "../models/quizzes.model.js";
+import Quiz from "../models/quiz.model.js";
 
 //starting a session
 export const createSession = async (req, res) => {
@@ -145,7 +145,7 @@ export async function getParticipantResultsForSession(session) {
 
     return {
         totalQuestions: session.answers.length,
-        correctAnswers: session.answers.filter(a => a.isCirrect).length,
+        correctAnswers: session.answers.filter(a => a.isCorrect).length,
         timeTaken: session.answers.reduce((total, a) => total + a.timetaken, 0),
         demographics: session.demographics || {},
         answers: detailedAnswers,
@@ -161,7 +161,7 @@ export async function addSessionEmail(req, res) {
 
         const results = await getParticipantResultsForSession(session);
 
-        await sendQuizResultsEmail(email, session.answers);
+        await sendQuizResultsEmail(email, results, session.answers);
         res.json({ message: 'Email saved and results sent' });
     } catch (err) {
         res.status(500).json({ message: 'Server error' });

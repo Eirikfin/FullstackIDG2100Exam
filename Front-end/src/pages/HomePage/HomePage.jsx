@@ -1,24 +1,35 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { visitService } from '@/services';
 import HeroImage from './components/HeroImage';
 import LandingPageCards from './components/LandingPageCards/LandingPageCards';
 import styles from './HomePage.module.scss';
 import clsx from 'clsx';
+import { useQuizzes } from '../../hooks/useQuizzes';
 
 const HomePage = () => {
-	const trackVisit = async () => {
-		try {
-			await visitService.trackVisit();
-		} catch (err) {
-			console.error(err);
-		}
-	}
+  const { quizzes, loading, error } = useQuizzes({
+    published: true,
+    sortBy: '-responseCount',
+    limit: 5
+  })
+
+  const trackVisit = async () => {
+    try {
+      await visitService.trackVisit();
+    } catch (err) {
+      console.error(err);
+    }
+  }
 
 	useEffect(() => {
 		trackVisit();
 	}, [])
 
 
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p className="error">Error: {error}</p>;
+  
 	return (
 		<>
 		<section className={styles.hero}>
@@ -44,8 +55,15 @@ const HomePage = () => {
 			</section>
 			<section className={styles.section}>
 				<h2 className='title'>Top quizzes</h2>
-
-				Insert top quizzes with most answers here...
+        <div className='page-container'>
+          <h1>Currently Popular Quizzes</h1>
+          <p>Click on a quiz to participate</p>
+          {quizzes.map(q => (
+            <div className='researcher-quizzes' key={q._id}>
+              <Link to={`/quiz/${q._id}`}>{q.cover.title} ({q.responseCount} participants)</Link>
+            </div>
+          ))}
+        </div>
 			</section>
 			<section className={styles.section}>
 				<div className={styles.statement}>
@@ -60,7 +78,7 @@ const HomePage = () => {
 				</div>
 			</section>
 		</div>
-		</>
+		</> 
   );
 };
 

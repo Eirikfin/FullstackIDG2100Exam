@@ -1,4 +1,4 @@
-import Quiz from "../models/quizzes.model.js";
+import Quiz from "../models/quiz.model.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
 const getQuizzes = asyncHandler(async (req, res) => {
@@ -259,3 +259,47 @@ const quizController = {
 }
 
 export default quizController;
+
+export async function listQuizzes(req, res, next) {
+    try {
+        const { published, sortBy, limit } = req.query;
+
+        const matchStage = {};
+        if (published != null) {
+            matchStage.published = published === 'true';
+        }
+
+        const pipeline = [
+            { $match: matchStage },
+            {
+                $lookup: {
+                    from: 'sessions',
+                    localField: '_id',
+                    foreignField: 'quiz',
+                    as: 'responses'
+                }
+            },
+            {
+                $addFields: {
+                    responseCount: { $size: '$responses' }
+                }
+            },
+            { $project: { responses: 0 } }
+        ];
+
+        if (sortBy) {
+            const dir = sortBy.startsWith('-') ? -1 : 1;
+            const field = sortBy.replace(/^[-+]/, '');
+            pipeline.push({ $sort: { [field]: dir } });
+        }
+
+        if (limit) {
+            pipeline.push({ $limit: parseInt(limit, 10) });
+        }
+
+        const quizzes = await Quiz.aggregate(pipeline);
+        res.json({ quizzes });
+    } catch (err) {
+        next(err);
+    }
+}
