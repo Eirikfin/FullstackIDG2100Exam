@@ -5,6 +5,7 @@ import asyncHandler from "../utils/asyncHandler.js";
 export const getQuizzes = async (req, res, next) => {
     try {
         const { researcherId, published, sortBy = "-responseCount", limit } = req.query;
+
         const match = {};
         if (researcherId) match.researcherId = researcherId;
         if (published !== undefined) match.published = published === "true";
@@ -20,13 +21,24 @@ export const getQuizzes = async (req, res, next) => {
                 }
             },
             {
-                $addFields: { responseCount: { $size: "$responses" } }
+                $addFields: {
+                    responseCount: { $size: "$responses" }
+                }
             },
-            { $project: { responses: 0 } },
-            { $sort: { [sortBy.replace(/^[-+]/, "")]: sortBy.startsWith("-") ? -1 : 1 } },
+            {
+                $project: { responses: 0 }
+            }
         ];
 
-        if (limit != null) pipeline.push({ $limit: parseInt(limit, 10) });
+        if (sortBy) {
+            const dir = sortBy.startsWith("-") ? -1 : 1;
+            const field = sortBy.replace(/^[-+]/, "");
+            pipeline.push({ $sort: { [field]: dir } });
+        }
+
+        if (limit != null) {
+            pipeline.push({ $limit: parseInt(limit, 10) });
+        }
 
         const quizzes = await Quiz.aggregate(pipeline);
         res.json({ quizzes });
