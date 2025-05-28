@@ -1,7 +1,9 @@
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { InactivityRedirect } from "../../../hooks/inactivity"
 import { useEffect, useState, useContext } from "react";
 import { QuizContext } from "../../../context/QuizContext";
+import styles from './sessionResult.module.scss';
+import Button from "../../../components/Button/Button";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 export default function SessionResult() {
@@ -12,7 +14,7 @@ export default function SessionResult() {
     //variables:
     const {quizId, sessionId} = useParams();
     const quiz = useContext(QuizContext);
-    
+    const navigate = useNavigate();
 
 
     //effects:
@@ -61,10 +63,15 @@ export default function SessionResult() {
 
             return(
             
-            <div key={index}>
-                <h3>Question: {question?.questionText || "question not found"}</h3>
+            <div className={styles.card} key={index}>
+
+                <h2>Question {index + 1}: {question?.questionText || "question not found"}</h2>
                 <p>Selected Answer: {answer.selectedAnswer}</p>
                 <p>Correct: {String(answer.isCorrect)}</p>
+                <h3>Technical explaination:</h3>
+                <p>{question?.explaination?.technical}</p>
+                 <h3>Consideration</h3>
+                <p>{question?.explaination?.considerations}</p>
                 <p>Time taken: {answer.timetaken} seconds.</p>
             </div>
           )}
@@ -72,6 +79,7 @@ export default function SessionResult() {
           <div>
             
           </div>
+          <Button onClick={() => navigate("/quizzes")} title={"Return to Quiizes"}/>
         </main>
         )}
         </div>
