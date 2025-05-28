@@ -5,7 +5,7 @@ import { FormGender } from "./components/FormGender/FormGender";
 import Button from "../../../components/Button/Button";
 import { useNavigate, useParams } from "react-router-dom";
 import { InactivityRedirect } from "../../../hooks/inactivity";
-
+import styles from './demographics.module.scss';
 const apiUrl = import.meta.env.VITE_API_URL;
 
 export default function SessionDemographics() {
@@ -18,7 +18,7 @@ export default function SessionDemographics() {
   const navigate = useNavigate();
 
      //set inactivity timer:
-        InactivityRedirect(sessionId);
+        InactivityRedirect(sessionId, quizId);
 
   const handleSubmit = async () => {
     try {
@@ -57,7 +57,7 @@ export default function SessionDemographics() {
   };
 
   return (
-    <div>
+    <div className={styles.page}>
       <h1>Demographics page</h1>
 
       <FormGender gender={gender} setGender={setGender} />
@@ -66,8 +66,9 @@ export default function SessionDemographics() {
         aiFamiliarity={aiFamiliarity}
         setAiFamiliarity={setAiFamiliarity}
       />
+      <div>
       <Button onClick={handleSubmit} title={"Submit"} />
-
+      </div>
       {error && <p>{error}</p>}
     </div>
   );

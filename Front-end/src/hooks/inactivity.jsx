@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
-export function InactivityRedirect(sessionId) {
+export function InactivityRedirect(sessionId, quizId) {
   const navigate = useNavigate();
   const timerRef = useRef(null);
 
@@ -12,8 +12,9 @@ export function InactivityRedirect(sessionId) {
     const resetTimer = () => {
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(async () => {
+        //clear localstorage:
         localStorage.removeItem("answeredQuestions");
-
+        //set the session satus as abandoned
         await fetch(`${apiUrl}/api/v1/session/${sessionId}/abandon`, {
           method: "PATCH",
           headers: {
@@ -21,8 +22,8 @@ export function InactivityRedirect(sessionId) {
           },
           body: JSON.stringify({ status: "abandoned" }),
         });
-
-        navigate("/quizzes");
+        //navigate back to quiz front page
+        navigate(`/quiz/${quizId}`);
       }, 1000 * 120);
     };
 

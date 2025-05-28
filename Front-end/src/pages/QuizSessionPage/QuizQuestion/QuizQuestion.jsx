@@ -29,7 +29,7 @@ export default function QuizQuestion() {
   const [answeredQuestions, setAnsweredQuestions] = useState([]);
 
   //set inactivity timer:
-  InactivityRedirect(sessionId);
+  InactivityRedirect(sessionId, quizId);
 
   useEffect(() => {
     let index = Number(questionIndex - 1);
@@ -151,7 +151,7 @@ export default function QuizQuestion() {
 
   //if question has loaded: else display loading...
   return question ? (
-    <div>
+    <div className={styles.page}>
       <p>
         question {questionIndex} out of {quiz.questions.length}
       </p>
@@ -159,16 +159,18 @@ export default function QuizQuestion() {
       <p>{questionType}</p>
       <div className={styles.container}>
         {question.artifacts.map((item, index) => (
-          <div key={item._id}>
+          <div className={styles.artifactcell} key={item._id}>
             <h3>Artifact: {index + 1}</h3>
+            <div className={styles.artifact}>
             <ArtifactRender artifact={item} />
+            </div>
           </div>
         ))}
       </div>
       {!answered && (
         <>
           {questionType == "selectAi" && (
-            <div>
+            <div className={styles.answer_btns}>
               <Button
                 onClick={() => handleAnswer("Artifact1")}
                 title={"Artifact 1"}
@@ -180,7 +182,7 @@ export default function QuizQuestion() {
             </div>
           )}
           {questionType === "isAi" && (
-            <div>
+            <div className={styles.answer_btns}>
               <Button onClick={() => handleAnswer("true")} title={"True"} />
               <Button onClick={() => handleAnswer("false")} title={"False"} />
             </div>
@@ -192,12 +194,14 @@ export default function QuizQuestion() {
 
       {feedback && answered && (
         <div>
+            <h3>Explaination:</h3>
           <p>{explaination?.technical}</p>
+            <h3>Consideration:</h3>
           <p>{explaination?.considerations}</p>
         </div>
       )}
       {answered && (
-        <div>
+        <div className={styles.nav_btns}>
           <Button onClick={previousPage} title={"Previous"} />
           <Button onClick={nextPage} title={"Next"} />
         </div>

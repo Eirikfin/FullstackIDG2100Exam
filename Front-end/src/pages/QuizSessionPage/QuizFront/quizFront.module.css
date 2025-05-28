@@ -1,0 +1,11 @@
+.cover {
+  margin: 0 auto;
+  max-width: 900px;
+}
+.cover * {
+  margin: 20px auto;
+  text-align: center;
+}
+.cover .coverimg img {
+  width: 80%;
+}/*# sourceMappingURL=quizFront.module.css.map */
