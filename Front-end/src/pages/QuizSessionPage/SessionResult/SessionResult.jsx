@@ -1,15 +1,79 @@
 import { useParams } from "react-router-dom";
 import { InactivityRedirect } from "../../../hooks/inactivity"
-
+import { useEffect, useState, useContext } from "react";
+import { QuizContext } from "../../../context/QuizContext";
+const apiUrl = import.meta.env.VITE_API_URL;
 
 export default function SessionResult() {
-
+    //states
+    const [error, setError] = useState("");
+    const [sessionResult, setSessionResult] = useState({})
+    const [questions, setQuestions] = useState([]);
+    //variables:
     const {quizId, sessionId} = useParams();
+    const quiz = useContext(QuizContext);
+    
 
-     //set inactivity timer:
-        InactivityRedirect(sessionId);
+
+    //effects:
+    //getting answers
+    useEffect(() => {
+        const fetchData = async () => {
+            try{
+                const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/result`)
+
+                const data = await response.json();
+
+                if(!response.ok){
+                    setError(data.message);
+                    throw Error(data.error || "failed to fetch results");
+                }
+                console.log(data);
+                setSessionResult(data);
+            }catch(err){
+                console.log(err)
+            }
+        }
+
+        fetchData();
+    }, [sessionId]);
+    
+    //set questions
+    useEffect(() => {
+        if(quiz?.questions){
+        setQuestions(quiz.questions)
+        }
+    }, [quiz]);
+
+    //set inactivity timer:
+    InactivityRedirect(sessionId);
     return (
-        <h1>ihf4834839845989989000000000000000000000000000000000000000000000000000</h1>
+        <div>
+        <h1>Results</h1>
+        {sessionResult && (
+        <main>
+          <div>
+            <p>you got {sessionResult.correctAnswers} out of {sessionResult.totalAnswers} questions correct.</p>
+            <p>Time taken to finish: {sessionResult.totalTime} seconds.</p>
+          </div>
+          {sessionResult.answers?.map((answer, index) => {
+            const question = questions[index];
 
+            return(
+            
+            <div key={index}>
+                <h3>Question: {question?.questionText || "question not found"}</h3>
+                <p>Selected Answer: {answer.selectedAnswer}</p>
+                <p>Correct: {String(answer.isCorrect)}</p>
+                <p>Time taken: {answer.timetaken} seconds.</p>
+            </div>
+          )}
+          )}
+          <div>
+            
+          </div>
+        </main>
+        )}
+        </div>
     )
 }

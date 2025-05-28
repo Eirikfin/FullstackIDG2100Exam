@@ -1,6 +1,5 @@
-
-import { useContext, useState, useEffect } from "react"
-import Button from '../../../components/Button/Button';
+import { useContext, useState, useEffect } from "react";
+import Button from "../../../components/Button/Button";
 import { QuizContext } from "../../../context/QuizContext";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArtifactRender } from "../../../components/ArtifactRender/ArtifactRender";
@@ -19,23 +18,36 @@ export default function QuizQuestion() {
   const { quizId, sessionId, questionIndex } = useParams();
   const navigate = useNavigate();
 
-    //states:
-    const [error, setError] = useState("");
-    const [question, setQuestion] = useState(null);
-    const [correctAnswer, setCorrectAnswer] = useState("");
-    const [questionType, setQuestionType] = useState("")
-    const [feedback, setFeedback] = useState(false);
-    const [explaination, setExplaination] = useState(null);
-    const [answered, setAnswered] = useState(false);
-    const [answeredQuestions, setAnsweredQuestions] = useState([]);
-    
-     //set inactivity timer:
-        InactivityRedirect(sessionId);
+  //states:
+  const [error, setError] = useState("");
+  const [question, setQuestion] = useState(null);
+  const [correctAnswer, setCorrectAnswer] = useState("");
+  const [questionType, setQuestionType] = useState("");
+  const [feedback, setFeedback] = useState(false);
+  const [explaination, setExplaination] = useState(null);
+  const [answered, setAnswered] = useState(false);
+  const [answeredQuestions, setAnsweredQuestions] = useState([]);
 
-    useEffect(() => {
-        let index = Number(questionIndex - 1)
-        //set to false if new question
+  //set inactivity timer:
+  InactivityRedirect(sessionId);
+
+  useEffect(() => {
+    let index = Number(questionIndex - 1);
+
+    const stored = localStorage.getItem("answeredQuestions");
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      setAnsweredQuestions(parsed);
+
+      const current = String(questionIndex);
+      if (parsed.includes(current)) {
+        setAnswered(true);
+      } else {
         setAnswered(false);
+      }
+    } else {
+      setAnswered(false);
+    }
 
     if (quiz?.questions) {
       setQuestion(quiz.questions[index]);
@@ -52,24 +64,6 @@ export default function QuizQuestion() {
       setExplaination(null);
     }
   }, [questionIndex, quiz]);
-
-useEffect(() => {
-  const stored = localStorage.getItem("answeredQuestions");
-  if (stored) {
-    const parsed = JSON.parse(stored); 
-    setAnsweredQuestions(parsed);
-
-    const current = String(questionIndex); 
-    if (parsed.includes(current)) {
-      setAnswered(true);
-    } else {
-      setAnswered(false);
-    }
-  } else {
-    setAnswered(false);
-  }
-}, [questionIndex]);
-
 
   //when a participant answers:
   const handleAnswer = async (answer) => {
@@ -97,21 +91,24 @@ useEffect(() => {
         isCorrect = false;
       }
 
-            //payload to API:
-            const payload = {
-                questionId: question._id,
-                selectedAnswer: answer,
-                isCorrect: isCorrect,
-                timetaken: Date.now()
-            }
-            console.log("payload:", payload)
-            const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/answer`, {
-                method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(payload)
-            })
+      //payload to API:
+      const payload = {
+        questionId: question._id,
+        selectedAnswer: answer,
+        isCorrect: isCorrect,
+        timetaken: Date.now(),
+      };
+      console.log("payload:", payload);
+      const response = await fetch(
+        `${apiUrl}/api/v1/session/${sessionId}/answer`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        }
+      );
 
       const data = await response.json();
 
@@ -126,14 +123,18 @@ useEffect(() => {
     }
   };
 
-    //next page:
-    const nextPage = () => {
-        if(questionIndex >= quiz.questions.length) {
-            navigate(`/quiz/${quizId}/session/${sessionId}/demographics`);
-        }else{
-            navigate(`/quiz/${quizId}/session/${sessionId}/question/${parseInt(questionIndex) + 1}`)
-        }
+  //next page:
+  const nextPage = () => {
+    if (questionIndex >= quiz.questions.length) {
+      navigate(`/quiz/${quizId}/session/${sessionId}/demographics`);
+    } else {
+      navigate(
+        `/quiz/${quizId}/session/${sessionId}/question/${
+          parseInt(questionIndex) + 1
+        }`
+      );
     }
+  };
 
   //previous page:
   const previousPage = () => {
@@ -148,7 +149,7 @@ useEffect(() => {
     }
   };
 
-//if question has loaded: else display loading...
+  //if question has loaded: else display loading...
   return question ? (
     <div>
       <p>
@@ -185,26 +186,26 @@ useEffect(() => {
             </div>
           )}
         </>
-    )}
-        {correctAnswer && <p>{correctAnswer}</p>}
-        
-        {feedback && answered && (
-            <div>
-                <p>{explaination?.technical}</p>
-                <p>{explaination?.considerations}</p>
-            </div>
-        )}
-        {answered && (
-            <div>
-            <Button onClick={previousPage} title={"Previous"}/>
-            <Button onClick={nextPage} title={"Next"}/>
-            </div>
-        )}
-            
-            {error && <p>{error}</p>}
-       </div>
-    ) : (
-        <p>Loading...</p>
-    )
+      )}
+      
+      {correctAnswer && answered && <p> Correct Answer was: {correctAnswer}</p>}
 
+      {feedback && answered && (
+        <div>
+          <p>{explaination?.technical}</p>
+          <p>{explaination?.considerations}</p>
+        </div>
+      )}
+      {answered && (
+        <div>
+          <Button onClick={previousPage} title={"Previous"} />
+          <Button onClick={nextPage} title={"Next"} />
+        </div>
+      )}
+
+      {error && <p>{error}</p>}
+    </div>
+  ) : (
+    <p>Loading...</p>
+  );
 }

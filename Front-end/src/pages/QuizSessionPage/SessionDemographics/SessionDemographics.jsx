@@ -24,6 +24,7 @@ export default function SessionDemographics() {
     try {
       const payload = {
         status: "finished",
+        endTime: Date.now(),
         demographics: {
           gender,
           ageGroup,
