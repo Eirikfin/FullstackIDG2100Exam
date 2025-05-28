@@ -173,6 +173,7 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
                             correctAnswer={correctAnswer}
                             setCorrectAnswer={setCorrectAnswer}
                             isClosed={isClosed}
+                            id={id}
                         />
                     </label>
                 </div>
