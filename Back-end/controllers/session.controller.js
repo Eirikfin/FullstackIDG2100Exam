@@ -52,13 +52,14 @@ export const addAnswer = async (req, res) => {
 }
 //add demograpics and conclude the session:
 export const addDemoGraphics = async (req, res) => {
-    try {
-        const { status, demographics } = req.body
+
+    try{
+        const {status, demographics, endTime} = req.body
 
         const session = await Session.findByIdAndUpdate(
-            req.params.id,
-            { status, demographics },
-            { new: true });
+            req.params.id, 
+            {status, demographics, endTime}, 
+            {new: true});
 
         if (!session) {
             return res.status(404).json({ message: "Session Id was not found" });
@@ -70,10 +71,58 @@ export const addDemoGraphics = async (req, res) => {
     }
 }
 
+export const abandonSession = async (req, res) => {
+    try{
+        const {status} = req.body
+
+        const session = await Session.findByIdAndUpdate(req.params.id, {status}, { new:true });
+
+        if(!session) {
+            return res.status(404).json({ message: "Session Id was not found" });
+        }
+
+        return res.status(200).json({ message: "Session was abandoned" })
+    }catch(err){
+        return res.status(500).json({message: "Server error", error: err.message});
+    }
+}
 
 //return how the participant did:
 export const getParticipantResults = async (req, res) => {
-}
+  
+    try{
+        const session = await Session.findById(req.params.id).lean();
+        
+        if(!session){
+            return res.status(404).json({message: "session was not found"});
+        }
+
+        //total answers:
+        const totalAnswers = session.answers.length;
+        const totalTime = (
+            Number(session.endTime) - Number(session.startTime))
+            / 1000;
+        //amount of correct answers:
+        let correct = 0;
+    
+        session.answers.forEach(answer => {
+            if(answer.isCorrect == true){
+                correct++
+            }
+            answer.timetaken = answer.timetaken / 1000;
+        });
+        const response = {
+            totalAnswers: totalAnswers,
+            correctAnswers: correct,
+            totalTime: totalTime,
+            answers: session.answers
+            
+        }
+        return res.status(200).json(response)
+    }catch(err){
+        return res.status(500).json({ message: "Server error", error: err.message});
+    }
+} 
 
 //return results of all participants in a quiz:
 export const getQuizResults = async (req, res) => {

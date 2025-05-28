@@ -14,9 +14,7 @@ export default function QuizFront() {
     
 
     const [error, setError] = useState("");
-    
-     //set inactivity timer:
-       InactivityRedirect();
+ 
 
     //start a user session and reroute to first question:
     const handleStartQuiz = async () => {
@@ -63,6 +61,9 @@ export default function QuizFront() {
         }}
         />
         <p>{quiz.cover.description}</p>
+        <p>By clicking 'Start Quiz' you agree to your data being recorded, used in academic research, and potentially presented in an aggregated form to an audience.
+            Personal data - anything that allows us to uniquely identify you as a parson - will <strong>not</strong> be recorded.
+        </p>
         <Button onClick={handleStartQuiz} title={"Start Quiz"}/>
         
         {error && <p>{error}</p>}

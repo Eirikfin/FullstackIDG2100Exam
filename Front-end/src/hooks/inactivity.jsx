@@ -1,34 +1,38 @@
+// useInactivityRedirect.js
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
-export function InactivityRedirect() {
+const apiUrl = import.meta.env.VITE_API_URL;
+
+export function InactivityRedirect(sessionId) {
   const navigate = useNavigate();
   const timerRef = useRef(null);
 
-
-  //timer for redirect on inactivity:
-  const resetTimer = () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => {
-      navigate(`/quizzes`);
-    }, 1000 * 120); // 2 minutes
-  };
-
-  //adding eventlisteners fir activity
   useEffect(() => {
+    const resetTimer = () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(async () => {
+        localStorage.removeItem("answeredQuestions");
+
+        await fetch(`${apiUrl}/api/v1/session/${sessionId}/abandon`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ status: "abandoned" }),
+        });
+
+        navigate("/quizzes");
+      }, 1000 * 120);
+    };
+
     const activityEvents = ["mousemove", "mousedown", "keydown", "touchstart", "scroll"];
-
     activityEvents.forEach((event) => window.addEventListener(event, resetTimer));
+    resetTimer();
 
-    resetTimer(); // start timer on mount
-
-    //clean up on unmount:
     return () => {
       activityEvents.forEach((event) => window.removeEventListener(event, resetTimer));
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, []);
-
-
+  }, [sessionId]);
 }
-

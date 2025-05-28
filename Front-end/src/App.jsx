@@ -29,14 +29,26 @@ function App() {
         <Route path="/reset-password" element={<Pages.ResetPassword />} />
         <Route path="/verify-email" element={<VerifyEmail />} />
 
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <DashboardWrapper />
-            </ProtectedRoute>
-          }
-        />
+			<Route path="/dashboard" element={
+					<ProtectedRoute>
+						<DashboardWrapper />
+					</ProtectedRoute>
+				}
+			/>
+			
+			<Route element={<BaseLayout />}>
+				<Route path="/dashboard/quizzes/:quizId" element={<Pages.EditQuiz/>}/>
+				<Route path="/new-quiz" element={<NewQuizFront/>} />
+				<Route path="/new-quiz/:quizId/question/:index" element={<NewQuizQuestion/>}/>
+				<Route path="quiz/:quizId" element={<QuizProvider/>}>
+            <Route index element={<Pages.QuizFront/>}/>
+            <Route path="session/:sessionId/question/:questionIndex" element={<Pages.QuizQuestion/>}/>
+			<Route path="session/:sessionId/demographics" element={<Pages.SessionDemographics/>}/>
+			<Route path="session/:sessionId/results" element={<Pages.SessionResult/>}/>
+			</Route>
+			</Route>
+			<Route path="/test" element={<SelectPreviousArtifact/>}/>
+		</Routes>
 
         <Route element={<BaseLayout />}>
 		  <Route

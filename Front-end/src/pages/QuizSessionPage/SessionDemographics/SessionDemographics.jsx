@@ -18,12 +18,13 @@ export default function SessionDemographics() {
   const navigate = useNavigate();
 
      //set inactivity timer:
-        InactivityRedirect();
+        InactivityRedirect(sessionId);
 
   const handleSubmit = async () => {
     try {
       const payload = {
         status: "finished",
+        endTime: Date.now(),
         demographics: {
           gender,
           ageGroup,

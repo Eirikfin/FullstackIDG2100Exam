@@ -1,51 +1,87 @@
-import { useState } from "react";
-import { InactivityRedirect } from "../../../hooks/inactivity";
 
-export default function SessionResult({ sessionId }) {
-    InactivityRedirect();
+import { useNavigate, useParams } from "react-router-dom";
+import { InactivityRedirect } from "../../../hooks/inactivity"
+import { useEffect, useState, useContext } from "react";
+import { QuizContext } from "../../../context/QuizContext";
+import styles from './sessionResult.module.scss';
+import Button from "../../../components/Button/Button";
+const apiUrl = import.meta.env.VITE_API_URL;
 
-    const [email, setEmail] = useState("");
-    const [sent, setSent] = useState(false);
+export default function SessionResult() {
+    //states
     const [error, setError] = useState("");
+    const [sessionResult, setSessionResult] = useState({})
+    const [questions, setQuestions] = useState([]);
+    //variables:
+    const {quizId, sessionId} = useParams();
+    const quiz = useContext(QuizContext);
+    const navigate = useNavigate();
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-        setError("");
-        try {
-            const res = await fetch(`/api/v1/session/${sessionId}/email`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email }),
-            });
-            if (res.ok) {
-                setSent(true);
-            } else {
-                setError("Failed to send results. Please try again.");
+
+    //effects:
+    //getting answers
+    useEffect(() => {
+        const fetchData = async () => {
+            try{
+                const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/result`)
+
+                const data = await response.json();
+
+                if(!response.ok){
+                    setError(data.message);
+                    throw Error(data.error || "failed to fetch results");
+                }
+                console.log(data);
+                setSessionResult(data);
+            }catch(err){
+                console.log(err)
             }
-        } catch {
-            setError("Network error. Please try again.");
         }
-    };
 
+        fetchData();
+    }, [sessionId]);
+    
+    //set questions
+    useEffect(() => {
+        if(quiz?.questions){
+        setQuestions(quiz.questions)
+        }
+    }, [quiz]);
+
+    //set inactivity timer:
+    InactivityRedirect(sessionId);
     return (
         <div>
-            <h1>Results</h1>
-            {!sent ? (
-                <form onSubmit={handleSubmit}>
-                    <label>
-                        If you want to receive your results, you can enter your email here:
-                        <input
-                            type="email"
-                            value={email}
-                            onChange={e => setEmail(e.target.value)}
-                        />
-                    </label>
-                    <button type="submit" disabled={!email}>Send Results</button>
-                </form>
-            ) : (
-                <p>Results sent! Please check your email, if the results aren't there check your spam folder</p>
-            )}
-            {error && <p style={{ color: "red" }}>{error}</p>}
+        <h1>Results</h1>
+        {sessionResult && (
+        <main>
+          <div>
+            <p>you got {sessionResult.correctAnswers} out of {sessionResult.totalAnswers} questions correct.</p>
+            <p>Time taken to finish: {sessionResult.totalTime} seconds.</p>
+          </div>
+          {sessionResult.answers?.map((answer, index) => {
+            const question = questions[index];
+
+            return(
+            
+            <div className={styles.card} key={index}>
+
+                <h2>Question {index + 1}: {question?.questionText || "question not found"}</h2>
+                <p>Selected Answer: {answer.selectedAnswer}</p>
+                <p>Correct: {String(answer.isCorrect)}</p>
+                <h3>Technical explaination:</h3>
+                <p>{question?.explaination?.technical}</p>
+                 <h3>Consideration</h3>
+                <p>{question?.explaination?.considerations}</p>
+                <p>Time taken: {answer.timetaken} seconds.</p>
+            </div>
+          )}
+          )}
+          <div>
+            
+          </div>
+          <Button onClick={() => navigate("/quizzes")} title={"Return to Quiizes"}/>
+        </main>
+        )}
         </div>
-    );
-}
+    )
