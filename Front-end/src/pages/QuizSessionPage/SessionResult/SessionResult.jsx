@@ -49,7 +49,7 @@ export default function SessionResult() {
     }, [quiz]);
 
     //set inactivity timer:
-    InactivityRedirect(sessionId);
+    InactivityRedirect(sessionId, quizId);
     return (
         <div>
         <h1>Results</h1>
