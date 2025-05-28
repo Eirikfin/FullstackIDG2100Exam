@@ -31,9 +31,7 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
     const isClosed = (status === 'closed');
 
     useEffect(() => {
-        const hasSecondArtifact = () => {
-            return questionType === 'selectAi';
-        };
+        const requiresSecondArtifact = questionType === 'selectAi';
 
         if (
             questionType &&
@@ -41,7 +39,7 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
             correctAnswer &&
             artifact1 &&
             technical &&
-            (hasSecondArtifact ? artifact2 : null)
+            (requiresSecondArtifact ? artifact2 : true)
         ) {
             setRequired(true);
         } else {
@@ -115,10 +113,7 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
         }
     };
 
-    const addQuestion = async () => {
-        await handleSubmit();
-        // if (success) resetForm()
-    }
+    const addQuestion = async () => await handleSubmit();
 
     // delete question from database if `isCreated`, else just remove from `questions` with splice
     const handleDeleteQuestion = () => deleteQuestion(id, isCreated);
@@ -149,8 +144,8 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
                             onChange={(e) => setQuestionType(e.target.value)}
                             disabled={isClosed}
                         >
-                            <option value="" disabled>
-                            Select a question type
+                            <option value="" disabled hidden>
+                                Select a question type
                             </option>
                             <option value="isAi">Is stimuli AI-generated?</option>
                             <option value="selectAi">Select AI-generated stimuli</option>

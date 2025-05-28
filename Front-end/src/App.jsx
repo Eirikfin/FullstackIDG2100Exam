@@ -33,17 +33,21 @@ function App() {
 				}
 			/>
 
-			<Route element={<BaseLayout variant="quizEditor" />}>
-				<Route path="/quiz/new" element={<Pages.QuizEditor/>} />
-				<Route path="/quiz/:quizId" element={<Pages.QuizEditor/>} />
-				<Route path="/quiz/:quizId/edit" element={<Pages.QuizEditor/>} />
-				<Route path="/quiz/:quizId/analytics" element={<Pages.QuizEditor/>} />
-				<Route path="/quiz/:quizId/details" element={<Pages.QuizEditor/>} />
+			<Route path="/editor/quiz" element={
+					<ProtectedRoute>
+						<BaseLayout variant="quizEditor" />
+					</ProtectedRoute>
+				}
+			>
+				<Route path="new" element={<Pages.QuizEditor/>} />
+				<Route path=":quizId" element={<Pages.QuizEditor/>} />
+				<Route path=":quizId/analytics" element={<Pages.QuizEditor/>} />
+				<Route path=":quizId/details" element={<Pages.QuizEditor/>} />
 			</Route>
 
 			<Route element={<BaseLayout variant="quiz" />}>
+			<Route path="quizzes/:quizId" element={<QuizProvider/>}>
 				<Route index element={<Pages.QuizFront/>}/>
-					<Route path="quiz/:quizId" element={<QuizProvider/>}>
 					<Route path="session/:sessionId/question/:questionIndex" element={<Pages.QuizQuestion/>}/>
 					<Route path="session/:sessionId/demographics" element={<Pages.SessionDemographics/>}/>
 					<Route path="session/:sessionId/results" element={<Pages.SessionResult/>}/>

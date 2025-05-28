@@ -1,18 +1,17 @@
 import Quiz from "../models/quizzes.model.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
-export const getQuizzes = async (req, res) => {
-    try {
-        const { researcherId, published } = req.query;
-        const filter = {};
-        if (researcherId) filter.researcherId = researcherId;
-        if (published !== undefined) filter.published = published === "true";
-        const quizzes = await Quiz.find(filter);
-        res.json({ quizzes });
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-};
+const getQuizzes = asyncHandler(async (req, res) => {
+    const { researcherId } = req.query;
+    const filter = {};
+
+    // always get 'published' quizzes, but filter quizzes by researcher conditionally
+    if (researcherId) filter.researcherId = researcherId;
+    filter.status = 'published';
+
+    const quizzes = await Quiz.find(filter);
+    res.json({ quizzes });
+});
 
 // get a quiz from id, but check if it is either public (for viewers) or is fetched from an authorized researcher
 const getQuiz = asyncHandler(async (req, res) => {
@@ -23,16 +22,16 @@ const getQuiz = asyncHandler(async (req, res) => {
 
     // compare researcher ID of the one requesting to view the quiz
     const isOwner = userId && quiz.researcherId.toString() === userId;
-    const isPublic = quiz.status === 'public';
+    const isPublic = quiz.status === 'published';
 
     if (!isPublic && !isOwner) {
-        return res.status(403).json({ message: "You are not authorized to view this quiz" });
+        return res.status(403).json({ message: "You are not authorized to view this quiz." });
     }
 
     return res.status(200).json(quiz);
 })
 
-export const createQuiz = asyncHandler(async (req, res) => {
+const createQuiz = asyncHandler(async (req, res) => {
     //get title and description from request
     const { title, description, feedback } = req.body;
 
@@ -91,7 +90,7 @@ const deleteQuiz = asyncHandler(async (req, res) => {
     res.status(204).json({ message: "Quiz deleted successfully" });
 });
 
-export const addQuestion = asyncHandler(async (req, res) => {
+const addQuestion = asyncHandler(async (req, res) => {
     if (!req.user) return res.status(403).json({message: "User not logged in"});
 
     const quiz = await Quiz.findById(req.params.id)        
@@ -132,8 +131,6 @@ const updateQuizCover = asyncHandler(async (req, res) => {
         'cover.description': description,
         'feedback': feedback
     };
-
-    console.log('cover', updatedCover);
 
     if (req.file) {
         updatedCover['cover.img'] = {
@@ -248,12 +245,17 @@ const countQuizzes = asyncHandler(async (req, res) => {
     return res.status(200).json({ totalQuizzes, quizzesLastWeek });          
 });
 
-export const quizController = {
+const quizController = {
+    getQuizzes,
     getQuiz,
+    createQuiz,
     updateQuizCover,
     deleteQuiz,
+    addQuestion,
     updateQuestion,
     deleteQuestion,
     updateQuizStatus,
     countQuizzes
 }
+
+export default quizController;

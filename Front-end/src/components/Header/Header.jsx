@@ -36,7 +36,7 @@ const Header = ({ variant }) => {
 	
 			<div className={styles.row}>
 				{variant !== "quizEditor" && (
-					isDashboard && user ? (
+					user ? (
 						<>
 							<span>Hello, <span>{user.username}</span></span>
 							<button onClick={handleLogout}>Logout</button>

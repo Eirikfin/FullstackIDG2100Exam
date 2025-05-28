@@ -160,7 +160,7 @@ function QuizEditorPage() {
 
             // pass in the data the recently created quiz cover as local state to avoid refetching; only reroute if new quiz created
             if (!quizId) {
-                navigate(`/quiz/${data._id}/edit`, { state: { created: true } });
+                navigate(`/editor/quiz/${data._id}`, { state: { created: true } });
             }
         } catch(err){
             console.error(err)

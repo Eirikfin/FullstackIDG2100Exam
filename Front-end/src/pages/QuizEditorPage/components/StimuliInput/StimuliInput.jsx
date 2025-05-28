@@ -168,7 +168,7 @@ export default function StimuliInput({
 				{!isClosed && (<button onClick={() => toggleArtifacts("artifact2")} type="button">
 					Previous stimuli
 				</button>)}
-				{!isClosed && <button type="button" onClick={() => handleUploadClick("artifact2")}>Upload new artifact</button>}
+				{!isClosed && <button type="button" onClick={() => handleUploadClick("artifact2")}>Upload new stimuli</button>}
 				{artifactWindow && (
 				<SelectPreviousArtifact
 					setArtifact={

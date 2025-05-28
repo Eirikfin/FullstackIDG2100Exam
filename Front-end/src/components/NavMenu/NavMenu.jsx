@@ -13,7 +13,7 @@ const NavMenu = ({ isQuizEditor = false }) => {
         { label: 'For Researchers', to: '/dashboard' }
     ];
 
-    const isNewQuiz = location.pathname === '/quiz/new';
+    const isNewQuiz = location.pathname === '/editor/quiz/new';
     const idOrNew = quizId || (isNewQuiz ? 'new' : null);
 
     const editorItems = [];
@@ -21,13 +21,13 @@ const NavMenu = ({ isQuizEditor = false }) => {
     if (idOrNew) {
         editorItems.push({
             label: 'Editor',
-            to: idOrNew === 'new' ? '/quiz/new' : `/quiz/${quizId}/edit`
+            to: idOrNew === 'new' ? '/editor/quiz/new' : `/editor/quiz/${quizId}`
         });
         
         if (idOrNew !== 'new') {
             editorItems.push(
-                { label: 'Analytics', to: `/quiz/${quizId}/analytics` },
-                { label: 'Details', to: `/quiz/${quizId}/details` }
+                { label: 'Analytics', to: `/editor/quiz/${quizId}/analytics` },
+                { label: 'Details', to: `/editor/quiz/${quizId}/details` }
             );
         }
     }

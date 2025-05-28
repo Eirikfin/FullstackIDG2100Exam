@@ -21,7 +21,7 @@ const QuizCard = ({ quiz, onDelete }) => {
     };
 
     const handleCardClick = () => {
-        navigate(`/quiz/${quiz._id}/edit`);
+        navigate(`/editor/quiz/${quiz._id}`);
     };
 
     // use ref to check if DOM elements is targetted

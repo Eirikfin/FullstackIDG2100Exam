@@ -2,20 +2,19 @@ import express from "express"
 import NewQuizValidator from "../validators/newQuiz.validator.js"
 import newQuestionValidator from "../validators/newQuestion.validator.js"
 import { uploadFile } from "../middleware/fileUpload.js"
-import { addQuestion, createQuiz, getQuizzes, quizController } from "../controllers/quiz.controllers.js"
+import quizController from "../controllers/quiz.controllers.js"
 import { authenticateToken, optionalAuthenticateToken, optionalAuthorizeRoles, requireResearcher } from "../middleware/auth.js"
 
 const router = express.Router();
 
-// router.get('/', quizController.getQuizzes);
-router.get("/", getQuizzes);
+router.get("/", quizController.getQuizzes);
 router.get('/count', quizController.countQuizzes); // check if admin before fetching... will add later tihi
 
 //creating a new Quiz:
-router.post("/new", authenticateToken, uploadFile, NewQuizValidator, createQuiz);
+router.post("/new", authenticateToken, uploadFile, NewQuizValidator, quizController.createQuiz);
 
 // add, update, and delete question
-router.patch("/:id/questions/new", authenticateToken, newQuestionValidator, addQuestion);
+router.patch("/:id/questions/new", authenticateToken, newQuestionValidator, quizController.addQuestion);
 router.patch("/:id/questions/:questionId", requireResearcher, quizController.updateQuestion);
 router.delete("/:id/questions/:questionId", requireResearcher, quizController.deleteQuestion);
 

@@ -50,7 +50,7 @@ export default function SessionDemographics() {
       }
 
       console.log(data);
-      navigate(`/quiz/${quizId}/session/${sessionId}/results`);
+      navigate(`/quizzes/${quizId}/session/${sessionId}/results`);
     } catch (err) {
       console.log(err);
     }

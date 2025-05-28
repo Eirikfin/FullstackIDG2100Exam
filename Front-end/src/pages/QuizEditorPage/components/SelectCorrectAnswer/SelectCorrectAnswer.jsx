@@ -5,6 +5,9 @@ export default function SelectCorrectAnswer({ type, correctAnswer, setCorrectAns
     //single artifact, just true or false
     if (type === "isAi") return (
         <select name="questionAnswer" value={correctAnswer} required onChange={(e) => setCorrectAnswer(e.target.value)} disabled={isClosed}>
+             <option value="" disabled hidden>
+                Choose
+            </option>
             <option value="true">True</option>
             <option value="false">False</option>
         </select>
