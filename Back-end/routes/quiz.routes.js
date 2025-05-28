@@ -2,15 +2,10 @@ import express from "express"
 import NewQuizValidator from "../validators/newQuiz.validator.js"
 import newQuestionValidator from "../validators/newQuestion.validator.js"
 import { uploadFile } from "../middleware/fileUpload.js"
-<<<<<<< Updated upstream
-import quizController from "../controllers/quiz.controllers.js"
-import { authenticateToken, optionalAuthenticateToken, optionalAuthorizeRoles, requireResearcher } from "../middleware/auth.js"
-=======
-import { addQuestion, createQuiz, getQuiz, quizController } from "../controllers/quiz.controllers.js"
+import { getQuiz, quizController } from "../controllers/quiz.controllers.js"
 import { authenticateToken } from "../middleware/auth.js"
 
 
->>>>>>> Stashed changes
 
 const router = express.Router();
 

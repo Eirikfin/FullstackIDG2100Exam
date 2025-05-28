@@ -1,10 +1,10 @@
 import Quiz from "../models/quiz.model.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
-export const getQuizzes = async (req, res) => {
+
+export const getQuizzes = async (req, res, next) => {
     try {
         const { researcherId, published, sortBy = "-responseCount", limit } = req.query;
-
         const match = {};
         if (researcherId) match.researcherId = researcherId;
         if (published !== undefined) match.published = published === "true";
@@ -20,64 +20,20 @@ export const getQuizzes = async (req, res) => {
                 }
             },
             {
-                $addFields: {
-                    responseCount: { $size: "$responses" }
-                }
+                $addFields: { responseCount: { $size: "$responses" } }
             },
-            {
-                $project: { responses: 0 }
-            }
+            { $project: { responses: 0 } },
+            { $sort: { [sortBy.replace(/^[-+]/, "")]: sortBy.startsWith("-") ? -1 : 1 } },
         ];
 
-        if (sortBy) {
-            const dir = sortBy.startsWith("-") ? -1 : 1;
-            const field = sortBy.replace(/^[-+]/, "");
-            pipeline.push({ $sort: { [field]: dir } });
-        }
-
-        if (limit != null) {
-            pipeline.push({ $limit: parseInt(limit, 10) });
-        }
+        if (limit != null) pipeline.push({ $limit: parseInt(limit, 10) });
 
         const quizzes = await Quiz.aggregate(pipeline);
-
         res.json({ quizzes });
     } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: err.message });
+        next(err);
     }
-
-    const pipeline = [
-        { $match: matchStage },
-        {
-            $lookup: {
-                from: 'sessions',
-                localField: '_id',
-                foreignField: 'quizId',
-                as: 'responses',
-            },
-        },
-        {
-            $addFields: {
-                responseCount: { $size: '$responses' },
-            },
-        },
-        { $project: { responses: 0 } },
-    ];
-
-    if (sortBy) {
-        const dir = sortBy.startsWith('-') ? -1 : 1;
-        const field = sortBy.replace(/^[-+]/, '');
-        pipeline.push({ $sort: { [field]: dir } });
-    }
-
-    if (limit) {
-        pipeline.push({ $limit: parseInt(limit, 10) });
-    }
-
-    const quizzes = await Quiz.aggregate(pipeline);
-    res.json({ quizzes });
-});
+};
 
 
 // get a quiz from id, but check if it is either public (for viewers) or is fetched from an authorized researcher
@@ -112,12 +68,12 @@ const createQuiz = asyncHandler(async (req, res) => {
     };
 
     if (!req.user) {
-        return res.status(403).json({message: "User not logged in"});
+        return res.status(403).json({ message: "User not logged in" });
     }
-    
+
     // TODO: change to just use middleware to check for authorization
-    if (!(req.user.role === "researcher" || req.user.role === "admin")){
-        return res.status(403).json({message: "Only researcher or admins can create quizzes"});
+    if (!(req.user.role === "researcher" || req.user.role === "admin")) {
+        return res.status(403).json({ message: "Only researcher or admins can create quizzes" });
     }
 
     //store the cover
@@ -158,17 +114,17 @@ const deleteQuiz = asyncHandler(async (req, res) => {
 });
 
 const addQuestion = asyncHandler(async (req, res) => {
-    if (!req.user) return res.status(403).json({message: "User not logged in"});
+    if (!req.user) return res.status(403).json({ message: "User not logged in" });
 
-    const quiz = await Quiz.findById(req.params.id)        
+    const quiz = await Quiz.findById(req.params.id)
 
-    if (!quiz) return res.status(404).json({message: "Quiz was not found"});
+    if (!quiz) return res.status(404).json({ message: "Quiz was not found" });
     console.log(quiz);
 
-    if (req.user.userId != quiz.researcherId){
-        return res.status(403).json({message: "Can not edit someone else's quiz."});
+    if (req.user.userId != quiz.researcherId) {
+        return res.status(403).json({ message: "Can not edit someone else's quiz." });
     }
-    
+
     const { question } = req.body
 
     quiz.questions.push(question);
@@ -178,7 +134,7 @@ const addQuestion = asyncHandler(async (req, res) => {
     // retrieve the last question after saving (so this one...)
     const addedQuestion = quiz.questions[quiz.questions.length - 1];
     return res.status(200).json({ message: "Added Question!", quiz: quiz, question: addedQuestion });
-})   
+})
 
 const updateQuizCover = asyncHandler(async (req, res) => {
     const quizId = req.params.id;
@@ -205,7 +161,7 @@ const updateQuizCover = asyncHandler(async (req, res) => {
             path: req.file.path
         };
     }
-    
+
     // run schema valdator again, update quiz cover, and return the newest version
     const updatedQuiz = await Quiz.findByIdAndUpdate(
         quizId,
@@ -225,7 +181,7 @@ const updateQuestion = asyncHandler(async (req, res) => {
     if (!quiz) return res.status(404).json({ message: "Quiz was not found" });
 
     if (req.user.userId != quiz.researcherId) {
-        return res.status(403).json({message: "Can not edit someone else's quiz."});
+        return res.status(403).json({ message: "Can not edit someone else's quiz." });
     }
 
     // find question by id within the array
@@ -242,29 +198,29 @@ const updateQuestion = asyncHandler(async (req, res) => {
 
 const deleteQuestion = asyncHandler(async (req, res) => {
     const { id, questionId } = req.params
-  
+
     const quiz = await Quiz.findById(id);
     if (!quiz) return res.status(404).json({ message: "Quiz was not found" });
 
-    if (req.user.userId != quiz.researcherId){
-        return res.status(403).json({message: "Can not edit someone else's quiz."});
+    if (req.user.userId != quiz.researcherId) {
+        return res.status(403).json({ message: "Can not edit someone else's quiz." });
     }
-  
+
     const questionIndex = quiz.questions.findIndex(
         (q) => q._id.toString() === questionId
     );
 
     if (questionIndex === -1) {
-      return res.status(404).json({ message: "Question not found in quiz" });
+        return res.status(404).json({ message: "Question not found in quiz" });
     }
-  
+
     // remove question from array
     quiz.questions.splice(questionIndex, 1);
     await quiz.save();
-  
+
     res.status(200).json({ message: "Question deleted successfully" });
 });
-  
+
 // taken from Christine (oblig 2)
 const updateQuizStatus = asyncHandler(async (req, res) => {
     const { id } = req.params;
@@ -296,19 +252,19 @@ const countQuizzes = asyncHandler(async (req, res) => {
     const counts = await Quiz.aggregate([
         {
             $facet: {
-            totalCount: [{ $count: "count" }],
-            lastWeekCount: [
-                { $match: { createdAt: { $gte: oneWeekAgo } } },
-                { $count: "count" }
-            ]
+                totalCount: [{ $count: "count" }],
+                lastWeekCount: [
+                    { $match: { createdAt: { $gte: oneWeekAgo } } },
+                    { $count: "count" }
+                ]
             }
         }
-        ]);
-    
+    ]);
+
     const totalQuizzes = counts[0].totalCount[0]?.count || 0;
     const quizzesLastWeek = counts[0].lastWeekCount[0]?.count || 0;
-    
-    return res.status(200).json({ totalQuizzes, quizzesLastWeek });          
+
+    return res.status(200).json({ totalQuizzes, quizzesLastWeek });
 });
 
 const quizController = {
