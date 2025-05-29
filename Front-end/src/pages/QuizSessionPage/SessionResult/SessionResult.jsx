@@ -96,7 +96,7 @@ export default function SessionResult() {
           <div>
             <SessionEmail />
           </div>
-          <Button onClick={() => navigate("/quizzes")} title={"Return to Quiizes"}/>
+          <Button onClick={() => navigate("/quizzes")} title={"Return to Quizzes"}/>
         </main>
         )}
         </div>
