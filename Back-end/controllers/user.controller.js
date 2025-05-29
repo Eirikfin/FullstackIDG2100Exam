@@ -135,7 +135,7 @@ const updateProfileImg = async (req, res) => {
     }
 
     const payload = {
-        profilePicFilename: req.file.path 
+        profilePicFilename: `/${req.file.path }` 
     }
 
     const user = await User.findByIdAndUpdate(req.user.userId, payload, {new: true});

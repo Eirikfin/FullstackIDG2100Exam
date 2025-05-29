@@ -53,7 +53,7 @@ export default function ProfileImage({ user, accessToken }) {
           <p>{JSON.stringify(user)}</p>
           <p>Profile picture:</p>
           <img
-            src={`${apiUrl}/${user?.profilePicFilename}`}
+            src={`${apiUrl}${user?.profilePicFilename}`}
             alt="Profile Picture"
             style={{ maxWidth: "200px", height: "auto" }}
           />
