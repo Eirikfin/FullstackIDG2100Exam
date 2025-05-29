@@ -14,7 +14,7 @@ export default function SessionResult() {
     const [sessionResult, setSessionResult] = useState({})
     const [questions, setQuestions] = useState([]);
     //variables:
-    const {quizId, sessionId} = useParams();
+    const { quizId, sessionId } = useParams();
     const quiz = useContext(QuizContext);
     const navigate = useNavigate();
 
@@ -23,40 +23,40 @@ export default function SessionResult() {
     //getting answers
     useEffect(() => {
         const fetchData = async () => {
-            try{
+            try {
                 const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/result`)
 
                 const data = await response.json();
 
-                if(!response.ok){
+                if (!response.ok) {
                     setError(data.message);
                     throw Error(data.error || "failed to fetch results");
                 }
                 console.log(data);
                 setSessionResult(data);
-            }catch(err){
+            } catch (err) {
                 console.log(err)
             }
         }
 
         fetchData();
     }, [sessionId]);
-    
+
     //set questions
     useEffect(() => {
         const fetchData = async () => {
-            try{
+            try {
                 const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/result`)
 
                 const data = await response.json();
 
-                if(!response.ok){
+                if (!response.ok) {
                     setError(data.message);
                     throw Error(data.error || "failed to fetch results");
                 }
                 console.log(data);
                 setSessionResult(data);
-            }catch(err){
+            } catch (err) {
                 console.log(err)
             }
         }
@@ -68,37 +68,38 @@ export default function SessionResult() {
     InactivityRedirect(sessionId, quizId);
     return (
         <div>
-        <h1>Results</h1>
-        {sessionResult && (
-        <main>
-          <div>
-            <p>you got {sessionResult.correctAnswers} out of {sessionResult.totalAnswers} questions correct.</p>
-            <p>Time taken to finish: {sessionResult.totalTime} seconds.</p>
-          </div>
-          {sessionResult.answers?.map((answer, index) => {
-            const question = questions[index];
+            <h1>Results</h1>
+            {sessionResult && (
+                <main>
+                    <div>
+                        <p>you got {sessionResult.correctAnswers} out of {sessionResult.totalAnswers} questions correct.</p>
+                        <p>Time taken to finish: {sessionResult.totalTime} seconds.</p>
+                    </div>
+                    {sessionResult.answers?.map((answer, index) => {
+                        const question = questions[index];
 
-            return(
-            
-            <div className={styles.card} key={index}>
+                        return (
 
-                <h2>Question {index + 1}: {question?.questionText || "question not found"}</h2>
-                <p>Selected Answer: {answer.selectedAnswer}</p>
-                <p>Correct: {String(answer.isCorrect)}</p>
-                <h3>Technical explaination:</h3>
-                <p>{question?.explaination?.technical}</p>
-                 <h3>Consideration</h3>
-                <p>{question?.explaination?.considerations}</p>
-                <p>Time taken: {answer.timetaken} seconds.</p>
-            </div>
-          )}
-          )}
-          <div>
-            <SessionEmail />
-          </div>
-          <Button onClick={() => navigate("/quizzes")} title={"Return to Quizzes"}/>
-        </main>
-        )}
+                            <div className={styles.card} key={index}>
+
+                                <h2>Question {index + 1}: {question?.questionText || "question not found"}</h2>
+                                <p>Selected Answer: {answer.selectedAnswer}</p>
+                                <p>Correct: {String(answer.isCorrect)}</p>
+                                <h3>Technical explaination:</h3>
+                                <p>{question?.explaination?.technical}</p>
+                                <h3>Consideration</h3>
+                                <p>{question?.explaination?.considerations}</p>
+                                <p>Time taken: {answer.timetaken} seconds.</p>
+                            </div>
+                        )
+                    }
+                    )}
+                    <div>
+                        <SessionEmail />
+                    </div>
+                    <Button onClick={() => navigate("/quizzes")} title={"Return to Quiizes"} />
+                </main>
+            )}
         </div>
     )
 }

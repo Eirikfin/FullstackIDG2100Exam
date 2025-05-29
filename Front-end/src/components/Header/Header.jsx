@@ -40,12 +40,11 @@ const Header = ({ variant }) => {
 				{variant !== "quizEditor" && (
 					user ? (
 						<>
-							<span>Hello, <span>{user.username}</span></span>
+							<span>Hello, <span>{user.firstname}</span></span>
 							<Button onClick={handleLogout} title="Logout" style="square" size="small" />
 						</>
 					) : (
 						<Button onClick={() => navigate('/login')} title="Login" style="square" size="small" />
-						
 					)
 				)}
 				<ThemeToggle />

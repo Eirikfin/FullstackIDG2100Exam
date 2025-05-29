@@ -31,7 +31,7 @@ const HomePage = () => {
 	}, [])
 
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <p>Loading..</p>;
   if (error) return <p className="error">Error: {error}</p>;
   
 	return (
