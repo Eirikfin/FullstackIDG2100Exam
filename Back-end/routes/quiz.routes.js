@@ -4,7 +4,7 @@ import newQuestionValidator from "../validators/newQuestion.validator.js"
 import { uploadFile } from "../middleware/fileUpload.js"
 import quizController from "../controllers/quiz.controllers.js"
 import { authenticateToken } from "../middleware/auth.js"
-import { getQuizzes } from "../controllers/quiz.controllers.js"
+
 import swaggerJSDoc from "swagger-jsdoc"
 
 const router = express.Router();
@@ -43,7 +43,7 @@ const router = express.Router();
  *       403:
  *         description: Unauthorized
  */
-router.post("/new", authenticateToken, uploadFile, NewQuizValidator, createQuiz);
+router.post("/new", authenticateToken, uploadFile, NewQuizValidator, quizController.createQuiz);
 
 //add Question
 /**
@@ -108,7 +108,7 @@ router.post("/new", authenticateToken, uploadFile, NewQuizValidator, createQuiz)
  *       403:
  *         description: Unauthorized
  */
-router.patch("/:id/question/new", authenticateToken, newQuestionValidator, addQuestion);
+router.patch("/:id/question/new", authenticateToken, newQuestionValidator, quizController.addQuestion);
 /**
  * @swagger
  * /api/v1/quizzes/count:
@@ -160,7 +160,7 @@ router.get('/count', quizController.countQuizzes); // check if admin before fetc
  *       500:
  *         description: Server error
  */
-router.get("/:id", getQuiz);
+router.get("/:id", quizController.getQuiz);
 /**
  * @swagger
  * /api/v1/quizzes/:
@@ -194,6 +194,6 @@ router.get("/:id", getQuiz);
  *       500:
  *         description: Server error
  */
-router.get("/", getQuizzes);
+router.get("/", quizController.getQuizzes);
 
 export default router;
