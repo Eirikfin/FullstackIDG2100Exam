@@ -20,7 +20,7 @@ function App() {
 				<Route path="/quizzes" element={<Pages.ListQuizzes />} />
 				<Route path="/contributors" element={<Pages.ResearchersPage />} />
 				<Route path="/researcher/:id" element={<Pages.ResearcherProfile />} />
-				<Route path="*" element={<Pages.NotFound} />
+				<Route path="*" element={<Pages.NotFound />} />
 				<Route path="/unauthorized" element={<Pages.Unauthorized />} />
 			</Route>
 
