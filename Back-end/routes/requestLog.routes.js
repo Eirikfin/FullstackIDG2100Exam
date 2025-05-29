@@ -6,7 +6,7 @@ const router = express.Router();
 
 /**
  * @swagger
- * /api/v1/request-logs:
+ * /api/v1/request-log:
  *   get:
  *     summary: Get request metrics for today (hourly counts)
  *     tags:
