@@ -15,9 +15,13 @@
     --white: #{c.$white};
     --contrast-color: #{c.$black}; 
     --green: #{c.$green};
+    --light-green: #{c.$lightGreen};
     --red: #{c.$red};
+    --light-red: #{c.$lightRed};
     --yellow: #{c.$yellow};
-  }
+    --light-yellow: #{c.$lightYellow};
+    --blue: #{c.$blue};
+}
   
 .dark-mode {
     --bg-color: #{c.$black};
@@ -30,8 +34,12 @@
     --white: #{c.$offWhite};
     --contrast-color: #{c.$white}; 
     --green: #{c.$green};
+    --light-green: #{c.$lightGreen};
     --red: #{c.$red};
+    --light-red: #{c.$lightRed};
     --yellow: #{c.$yellow};
+    --light-yellow: #{c.$lightYellow};
+    --blue: #{c.$blue};
 }
 
 * {

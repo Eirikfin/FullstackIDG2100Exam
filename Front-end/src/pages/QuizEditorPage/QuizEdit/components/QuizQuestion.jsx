@@ -3,7 +3,10 @@ import { useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import StimuliInput from "./StimuliInput/StimuliInput";
 import SelectCorrectAnswer from "./SelectCorrectAnswer/SelectCorrectAnswer";
+import Button from '@/components/Button/Button';
+import PopupModal from '@/components/PopupModal/PopupModal';
 import styles from "../QuizEdit.module.scss";
+import clsx from "clsx";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -23,6 +26,7 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
     const [considerations, setConsiderations] = useState(question?.explaination?.considerations ?? "");
 
     const [initialData, setInitialData] = useState(null);
+    const [showConfirmModal, setShowConfirmModal] = useState(false);
 
     // set initial data for tracking
     useEffect(() => {
@@ -153,7 +157,7 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
             });
             return true;
         } catch (err) {
-            console.ERROR(err);
+            console.error(err);
             return false;
         }
     };
@@ -164,6 +168,7 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
     const handleDeleteQuestion = () => deleteQuestion(id, isCreated);
 
     return (
+        <>
         <div className={styles.card}>
             <h2 className={styles.h2}>Question {index}</h2>
             <div className={styles.form}>
@@ -200,6 +205,7 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
                 {questionType && (
                 <div>
                     <StimuliInput
+                        id={id}
                         type={questionType}
                         artifact1={artifact1}
                         artifact2={artifact2}
@@ -211,7 +217,7 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
                         setIsAi2={setIsAi2}
                         isClosed={isClosed}
                     />
-                    <label htmlFor="correctAnswer">
+                    <label htmlFor="correctAnswer" className={clsx(styles.margin, questionType === "isAi" ? styles.row : "")}>
                         Select the correct answer
                         <SelectCorrectAnswer
                             type={questionType}
@@ -224,8 +230,8 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
                 </div>
                 )}
                 {correctAnswer && (
-                <>
-                    <label htmlFor="technical">
+                <div className={styles.col}>
+                    <label htmlFor="technical" className={styles.row}>
                         Add a technical explanation:
                         <input
                             id="technical"
@@ -236,7 +242,7 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
                             disabled={isClosed}
                         />
                     </label>
-                    <label htmlFor="considerations">
+                    <label htmlFor="considerations" className={styles.row}>
                         Add considerations:
                         <input
                             id="considerations"
@@ -247,27 +253,36 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
                             disabled={isClosed}
                         />
                     </label>
-                </>
+                </div>
                 )}
                 {error && <p>{error}</p>}
-                {!isClosed && <button onClick={addQuestion} disabled={!required || !hasChanges()}>Save</button>}
-                {!isClosed && (
-                <button
-                    onClick={() => {
-                    const message = isPublished
-                        ? "This study is published. Deleting this question may impact ongoing responses. Are you sure you want to continue?"
-                        : "Are you sure you want to delete this question?";
-                    if (window.confirm(message)) {
-                        handleDeleteQuestion();
-                    }
-                    }}
-                >
-                    Delete
-                </button>
-                )}
+                <div className={styles.buttons}>
+                    {!isClosed && <Button className={styles.save} title="Save" onClick={addQuestion} disabled={!required || !hasChanges()} />}
+                    {!isClosed && (
+                        <Button
+                            className={styles.delete}
+                            title="Delete"
+                            onClick={() => setShowConfirmModal(true)}
+                        />
 
+                    )}
+                </div>
             </div>
         </div>
+        <PopupModal
+            isOpen={showConfirmModal}
+            message={
+                isPublished
+                ? "This study is published. Deleting this question may impact ongoing responses. Are you sure you want to continue?"
+                : "Are you sure you want to delete this question?"
+            }
+            onConfirm={() => {
+                handleDeleteQuestion();
+                setShowConfirmModal(false);
+            }}
+            onCancel={() => setShowConfirmModal(false)}
+        />
+        </>
     );
 }
 

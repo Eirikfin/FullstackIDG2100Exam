@@ -15,3 +15,4 @@ export { default as SettingsPage } from './SettingsPage/SettingsPage.jsx';
 export { default as QuizEdit } from './QuizEditorPage/QuizEdit/QuizEdit.jsx'; 
 export { default as QuizAnalytics } from './QuizEditorPage/QuizAnalytics/QuizAnalytics.jsx'; 
 export { default as NotFound } from './NotFoundPage/NotFound.jsx';
+export { default as Unauthorized } from './UnauthorizedPage/UnauthorizedPage.jsx';

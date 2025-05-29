@@ -1,6 +1,7 @@
 // Taken from Oblig 3, VulcanicLogic / Adrian
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import LoadingSpinner from '@/components/LoadingSpinner';
 
 // shows a list of all researchers 
 export default function ResearchersPage() {
@@ -28,7 +29,7 @@ export default function ResearchersPage() {
     }, []);
 
     // stops execution if stil loading or there is an error
-    if (loading) return <p>Loading researchers..</p>;
+    if (loading) return <LoadingSpinner />;
     if (error) return <p className='error'>Error: {error}</p>;
 
     // renders the researchers in a list 

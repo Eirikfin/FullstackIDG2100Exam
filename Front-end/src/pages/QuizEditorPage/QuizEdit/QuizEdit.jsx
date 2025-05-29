@@ -1,9 +1,11 @@
 import { useState, useEffect, useRef } from "react"
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { quizService } from "@/services";
+import { useQuizStatus } from "@/hooks/useQuizStatus";
 import QuizQuestion from './components/QuizQuestion';
 import Button from '@/components/Button/Button';
+import PopupModal from '@/components/PopupModal/PopupModal';
+import LoadingSpinner from "@/components/LoadingSpinner";
 import styles from "./QuizEdit.module.scss";
 import clsx from "clsx";
 
@@ -14,7 +16,6 @@ function QuizEditorPage() {
     const { quizId } = useParams();
     const navigate = useNavigate();
     const { accessToken } = useAuth();
-    
     const location = useLocation();
     const newlyCreated = location.state?.created;
 
@@ -27,20 +28,45 @@ function QuizEditorPage() {
     const [feedback, setFeedback] = useState("afterQuestion");
     
     const [questions, setQuestions] = useState([]);
-    const [status, setStatus] = useState('draft');
+    const [localStatus, setLocalStatus] = useState('draft');
     const [previewUrl, setPreviewUrl] = useState(null);
 
     // track if changes have happened
     const [initialData, setInitialData] = useState(null);
 
+    const {
+        status,
+        setStatus,
+        isPublished,
+        isClosed,
+        showPublishConfirm,
+        openConfirm,
+        closeConfirm,
+        handlePublishToggle,
+        error: statusError
+    } = useQuizStatus(accessToken, quizId, localStatus, setLocalStatus);
+
+
     // construct the image path to get cover img
     const imgUrl = `${import.meta.env.VITE_API_URL}/${coverImg}`;
     const inputCoverImg = useRef(null);
 
-    // 
     // const isDraft = (status === 'draft');
-    const isPublished = (status === 'published');
-    const isClosed = (status === 'closed');
+    // const [showPublishConfirm, setShowPublishConfirm] = useState(false);
+    // const isPublished = (status === 'published');
+    // const isClosed = (status === 'closed');
+
+    // const handleConfirmPublishToggle = () => {
+    //     setShowPublishConfirm(true);
+    // };
+  
+    // const handlePublishToggle = async () => {
+    //     const newStatus = isPublished ? 'closed' : 'published';
+    //     const success = await updateStatus(quizId, newStatus, setStatus);
+    //     if (success) {
+    //       setShowPublishConfirm(false);
+    //     }
+    // };
 
     // if quizId is in URL and the quiz wasn't newly created, fetch existing quiz
     useEffect(() => {
@@ -217,18 +243,6 @@ function QuizEditorPage() {
     // a valid quiz is one with at least one existing question
     const isValidQuiz = questions.some(q => q._id);
 
-    const handleStatusUpdate = async (newStatus) => {
-        try {
-            const res = await quizService.updateQuizStatus(accessToken, quizId, newStatus);
-            console.log(res);
-            if (res) {
-                setStatus(newStatus);
-            };
-        } catch (err) {
-            console.error('Error updating status:', err);
-        }
-    }
-
     // check if current fields has changed from the last fetched updated fields
     const hasChanges = () => {
         if (!initialData) return true;
@@ -241,7 +255,7 @@ function QuizEditorPage() {
         );
     };
       
-    if (loading) return <p>Loading...</p>;
+    if (loading) return <LoadingSpinner />;
 
     return (
         <div>
@@ -299,12 +313,13 @@ function QuizEditorPage() {
                             />
                         </label>
 
-                        <label htmlFor="description" className={styles.col}>Description
-                            <textarea id="description" name="description" onChange={(e) => setDescription(e.target.value)} value={description} required={true} disabled={isClosed}></textarea>
+                        <label htmlFor="description" className={clsx(styles.col, styles.subtitle)}>Description
+                            <textarea id="description" className={styles.desc} name="description" onChange={(e) => setDescription(e.target.value)} value={description} required={true} disabled={isClosed}></textarea>
                         </label>            
                         <label htmlFor="feedback" className={styles.row}> When will participant feedback be given?
                             <select name="feedback"
                                 id="feedback"
+                                className={styles.select__small}
                                 onChange={(e) => setFeedback(e.target.value)}
                                 value={feedback}
                                 disabled={isClosed}
@@ -331,24 +346,28 @@ function QuizEditorPage() {
                     />
                 ))}
 
-                {!isClosed && (<button className={styles.add} onClick={addQuestion} disabled={!quizId}>
-                    Add question
-                </button>)}
-
-            <button
-                className={styles.button}
-                onClick={() => {
-                    const nextStatus = isPublished ? 'unpublish' : 'publish';
-                    const confirmationMessage = `Are you sure you want to ${nextStatus} the study?`;
+                <div className={styles.row}>
+                    <Button className={styles.add} onClick={addQuestion} disabled={!quizId || isClosed} title="Add question" />
+                    <Button
+                        onClick={openConfirm}
+                        title={isPublished ? "Unpublish" : "Publish"}
+                        disabled={!isValidQuiz}
+                        variant="border"
+                    />
                 
-                    if (window.confirm(confirmationMessage)) {
-                        handleStatusUpdate(isPublished ? 'closed' : 'published');
-                    }
-                }}
-                disabled={(!isValidQuiz)}
-            >
-                {isPublished ? 'Unpublish' : 'Publish'}
-            </button>
+                    <PopupModal
+                        isOpen={showPublishConfirm}
+                        message={
+                        isPublished
+                            ? "Are you sure you want to unpublish this quiz?"
+                            : "Are you sure you want to publish this quiz?"
+                        }
+                        onConfirm={handlePublishToggle}
+                        onCancel={closeConfirm}
+                    />
+                
+                    {statusError && <p>{statusError}</p>}
+                </div>
             </div>
         </div>
     )

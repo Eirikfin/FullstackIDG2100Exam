@@ -2,51 +2,6 @@ import Quiz from "../models/quiz.model.js";
 import Session from "../models/session.model.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
-// export const getQuizzes = async (req, res, next) => {
-//     try {
-//         const { researcherId, published, sortBy = "-responseCount", limit } = req.query;
-
-//         const match = {};
-//         if (researcherId) match.researcherId = researcherId;
-//         if (published !== undefined) match.published = published === "true";
-
-//         const pipeline = [
-//             { $match: match },
-//             {
-//                 $lookup: {
-//                     from: "sessions",
-//                     localField: "_id",
-//                     foreignField: "quizId",
-//                     as: "responses"
-//                 }
-//             },
-//             {
-//                 $addFields: {
-//                     responseCount: { $size: "$responses" }
-//                 }
-//             },
-//             {
-//                 $project: { responses: 0 }
-//             }
-//         ];
-
-//         if (sortBy) {
-//             const dir = sortBy.startsWith("-") ? -1 : 1;
-//             const field = sortBy.replace(/^[-+]/, "");
-//             pipeline.push({ $sort: { [field]: dir } });
-//         }
-
-//         if (limit != null) {
-//             pipeline.push({ $limit: parseInt(limit, 10) });
-//         }
-
-//         const quizzes = await Quiz.aggregate(pipeline);
-//         res.json({ quizzes });
-//     } catch (err) {
-//         next(err);
-//     }
-// };
-
 const getQuizzes = asyncHandler(async (req, res, next) => {
     const { researcherId, sortBy = "-responseCount", limit } = req.query;
 

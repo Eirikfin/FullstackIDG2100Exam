@@ -1,7 +1,7 @@
 // Taken from Oblig 3, VulcanicLogic / Adrian
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-
+import LoadingSpinner from '@/components/LoadingSpinner';
 
 export default function ListQuizzes() {
     const [quizzes, setQuizzes] = useState([]);
@@ -25,7 +25,7 @@ export default function ListQuizzes() {
         loadQuizzes();
     }, []);
 
-    if (loading) return <p>Loading quiz, hold on..</p>;
+    if (loading) return <LoadingSpinner />;
     if (error) return <p className="error">Error: {error}</p>;
 
     return (

@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { quizService } from "@/services";
 import QuestionStatsCard from './components/QuestionStatsCard';
+import LoadingSpinner from "@/components/LoadingSpinner";
 import styles from "./QuizAnalytics.module.scss";
 
 const QuizAnalytics = () => {
@@ -108,16 +109,18 @@ const QuizAnalytics = () => {
         
     console.log(accumulateAnswers(quiz, responses));
 
-    if (loading) return <div className={styles.cont}>Loading...</div>;
+    if (loading) return <LoadingSpinner />;
     if (error) return <div className={styles.cont}>{error}</div>;
 
     return (
         <div className={styles.cont}>
             <div className={styles.card}>
                 <h1 className={styles.h1}>Responses</h1>
-                <span>Total responses: <span>{responses.length}</span></span>
-                <span>Partial responses: <span>{responses.filter(r => r.status !== "finished").length}</span></span>
-                <span>Complete responses: <span>{responses.filter(r => r.status === "finished").length}</span></span>
+				<div className={styles.responses}>
+					<span>Total responses: <span>{responses.length}</span></span>
+					<span>Partial responses: <span>{responses.filter(r => r.status !== "finished").length}</span></span>
+					<span>Complete responses: <span>{responses.filter(r => r.status === "finished").length}</span></span>
+				</div>
             </div>
 
 			<div className={styles.card}>
