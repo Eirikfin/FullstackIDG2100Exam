@@ -13,14 +13,13 @@
         width: 49%;
         min-width: 49%;   
     }
-
-    // & > * {
-    //     object-fit: cover;
-    //     width: 100%;
-    //     height: 100%;
-    // }
 }
 
 .dashed {
     border: dashed 2px var(--bg-contrast-color);
+}
+
+.buttons {
+    display: flex;
+    gap: 0.2rem;
 }

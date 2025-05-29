@@ -6,17 +6,19 @@
     font-size: f.$font-sm;
     color: c.$offWhite;
     background-color: var(--accent-color);
-    width: 10rem;
-    height: 3.2rem;
-    border-radius: 2rem;
+    width: 6rem;
+    min-width: fit-content;
+    height: 2.4rem;
     border: none;
+    transition: filter 0.3s ease;
+	padding: 0.2rem 0.4rem;
 
     &:hover {
-        background-color: var(--gradient-end);
+        filter: brightness(1.2);
     }
 
     &:disabled {
-        background-color: var(--gray);
+        background-color: var(--bg-contrast-color);
     }
 }
 
@@ -24,10 +26,17 @@
     border: var(--accent-color) solid 2.5px;
     background-color: var(--bg-color);
     color: var(--accent-color);
+}
 
-    &:hover {
-        border-color: var(--gradient-end);
-        color: var(--gradient-end);
-        background-color: var(--bg-darker-color);
-    }
+.round {
+    border-radius: 2rem;
+}
+
+.square {
+    border-radius: 0.4rem;
+}
+
+.small {
+    width: 5rem;
+    height: 2.2rem;
 }

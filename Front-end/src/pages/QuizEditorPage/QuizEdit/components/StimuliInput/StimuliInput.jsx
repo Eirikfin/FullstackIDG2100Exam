@@ -1,8 +1,9 @@
 import { useState, useRef } from "react";
-import styles from "./StimuliInput.module.scss";
 import { useAuth } from "@/hooks/useAuth";
 import { ArtifactRender } from "@/components/ArtifactRender/ArtifactRender";
 import { SelectPreviousArtifact } from "../SelectPreviousArtifact/SelectPreviousArtifact";
+import Button from '@/components/Button/Button';
+import styles from "./StimuliInput.module.scss";
 import clsx from "clsx";
 
 const apiUrl = import.meta.env.VITE_API_URL;
@@ -79,11 +80,10 @@ export default function StimuliInput({
 	if (type === "isAi")
 		return (
 			<div>
-				<p>Stimuli</p>
-				{!isClosed && (<button onClick={() => toggleArtifacts("artifact1")} type="button">
-					Previous stimuli
-				</button>)}
-				{!isClosed && (<button type="button" onClick={() => handleUploadClick("isAi")}>Upload new stimuli</button>)}
+				<div className={styles.buttons}>
+					{!isClosed && (<Button onClick={() => toggleArtifacts("artifact1")} title="Previous stimuli" style="square" size="small" />)}
+					{!isClosed && (<Button onClick={() => handleUploadClick("artifact1")} title="Upload new stimuli" style="square" size="small" variant="border" />)}
+				</div>
 				{artifactWindow && (
 				<SelectPreviousArtifact
 					setArtifact={
@@ -125,13 +125,12 @@ export default function StimuliInput({
 	if (type === "selectAi")
 		return (
 		<div>
-			<p>Stimuli</p>
 			<div className={styles.container}>
 			<div className={styles.artifact__cont}>
-				{!isClosed && (<button onClick={() => toggleArtifacts("artifact1")} type="button">
-					Previous stimuli
-				</button>)}
-				{!isClosed && <button type="button" onClick={() => handleUploadClick("artifact1")}>Upload new stimuli</button>}
+				<div className={styles.buttons}>
+					{!isClosed && (<Button onClick={() => toggleArtifacts("artifact1")} title="Previous stimuli" style="square" size="small" />)}
+					{!isClosed && (<Button onClick={() => handleUploadClick("artifact1")} title="Upload new stimuli" style="square" size="small" variant="border" />)}
+				</div>
 				{artifactWindow && (
 				<SelectPreviousArtifact
 					setArtifact={
@@ -165,10 +164,10 @@ export default function StimuliInput({
 				</label>
 			</div>
 			<div className={styles.artifact__cont}>
-				{!isClosed && (<button onClick={() => toggleArtifacts("artifact2")} type="button">
-					Previous stimuli
-				</button>)}
-				{!isClosed && <button type="button" onClick={() => handleUploadClick("artifact2")}>Upload new stimuli</button>}
+				<div className={styles.buttons}>
+					{!isClosed && (<Button onClick={() => toggleArtifacts("artifact2")} title="Previous stimuli" style="square" size="small" />)}
+					{!isClosed && (<Button onClick={() => handleUploadClick("artifact2")} title="Upload new stimuli" style="square" size="small" variant="border" />)}
+				</div>
 				{artifactWindow && (
 				<SelectPreviousArtifact
 					setArtifact={

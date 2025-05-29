@@ -4,6 +4,7 @@ import { authService } from '@/services';
 import Logo from '../Logo/Logo';
 import NavMenu from '../NavMenu/NavMenu';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
+import Button from '../Button/Button';
 import styles from './Header.module.scss'
 
 const Header = ({ variant }) => {
@@ -40,10 +41,11 @@ const Header = ({ variant }) => {
 					user ? (
 						<>
 							<span>Hello, <span>{user.username}</span></span>
-							<button onClick={handleLogout}>Logout</button>
+							<Button onClick={handleLogout} title="Logout" style="square" size="small" />
 						</>
 					) : (
-						<button onClick={() => navigate('/login')}>Login</button>
+						<Button onClick={() => navigate('/login')} title="Login" style="square" size="small" />
+						
 					)
 				)}
 				<ThemeToggle />

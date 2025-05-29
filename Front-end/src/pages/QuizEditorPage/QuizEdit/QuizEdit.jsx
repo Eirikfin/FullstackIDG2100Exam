@@ -3,6 +3,7 @@ import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { quizService } from "@/services";
 import QuizQuestion from './components/QuizQuestion';
+import Button from '@/components/Button/Button';
 import styles from "./QuizEdit.module.scss";
 import clsx from "clsx";
 
@@ -280,7 +281,7 @@ function QuizEditorPage() {
                         </div>
                         
                         <label htmlFor="cover_img">
-                            {!isClosed && <button onClick={() => inputCoverImg.current?.click()} type="button">Upload cover</button>}
+                            {!isClosed && <Button onClick={() => inputCoverImg.current?.click()} title="Upload cover" variant="border" style="square" />}
                             <input 
                                 name="cover_img"
                                 id="cover_img" 
@@ -312,7 +313,7 @@ function QuizEditorPage() {
                                 <option value="afterQuiz">After Quiz</option>
                             </select>
                         </label>
-                        {!isClosed && <input type="submit" value="Save" disabled={!hasChanges()} />}
+                        {!isClosed && <Button type="submit" title="Save" disabled={!hasChanges()} />}
                         {error && (<p>{error}</p>)}
                     </form>
                 </div>

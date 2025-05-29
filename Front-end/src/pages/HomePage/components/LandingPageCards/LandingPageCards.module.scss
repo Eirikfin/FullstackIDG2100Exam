@@ -1,21 +1,36 @@
+@use "@/styles/_fonts.scss" as f;
+
 .cards {
     display: flex;
     gap: 3.6rem;
     justify-content: center;
-  }
+}
   
-  .card {
-    border: 1px solid #ccc;
+.card {
+	display: flex;
+    align-items: center;
+    flex-direction: column;
+    border: 1px solid var(--bg-lighter-color);
     border-radius: 8px;
     background-color: var(--bg-color);
     padding: 1rem;
-    width: 250px;
+    width: 280px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  }
-  
-  .icon {
-    width: 40px;
-    height: 40px;
-    margin-bottom: 0.5rem;
-  }
-  
+}
+
+.icon {
+	width: 2.4rem;
+	height: 2.4rem;
+	fill: var(--accent-color);
+	margin-bottom: 0.5rem;
+}
+
+.title {
+	text-align: center;
+	margin-bottom: 1.2rem;
+	font-size: f.$font-base;
+}
+
+.text {
+	color: var(--gray);
+}

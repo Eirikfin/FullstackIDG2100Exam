@@ -30,6 +30,20 @@
     justify-content: center;
     width: 100%;
     gap: 1.2rem;
+
+    input, textarea {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+    }
+
+    select, label {
+        color: var(--text-color);
+        background-color: var(--bg-color);
+
+        option {
+            background-color: var(--bg-color);
+        }
+    }
 }
 
 .title, .question, .select {
