@@ -1,1 +1,1 @@
-{"version":3,"sourceRoot":"","sources":["sessionResult.module.scss"],"names":[],"mappings":"AAAA;EACI;EACA;EACA;EACA;;AAEA;EACI","file":"sessionResult.module.css"}
+{"version":3,"sourceRoot":"","sources":["sessionResult.module.scss","../../../styles/_colors.scss"],"names":[],"mappings":"AAEA;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA;EACA,YACI;;AAGJ;EACI;EACA;EACA;EACA;;;AAKJ;EACI;;;AAGR;EACI;EACA;EACA;;;AAEJ;EACI;EACA;;AACA;EACI,kBChBC;EDiBD;EACA;EACA;;AAEJ;EACI;EACA;EACA;EACA;EACA;EACA;EACA;EACA,YACI;;;AAIZ;EACI;EACA;EACA;;AAEA;EACI","file":"sessionResult.module.css"}

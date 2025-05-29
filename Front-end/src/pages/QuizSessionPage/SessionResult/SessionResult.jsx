@@ -89,11 +89,12 @@ export default function SessionResult() {
     //set inactivity timer:
     InactivityRedirect(sessionId, quizId);
     return (
-        <div>
+        <div className={styles.page}>
+        
         <h1>Results</h1>
         {sessionResult && (
         <main>
-          <div>
+          <div className={styles.text_container}>
             <p>you got {sessionResult.correctAnswers} out of {sessionResult.totalAnswers} questions correct.</p>
             <p>Average score was {averageResult?.averageScore}% out of {averageResult?.participants} participants.</p>
             <p>Time taken to finish: {sessionResult.totalTime} seconds.</p>
@@ -110,16 +111,18 @@ export default function SessionResult() {
                 <p>Correct: {String(answer.isCorrect)}</p>
                 <h3>Technical explaination:</h3>
                 <p>{question?.explaination?.technical}</p>
-                 <h3>Consideration</h3>
+                 <h3>Consideration:</h3>
                 <p>{question?.explaination?.considerations}</p>
                 <p>Time taken: {answer.timetaken} seconds.</p>
             </div>
           )}
           )}
-          <div>
+          <div className={styles.email}>
             <SessionEmail />
           </div>
+          <div className={styles.return_btn}>
           <Button onClick={() => navigate("/quizzes")} title={"Return to Quizzes"}/>
+          </div>
         </main>
         )}
         </div>
