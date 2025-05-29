@@ -50,14 +50,23 @@ export default function ProfileImage({ user, accessToken }) {
     <section>
       {user && (
         <>
-          <p>{JSON.stringify(user)}</p>
           <p>Profile picture:</p>
-          <img
-            src={`${apiUrl}${user?.profilePicFilename}`}
-            alt="Profile Picture"
-            style={{ maxWidth: "200px", height: "auto" }}
-          />
+        {profileImg ? (
+  <img
+    src={URL.createObjectURL(profileImg)}
+    alt="Selected Profile"
+    style={{ maxWidth: "200px", height: "auto" }}
+  />
+) : (
+  <img
+    src={`${apiUrl}${user?.profilePicFilename}`}
+    alt="Profile Picture"
+    style={{ maxWidth: "200px", height: "auto" }}
+  />
+)}
+        <div>
           <Button onClick={handleChangeImg} title={"Change Profile Image"} />
+        </div>
           <input
             type="file"
             accept="image/*"

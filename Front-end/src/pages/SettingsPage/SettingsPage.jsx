@@ -36,5 +36,12 @@ export default function SettingsPage() {
     fetchData();
 
   }, []);
-    return <ProfileImage accessToken={accessToken} user={user}/>
+    return (
+    <>
+    
+    <p>{user?.email}</p>
+    <p>Role: {user?.role}</p>
+    <ProfileImage accessToken={accessToken} user={user}/>
+    </>
+    )
 }
