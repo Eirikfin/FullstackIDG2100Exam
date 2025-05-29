@@ -39,10 +39,9 @@ function App() {
 					</ProtectedRoute>
 				}
 			>
-				<Route path="new" element={<Pages.QuizEditor/>} />
-				<Route path=":quizId" element={<Pages.QuizEditor/>} />
-				<Route path=":quizId/analytics" element={<Pages.QuizEditor/>} />
-				<Route path=":quizId/details" element={<Pages.QuizEditor/>} />
+				<Route path="new" element={<Pages.QuizEdit />} />
+				<Route path=":quizId" element={<Pages.QuizEdit />} />
+				<Route path=":quizId/analytics" element={<Pages.QuizAnalytics />} />
 			</Route>
 
 			<Route element={<BaseLayout variant="quiz" />}>

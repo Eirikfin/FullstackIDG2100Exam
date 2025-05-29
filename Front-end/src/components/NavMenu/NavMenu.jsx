@@ -2,15 +2,17 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import styles from './NavMenu.module.scss';
 import clsx from 'clsx';
 
-const NavMenu = ({ isQuizEditor = false }) => {
+const NavMenu = ({ isQuizEditor = false, role }) => {
     const location = useLocation();
     const { quizId } = useParams();  // get current quiz id from URL
+
+    const currentRole = (role === 'admin' ? 'Admins' : 'Researchers');
 
     const navItemsArr = [
         { label: 'Home', to: '/' },
         { label: 'Quizzes', to: '/quizzes' },
         { label: 'Contributors', to: '/contributors' },
-        { label: 'For Researchers', to: '/dashboard' }
+        { label: `For ${currentRole}`, to: '/dashboard' }
     ];
 
     const isNewQuiz = location.pathname === '/editor/quiz/new';
@@ -25,10 +27,7 @@ const NavMenu = ({ isQuizEditor = false }) => {
         });
         
         if (idOrNew !== 'new') {
-            editorItems.push(
-                { label: 'Analytics', to: `/editor/quiz/${quizId}/analytics` },
-                { label: 'Details', to: `/editor/quiz/${quizId}/details` }
-            );
+            editorItems.push({ label: 'Analytics', to: `/editor/quiz/${quizId}/analytics` });
         }
     }
     

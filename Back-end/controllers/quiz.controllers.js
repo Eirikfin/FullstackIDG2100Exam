@@ -1,4 +1,5 @@
 import Quiz from "../models/quiz.model.js";
+import Session from "../models/session.model.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
 const getQuizzes = asyncHandler(async (req, res, next) => {
@@ -275,6 +276,52 @@ const countQuizzes = asyncHandler(async (req, res) => {
     return res.status(200).json({ totalQuizzes, quizzesLastWeek });          
 });
 
+const getResponsesByQuizId = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+    const userId = req.user.userId;
+
+    // first fetch the quiz to compare `researcherId` with user that requested the data
+    const quiz = await Quiz.findById(id);
+    if (!quiz) return res.status(404).json({ message: "Quiz not found" });
+
+    if (quiz.researcherId.toString() !== userId.toString()) {
+        return res.status(403).json({ message: "Not authorized to view this quiz's sessions" });
+    }
+
+    // build filter
+    const filter = { quizId: id };
+
+    if (req.query.status) filter.status = req.query.status;
+    if (req.query.gender) filter['demographics.gender'] = req.query.gender;
+    if (req.query.ageGroup) filter['demographics.ageGroup'] = req.query.ageGroup;
+
+    if (req.query.aiFamiliarity) {
+        const num = parseInt(req.query.aiFamiliarity);
+
+        if (!isNaN(num)) {
+            filter['demographics.aiFamiliarity'] = num;
+        }
+    }
+
+    // if everything is slay, fetch sessions
+    const sessions = await Session.find(filter);
+
+    // get list of valid question IDs as strings
+    const validIds = quiz.questions.map(q => q._id.toString());
+
+    // only keep answeres to questions that still exist in quiz
+    const cleanedSessions = sessions.map(session => {
+        const filteredAnswers = session.answers.filter(ans =>
+            validIds.includes(ans.questionId.toString())
+        );
+
+        // return a new session object with filtered answers (keeping other props)
+        return { ...session.toObject(), answers: filteredAnswers };
+    });
+
+    res.status(200).json({ quiz, sessions: cleanedSessions });
+});
+
 const quizController = {
     getQuizzes,
     getQuiz,
@@ -285,7 +332,8 @@ const quizController = {
     updateQuestion,
     deleteQuestion,
     updateQuizStatus,
-    countQuizzes
+    countQuizzes,
+    getResponsesByQuizId
 }
 
 export default quizController;

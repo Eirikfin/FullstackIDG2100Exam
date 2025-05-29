@@ -10,10 +10,20 @@
     border: 1px solid var(--bg-darker-color);
     margin: 1rem 0;
     
-}
+    thead {
+        background-color: var(--bg-lighter-color);
+        border-bottom: 4px solid var(--bg-darker-color);
+    }
+    
+    tbody td {
+        padding: 0.8rem 1rem;
+        color: var(--text-color);
+        text-overflow: ellipsis;
+    }
 
-.table tr {
-    border-bottom: 3px solid var(--bg-lighter-color);
+    tr {
+        border-bottom: 3px solid var(--bg-lighter-color);
+    }
 }
 
 .label {
@@ -26,17 +36,6 @@
     vertical-align: middle;
     font-weight: 500;
     padding: 0.8rem 1rem;
-}
-
-thead {
-    background-color: var(--bg-lighter-color);
-    border-bottom: 4px solid var(--bg-darker-color);
-}
-
-tbody td {
-    padding: 0.8rem 1rem;
-    color: var(--text-color);
-    text-overflow: ellipsis;
 }
 
 .buttons {
@@ -59,7 +58,7 @@ tbody td {
     }
 
     &:disabled {
-        background-color: var(--gray);
+        background-color: var(--bg-contrast-color);
         color: var(--white);
         border-color: var(--gray);
 

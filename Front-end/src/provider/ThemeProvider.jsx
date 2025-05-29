@@ -16,7 +16,7 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   return (
-    <div className={theme}>
+    <div className={theme === 'dark' ? 'dark-mode' : ''}>
       <ThemeContext.Provider value={{ theme, toggle }}>
         {children}
       </ThemeContext.Provider>

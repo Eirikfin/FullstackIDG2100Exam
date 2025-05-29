@@ -8,7 +8,7 @@ const BaseLayout = ({ isHomePage = false, variant = '' }) => {
     return (
         <>
             <Header variant={variant} />
-            <main className={clsx(styles.cont, { [styles.margin]: !isHomePage })}>
+            <main className={clsx(styles.cont, { [styles.padding]: !isHomePage })}>
                 <Outlet />
             </main>
             <Footer />

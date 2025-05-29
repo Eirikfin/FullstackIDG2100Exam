@@ -14,6 +14,9 @@
     --gray: #{c.$gray-400};
     --white: #{c.$white};
     --contrast-color: #{c.$black}; 
+    --green: #{c.$green};
+    --red: #{c.$red};
+    --yellow: #{c.$yellow};
   }
   
 .dark-mode {
@@ -22,11 +25,13 @@
     --bg-darker-color: #{c.$darkGray-600};
     --bg-contrast-color: #{c.$darkGray-300};
     --text-color: #{c.$offWhite};
-    --accent-color: #{c.$purple};
-
+    --accent-color: #{c.$purple-muted};
     --gray: #{c.$gray-300};
     --white: #{c.$offWhite};
     --contrast-color: #{c.$white}; 
+    --green: #{c.$green};
+    --red: #{c.$red};
+    --yellow: #{c.$yellow};
 }
 
 * {
@@ -56,26 +61,27 @@ html, body {
     -ms-overflow-style: none;
 }
 
+main {
+    background-color: var(--bg-color);
+}
+
 h1, h2, h3, p {
+    color: var(--text-color);
     line-height: 1.5;
 }
 
 p, span {
     font-size: f.$font-base;
+    color: var(--text-color);
+}
+
+th {
+    color: var(--text-color);
 }
 
 button {
     font-family: f.$roboto;
     font-weight: f.$font-medium;
-}
-
-.main {
-    min-height: v.$coverHeight;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    padding: 0 4.8rem;
-    width: 100%;
 }
 
 .cont {

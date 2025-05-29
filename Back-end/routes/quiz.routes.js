@@ -21,6 +21,7 @@ router.delete("/:id/questions/:questionId", requireResearcher, quizController.de
 // get, update, and delete a quiz on id:
 router.get("/:id", optionalAuthenticateToken, optionalAuthorizeRoles('researcher'), quizController.getQuiz);
 router.delete("/:id", requireResearcher, quizController.deleteQuiz);
+router.get("/:id/responses", requireResearcher, quizController.getResponsesByQuizId);
 router.patch("/:id/cover", requireResearcher, uploadFile, quizController.updateQuizCover);
 router.patch('/:id/status', requireResearcher, quizController.updateQuizStatus);
 router.get("/", quizController.getQuizzes);

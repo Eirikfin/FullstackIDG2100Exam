@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import StimuliInput from "../StimuliInput/StimuliInput";
-import SelectCorrectAnswer from "../SelectCorrectAnswer/SelectCorrectAnswer";
-import styles from "@/pages/QuizEditorPage/QuizEditorPage.module.scss";
+import StimuliInput from "./StimuliInput/StimuliInput";
+import SelectCorrectAnswer from "./SelectCorrectAnswer/SelectCorrectAnswer";
+import styles from "../QuizEdit.module.scss";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -22,8 +22,45 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
     const [technical, setTechnical] = useState(question?.explaination?.technical ?? "");
     const [considerations, setConsiderations] = useState(question?.explaination?.considerations ?? "");
 
-    // const [initialData, setInitialData] = useState(null);
+    const [initialData, setInitialData] = useState(null);
 
+    // set initial data for tracking
+    useEffect(() => {
+        if (!initialData) {
+            setInitialData({
+                questionType,
+                questionText,
+                correctAnswer,
+                artifact1,
+                artifact2,
+                isAi1,
+                isAi2,
+                technical,
+                considerations,
+            });
+            }
+      }, []);
+      
+    const hasChanges = () => {
+        if (!initialData) return false;
+        
+        //  comparing the initial and (possibly) new values
+        const artifactsEqual = 
+            JSON.stringify(initialData.artifact1) === JSON.stringify(artifact1) &&
+            JSON.stringify(initialData.artifact2) === JSON.stringify(artifact2) &&
+            initialData.isAi1 === isAi1 &&
+            initialData.isAi2 === isAi2;
+      
+        return !(
+            initialData.questionType === questionType &&
+            initialData.questionText === questionText &&
+            initialData.correctAnswer === correctAnswer &&
+            artifactsEqual &&
+            initialData.technical === technical &&
+            initialData.considerations === considerations
+        );
+    };
+      
     const [required, setRequired] = useState(false);
     const [error, setError] = useState("");
 
@@ -93,22 +130,30 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
                 }
             );
 
-        const data = await response.json();
+            const data = await response.json();
 
-        // update question in parent
-        onSaveIdUpdate(id, data.question);
+            // update question in parent
+            onSaveIdUpdate(id, data.question);
 
-        console.log(response);
+            if (!response.ok) {
+                setError(data.error);
+                throw Error("Failed to submit question.");
+            }
 
-        if (!response.ok) {
-            setError(data.error);
-            throw Error("Failed to submit question.");
-        }
-
-            console.log(data);
+            setInitialData({
+                questionType,
+                questionText,
+                correctAnswer,
+                artifact1,
+                artifact2,
+                isAi1,
+                isAi2,
+                technical,
+                considerations,
+            });
             return true;
         } catch (err) {
-            console.log(err);
+            console.ERROR(err);
             return false;
         }
     };
@@ -205,7 +250,7 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
                 </>
                 )}
                 {error && <p>{error}</p>}
-                {!isClosed && <button onClick={addQuestion} disabled={!required}>Save</button>}
+                {!isClosed && <button onClick={addQuestion} disabled={!required || !hasChanges()}>Save</button>}
                 {!isClosed && (
                 <button
                     onClick={() => {
