@@ -5,6 +5,7 @@ import VerifyEmail from "./pages/AuthPages/Verification";
 import DashboardWrapper from "./pages/DashboardWrapper";
 import ProtectedRoute from "./components/ProtectedRoute"
 import QuizProvider from "./context/QuizProvider";
+import DashboardLayout from "./layouts/DashboardLayout";
 
 function App() {
   return (
@@ -32,7 +33,13 @@ function App() {
 					</ProtectedRoute>
 				}
 			/>
-
+			<Route path="settings" element={
+				<ProtectedRoute>
+					<DashboardLayout>
+						<Pages.SettingsPage/>
+					</DashboardLayout>
+				</ProtectedRoute>
+			}/>
 			<Route path="/editor/quiz" element={
 					<ProtectedRoute>
 						<BaseLayout variant="quizEditor" />

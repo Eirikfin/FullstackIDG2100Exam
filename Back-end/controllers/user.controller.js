@@ -100,11 +100,64 @@ const getOwnQuizzes = asyncHandler(async (req, res) => {
     return res.status(200).json({ data: quizzes });
 });
 
+//get a user by id:
+const getUserInfo = async (req, res) => {
+    try{
+        const user = await User.findById(req.user.userId);
+
+        if(!user){
+            return res.status(404).json({message: "User not found"});
+        }
+
+        const result = {
+            firstname: user.firstname,
+            lastname: user.lastname,
+            email: user.email,
+            role: user.role,
+            profilePicFilename: user.profilePicFilename
+        }
+
+
+        return res.status(200).json(result);
+
+    }catch(err){
+        return res.status(500).json({message: "Server error", error: err.message});
+    }
+}
+
+
+//update user profileImage
+const updateProfileImg = async (req, res) => {
+    try{
+
+    if(!req.file){
+        return res.status(400).json({message: "an image must be provided"})
+    }
+
+    const payload = {
+        profilePicFilename: req.file.path 
+    }
+
+    const user = await User.findByIdAndUpdate(req.user.userId, payload, {new: true});
+
+    if(!user){
+        return res.status(404).json({message: "User was not found."})
+    }
+
+    return res.status(200).json(user)
+    }catch(err){
+        return res.status(500).json({message: "Server error", error: err.message});
+    }
+
+}
+
 const userController = {
     banUser,
     getUsers,
     deleteUser,
-    getOwnQuizzes
+    getOwnQuizzes,
+    updateProfileImg,
+    getUserInfo,
 }
 
 export default userController;
