@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { userService } from '@/services';
 import QuizCard from "./components/QuizCard/QuizCard";
 import styles from './DashboardPage.module.scss';
+import UserArtifacts from "./components/userArtifacts/userArtifacts";
 
 const DashboardPage = () => {
     const { accessToken } = useAuth();
@@ -27,12 +28,19 @@ const DashboardPage = () => {
     };
 
     return (
+        <div>
         <section className={styles.cont}>
             {quizzes && quizzes.map((quiz) => {
                     return <QuizCard key={quiz._id} quiz={quiz} onDelete={handleDelete}/>
                 })
             }
         </section>
+
+        <section className={styles.cont}>
+            <h2>Artifacts:</h2>
+            <UserArtifacts accessToken={accessToken}/>
+        </section>
+        </div>
     )
 }
 
