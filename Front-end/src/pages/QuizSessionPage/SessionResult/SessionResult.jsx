@@ -80,7 +80,7 @@ export default function SessionResult() {
           <div>
             
           </div>
-          <Button onClick={() => navigate("/quizzes")} title={"Return to Quiizes"}/>
+          <Button onClick={() => navigate("/quizzes")} title={"Return to Quizzes"}/>
         </main>
         )}
         </div>

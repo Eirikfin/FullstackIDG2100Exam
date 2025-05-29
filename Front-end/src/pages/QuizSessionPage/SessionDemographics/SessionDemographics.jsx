@@ -66,7 +66,7 @@ export default function SessionDemographics() {
         aiFamiliarity={aiFamiliarity}
         setAiFamiliarity={setAiFamiliarity}
       />
-      <div>
+      <div className={styles.submit_btn}>
       <Button onClick={handleSubmit} title={"Submit"} />
       </div>
       {error && <p>{error}</p>}
