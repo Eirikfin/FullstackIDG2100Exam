@@ -1,8 +1,11 @@
 const baseUrl = import.meta.env.VITE_API_URL;
 
-const getWeeklyVisitors = async () => {
+const getWeeklyVisitors = async (accessToken) => {
     const response = await fetch(`${baseUrl}/api/v1/visit`, {
-        credentials: 'include'
+        method: 'GET',
+        headers: {
+            Authorization: `Bearer ${accessToken}`
+        },
     });
 
     if (!response.ok) {

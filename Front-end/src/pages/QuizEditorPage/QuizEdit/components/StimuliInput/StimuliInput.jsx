@@ -9,6 +9,7 @@ import clsx from "clsx";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 export default function StimuliInput({
+	id,
 	type,
 	artifact1,
 	artifact2,
@@ -66,8 +67,8 @@ export default function StimuliInput({
 		setArtifactWindow(true);
 	};
 
-
 	const handleUploadClick = (slot) => {
+		console.log("Clicked upload for", slot); // Add this
 		if (slot === "artifact1") {
 			fileInputRef1.current?.click();
 		} else if (slot === "artifact2") {
@@ -75,14 +76,14 @@ export default function StimuliInput({
 		} else if (slot === "isAi") {
 			fileInputRefIsAi.current?.click();
 		}
-	}
+	}	
 
 	if (type === "isAi")
 		return (
 			<div>
 				<div className={styles.buttons}>
 					{!isClosed && (<Button onClick={() => toggleArtifacts("artifact1")} title="Previous stimuli" style="square" size="small" />)}
-					{!isClosed && (<Button onClick={() => handleUploadClick("artifact1")} title="Upload new stimuli" style="square" size="small" variant="border" />)}
+					{!isClosed && (<Button onClick={() => handleUploadClick("isAi")} title="Upload new stimuli" style="square" size="small" variant="border" />)}
 				</div>
 				{artifactWindow && (
 				<SelectPreviousArtifact
@@ -108,18 +109,18 @@ export default function StimuliInput({
 					disabled={isClosed}
 				/>
 
-				<label htmlFor="isAiGenerated1">
+				<label htmlFor={`${id}-artifact1-checkbox`} className={styles.row}>
 					AI-generated
 					<input
-						id="isAiGenerated1"
-						name="isAiGenerated1"
+						id={`${id}-artifact1-checkbox`}
+						name={`${id}-artifact1-checkbox`}
 						type="checkbox"
 						checked={isAi1}
 						onChange={(e) => setIsAi1(e.target.checked)}
 						disabled={isClosed}
 					/>
 				</label>
-			</div>
+		</div>
 	);
 
 	if (type === "selectAi")
@@ -148,14 +149,16 @@ export default function StimuliInput({
 				style={{display: "none"}}
 				onChange={(e) => uploadArtifact(e, setArtifact1)}
 				/>
+
 				<div className={clsx(styles.artifact, { [styles.dashed]: !artifact1 })}>
 					{artifact1 && (<ArtifactRender artifact={artifact1} />)}
 				</div>
-				<label htmlFor="isAiGenerated">
+
+				<label htmlFor={`${id}-artifact1-checkbox`} className={styles.row}>
 					AI-generated
 					<input
-						id="isAiGenerated1"
-						name="isAiGenerated1"
+						id={`${id}-artifact1-checkbox`}
+						name={`${id}-artifact1-checkbox`}
 						type="checkbox"
 						checked={isAi1}
 						onChange={(e) => setIsAi1(e.target.checked)}
@@ -188,17 +191,18 @@ export default function StimuliInput({
 				<div className={clsx(styles.artifact, { [styles.dashed]: !artifact2 })}>
 					{artifact2 && (<ArtifactRender artifact={artifact2} />)}
 				</div>
-				<label htmlFor="isAiGenerated">
+				<label htmlFor={`${id}-artifact2-checkbox`} className={styles.row}>
 					AI-generated
 					<input
-						id="isAiGenerated1"
-						name="isAiGenerated1"
+						id={`${id}-artifact2-checkbox`}
+						name={`${id}-artifact2-checkbox`}
 						type="checkbox"
 						checked={isAi2}
 						onChange={(e) => setIsAi2(e.target.checked)}
 						disabled={isClosed}
 					/>
 				</label>
+
 			</div>
 			</div>
 			{error && <p>{error}</p>}

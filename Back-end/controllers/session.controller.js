@@ -168,3 +168,43 @@ export async function addSessionEmail(req, res) {
         res.status(500).json({ message: 'Server error' });
     }
 }
+
+
+export const QuizResultsForParticipant = async (req, res) => {
+    try{
+        const sessions = await Session.find({quizId: req.params.id});
+
+        if(sessions.length === 0){
+            return res.status(204).json({ message: "no Participants has answered yet" });
+        }
+
+
+        let correctAnswers = 0;
+        let totalAnswers = 0;
+        sessions.forEach(session => {
+            session.answers.forEach(answer => {
+                if(answer.isCorrect){
+                    correctAnswers++
+                }
+            
+            }) 
+                totalAnswers += session.answers.length
+        })
+
+        const averageScore = (correctAnswers / totalAnswers) * 100;
+
+        const response = {
+            participants: sessions.length,
+            totalAnswers: totalAnswers,
+            correctAnswers: correctAnswers,
+            averageScore: Number(averageScore.toFixed(2))
+        }
+
+        return res.status(200).json(response)
+
+
+
+    }catch(err){
+        return res.status(500).json({ message: "Server error", error: err.message});
+    }
+}

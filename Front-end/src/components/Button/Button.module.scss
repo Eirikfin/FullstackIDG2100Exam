@@ -19,6 +19,12 @@
 
     &:disabled {
         background-color: var(--bg-contrast-color);
+        border: none;
+        color: var(--white);
+    }
+
+    &:disabled:hover {
+        filter: none;
     }
 }
 

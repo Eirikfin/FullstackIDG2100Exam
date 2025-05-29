@@ -72,12 +72,14 @@ const updateQuizStatus = async (accessToken, quizId, status) => {
     return await response.json();
 }
 
-const getQuizzesCount = async () => {
+const getQuizzesCount = async (accessToken) => {
     const url = `${baseUrl}/api/v1/quizzes/count`;
 
     const response = await fetch(url, {
         method: 'GET',
-        credentials: 'include'
+        headers: {
+            Authorization: `Bearer ${accessToken}`
+        },
     });
 
     if (!response.ok) {

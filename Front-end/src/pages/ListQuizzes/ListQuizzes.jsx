@@ -2,13 +2,13 @@
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import styles from './ListQuizzes.module.scss';
+import LoadingSpinner from '@/components/LoadingSpinner';
 
-// grabs the researchers from the database and uses it to render their profile
-export default function ResearcherProfile() {
-    const { id } = useParams();
+export default function ListQuizzes() {
     const [quizzes, setQuizzes] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const { id } = useParams();
 
     useEffect(() => {
         async function loadQuizzes() {
@@ -27,7 +27,7 @@ export default function ResearcherProfile() {
         loadQuizzes();
     }, [id]);
 
-    if (loading) return <p>Loading profile, hold on..</p>;
+    if (loading) return <LoadingSpinner />;
     if (error) return <p className={styles.error}>Error: {error}</p>;
 
 return (

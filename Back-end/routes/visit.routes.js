@@ -1,4 +1,5 @@
 import express from 'express';
+import { authorizeRoles, authenticateToken } from "../middleware/auth.js";
 import visitController from "../controllers/visit.controller.js"
 
 const router = express.Router();
@@ -32,7 +33,7 @@ const router = express.Router();
  *                   type: string
  *                   example: "Server error"
  */
-router.get('/', visitController.getWeeklyVisitors);
+router.get('/', authenticateToken, authorizeRoles('admin'), visitController.getWeeklyVisitors);
 
 /**
  * @swagger
@@ -67,3 +68,5 @@ router.get('/', visitController.getWeeklyVisitors);
 router.post('/new', visitController.addAndUpdateVisitor);
 
 export default router;
+
+

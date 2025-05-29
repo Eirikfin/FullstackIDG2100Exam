@@ -2,6 +2,7 @@ import express from 'express';
 import { promoteUser } from "../controllers/user.controller.js";
 import { authorizeRoles, authenticateToken } from "../middleware/auth.js";
 import userController from "../controllers/user.controller.js"
+import { uploadFile } from '../middleware/fileUpload.js';
 
 const router = express.Router();
 
@@ -313,5 +314,11 @@ router.get('/', userController.getUsers);
  *         description: Server error
  */
 router.get('/me/quizzes', authenticateToken, authorizeRoles('researcher'), userController.getOwnQuizzes);
+
+//update profile img:
+router.patch('/profileimg/new', authenticateToken, uploadFile, userController.updateProfileImg)
+
+//retrives users info:
+router.get('/userinfo', authenticateToken, userController.getUserInfo);
 
 export default router;

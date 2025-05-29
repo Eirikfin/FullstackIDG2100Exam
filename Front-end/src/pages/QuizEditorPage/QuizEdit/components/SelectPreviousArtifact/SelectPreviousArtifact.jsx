@@ -78,7 +78,7 @@ export function SelectPreviousArtifact({ setArtifact, setArtifactWindow }) {
 				key={item._id}
 				>
 				<ArtifactRender artifact={item.artifact} />
-				<p>{item.artifact.name}</p>
+				<p className={styles.name}>{item.artifact.name}</p>
 				</div>
 			))}
 			<br />

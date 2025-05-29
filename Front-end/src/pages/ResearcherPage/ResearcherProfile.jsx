@@ -2,6 +2,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import styles from './researcherPage.module.scss';
+import LoadingSpinner from '@/components/LoadingSpinner';
 
 // grabs the researchers from the database and uses it to render their profile
 export default function ResearcherProfile() {
@@ -36,7 +37,7 @@ export default function ResearcherProfile() {
     }, [id]);
 
     // stops code execution if profile is still loading, there is an error or the researcher wasn't found
-    if (loading) return <p>Loading profile, hold on..</p>;
+    if (loading) return <LoadingSpinner />;
     if (error) return <p className={styles.error}>Error: {error}</p>;
     if (!researcher) return <p>Researcher not found</p>;
 
