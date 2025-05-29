@@ -2,52 +2,91 @@ import Quiz from "../models/quiz.model.js";
 import Session from "../models/session.model.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
+// export const getQuizzes = async (req, res, next) => {
+//     try {
+//         const { researcherId, published, sortBy = "-responseCount", limit } = req.query;
 
-export const getQuizzes = async (req, res, next) => {
-    try {
-        const { researcherId, published, sortBy = "-responseCount", limit } = req.query;
+//         const match = {};
+//         if (researcherId) match.researcherId = researcherId;
+//         if (published !== undefined) match.published = published === "true";
 
-        const match = {};
-        if (researcherId) match.researcherId = researcherId;
-        if (published !== undefined) match.published = published === "true";
+//         const pipeline = [
+//             { $match: match },
+//             {
+//                 $lookup: {
+//                     from: "sessions",
+//                     localField: "_id",
+//                     foreignField: "quizId",
+//                     as: "responses"
+//                 }
+//             },
+//             {
+//                 $addFields: {
+//                     responseCount: { $size: "$responses" }
+//                 }
+//             },
+//             {
+//                 $project: { responses: 0 }
+//             }
+//         ];
 
-        const pipeline = [
-            { $match: match },
-            {
-                $lookup: {
-                    from: "sessions",
-                    localField: "_id",
-                    foreignField: "quizId",
-                    as: "responses"
-                }
-            },
-            {
-                $addFields: {
-                    responseCount: { $size: "$responses" }
-                }
-            },
-            {
-                $project: { responses: 0 }
+//         if (sortBy) {
+//             const dir = sortBy.startsWith("-") ? -1 : 1;
+//             const field = sortBy.replace(/^[-+]/, "");
+//             pipeline.push({ $sort: { [field]: dir } });
+//         }
+
+//         if (limit != null) {
+//             pipeline.push({ $limit: parseInt(limit, 10) });
+//         }
+
+//         const quizzes = await Quiz.aggregate(pipeline);
+//         res.json({ quizzes });
+//     } catch (err) {
+//         next(err);
+//     }
+// };
+
+const getQuizzes = asyncHandler(async (req, res, next) => {
+    const { researcherId, sortBy = "-responseCount", limit } = req.query;
+
+    // always only published quizzes
+    const match = { status: "published" };
+    if (researcherId) match.researcherId = researcherId;
+
+    const pipeline = [
+        { $match: match },
+        {
+            $lookup: {
+                from: "sessions",
+                localField: "_id",
+                foreignField: "quizId",
+                as: "responses"
             }
-        ];
-
-        if (sortBy) {
-            const dir = sortBy.startsWith("-") ? -1 : 1;
-            const field = sortBy.replace(/^[-+]/, "");
-            pipeline.push({ $sort: { [field]: dir } });
+        },
+        {
+            $addFields: {
+                responseCount: { $size: "$responses" }
+            }
+        },
+        {
+            $project: { responses: 0 }
         }
+    ];
 
-        if (limit != null) {
-            pipeline.push({ $limit: parseInt(limit, 10) });
-        }
-
-        const quizzes = await Quiz.aggregate(pipeline);
-        res.json({ quizzes });
-    } catch (err) {
-        next(err);
+    if (sortBy) {
+        const dir = sortBy.startsWith("-") ? -1 : 1;
+        const field = sortBy.replace(/^[-+]/, "");
+        pipeline.push({ $sort: { [field]: dir } });
     }
-};
 
+    if (limit != null) {
+        pipeline.push({ $limit: parseInt(limit, 10) });
+    }
+
+    const quizzes = await Quiz.aggregate(pipeline);
+    res.json({ quizzes });
+});
 
 // get a quiz from id, but check if it is either public (for viewers) or is fetched from an authorized researcher
 const getQuiz = asyncHandler(async (req, res) => {
