@@ -13,6 +13,7 @@ export default function SessionResult() {
     const [error, setError] = useState("");
     const [sessionResult, setSessionResult] = useState({})
     const [questions, setQuestions] = useState([]);
+    const [averageResult, setAverageResult] = useState({});
     //variables:
     const {quizId, sessionId} = useParams();
     const quiz = useContext(QuizContext);
@@ -64,6 +65,27 @@ export default function SessionResult() {
         fetchData();
     }, [sessionId]);
 
+    //setting avarage results:
+    useEffect(() => {
+        const fetchData = async () => {
+            try{
+                const response = await fetch(`${apiUrl}/api/v1/session/all/quiz/${quizId}`);
+
+                const data = await response.json();
+
+                if(!response.ok){
+                    setError(data.message)
+                    throw Error(data.error || "failed to get session average")
+                }
+
+                setAverageResult(data)
+            }catch(err){
+                console.log(err)
+            }
+        }
+        fetchData();
+    }, [quizId])
+
     //set inactivity timer:
     InactivityRedirect(sessionId, quizId);
     return (
@@ -73,6 +95,7 @@ export default function SessionResult() {
         <main>
           <div>
             <p>you got {sessionResult.correctAnswers} out of {sessionResult.totalAnswers} questions correct.</p>
+            <p>Average score was {averageResult?.averageScore}% out of {averageResult?.participants} participants.</p>
             <p>Time taken to finish: {sessionResult.totalTime} seconds.</p>
           </div>
           {sessionResult.answers?.map((answer, index) => {

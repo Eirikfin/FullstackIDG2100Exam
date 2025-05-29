@@ -4,7 +4,7 @@ import { InactivityRedirect } from "@/hooks/inactivity";
 import { QuizContext } from "@/context/QuizContext";
 import Button from "@/components/Button/Button";
 import styles from './quizFront.module.scss';
-
+import getDeviceType from "../../../utils/deviceType";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -22,7 +22,8 @@ export default function QuizFront() {
             const payload = {
                 quizId: quizId,
                 startTime: Date.now(),
-                status: "active"
+                status: "active",
+                deviceType: getDeviceType()
             }
 
             const response = await fetch(`${apiUrl}/api/v1/session/new`, {

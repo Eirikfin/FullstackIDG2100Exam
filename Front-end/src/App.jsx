@@ -5,6 +5,7 @@ import VerifyEmail from "./pages/AuthPages/Verification";
 import DashboardWrapper from "./pages/DashboardWrapper";
 import ProtectedRoute from "./components/ProtectedRoute"
 import QuizProvider from "./context/QuizProvider";
+import DashboardLayout from "./layouts/DashboardLayout";
 
 function App() {
   return (
@@ -12,12 +13,16 @@ function App() {
 		<Routes>
 			<Route path="/" element={<BaseLayout isHomePage={true} />}>
 				<Route index element={<Pages.Home />} />
+				
 			</Route>
 
 			<Route path="/" element={<BaseLayout />}>
 				<Route path="/quizzes" element={<Pages.ListQuizzes />} />
 				<Route path="/contributors" element={<Pages.ResearchersPage />} />
-			<Route path="/researcher/:id" element={<Pages.ResearcherProfile />} />
+				<Route path="/researcher/:id" element={<Pages.ResearcherProfile />} />
+					<Route path="*" element={<Pages.NotFound/>
+				
+				} />
 			</Route>
 
 			<Route path="/login" element={<Pages.Login />} />
@@ -32,13 +37,18 @@ function App() {
 					</ProtectedRoute>
 				}
 			/>
-
+			<Route path="settings" element={
+				<ProtectedRoute>
+					<DashboardLayout>
+						<Pages.SettingsPage/>
+					</DashboardLayout>
+				</ProtectedRoute>
+			}/>
 			<Route path="/editor/quiz" element={
 					<ProtectedRoute>
 						<BaseLayout variant="quizEditor" />
 					</ProtectedRoute>
-				}
-			>
+				}>
 				<Route path="new" element={<Pages.QuizEdit />} />
 				<Route path=":quizId" element={<Pages.QuizEdit />} />
 				<Route path=":quizId/analytics" element={<Pages.QuizAnalytics />} />
@@ -52,6 +62,8 @@ function App() {
 					<Route path="session/:sessionId/results" element={<Pages.SessionResult/>}/>
 				</Route>
 			</Route>
+		
+		
 		</Routes>
     </BrowserRouter>
   );

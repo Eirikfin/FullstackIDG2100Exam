@@ -1,5 +1,5 @@
 import express from "express";
-import { addAnswer, addDemoGraphics, createSession, abandonSession, getParticipantResults, addSessionEmail } from "../controllers/session.controller.js";
+import { addAnswer, addDemoGraphics, createSession, abandonSession, getParticipantResults, addSessionEmail, QuizResultsForParticipant } from "../controllers/session.controller.js";
 import validateSession from "../validators/newSession-validator.js";
 
 
@@ -355,5 +355,7 @@ router.get("/:id/result", getParticipantResults);
  *                   example: "Server error"
  */
 router.post('/:id/email', addSessionEmail);
+
+router.get('/all/quiz/:id', QuizResultsForParticipant);
 
 export default router;

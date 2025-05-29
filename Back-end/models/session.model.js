@@ -15,7 +15,7 @@ const sessionSchema = mongoose.Schema({
     // when they started and ended the quiz
     startTime: {type: Number},
     endTime: {type: Number},
-
+    deviceType: {type: String},
     //state of session
     status: {
         type: String,
