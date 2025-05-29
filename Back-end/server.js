@@ -4,6 +4,8 @@ import { fileURLToPath } from 'url';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import cookieParser from "cookie-parser";
+import swaggerUi from 'swagger-ui-express';
+import swaggerJSDoc from "swagger-jsdoc";
 import dbConnect from "./utils/db.js";
 import requestLogger from "./middleware/requestLogger.js";
 import { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes, requestLogRoutes, sessionRoutes, researcherRoutes } from './routes/index.js';
@@ -33,6 +35,27 @@ app.use(cors({
 }));
 
 app.options('*', cors());
+
+
+//swagger config:
+const swaggerOptions = {
+    definition: {
+        openapi: '3.0.0',
+        info: {
+            title: 'Fullstack Exam',
+            version: '1.0.0',
+            description: 'Documentation of routes for our quiz API for fullstack exam',
+        },
+    },
+    apis: ['./routes/*.js']
+}
+
+const swaggerSpec = swaggerJSDoc(swaggerOptions);
+
+
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+
 app.get("/", (req, res) => {res.send("API is Live!")});
 
 // log every API request
