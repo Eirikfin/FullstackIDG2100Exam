@@ -12,13 +12,13 @@ const DashboardWrapper = () => {
 	if (!user) return <Navigate to="/login" replace />;
 
 	// show some page if not verified by Admin yet (still thinking ab how it should look...)
-	// if (user.role === 'visitor') {
-	// 	return (
-	// 		<div>
-	// 		  You need to be verified to access this area.
-	// 		</div>
-	// 	);
-	// }
+	if (user.role === 'visitor') {
+		return (
+			<div>
+			  You need to be verified to access this area.
+			</div>
+		);
+	}
 
 	return (
 		<DashboardLayout role={user.role}>

@@ -20,7 +20,7 @@ return (
                         <div className={`${styles.bar} ${isCorrect ? styles.correct : ''}`}>
                         <div className={styles.fill} style={{ width: `${percentage}%` }} />
                             <span className={styles.bar__label}>{answer}</span>
-                            <span className={styles.bar__label}>{percentage}%</span>
+                            <span className={styles.bar__label}>{isNaN(percentage) ? "N/A" : `${percentage}%`}</span>
                         </div>
                     </div>                      
                 );
