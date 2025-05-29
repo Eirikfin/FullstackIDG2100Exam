@@ -39,41 +39,22 @@
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
-		gap: 1.2rem;
+		gap: 1.6rem;
 	}
-}
-
-.statement {
-	display: flex;
-	flex-direction: column;
-	// background-color: var(--bg-darker-color);
-	width: 100%;
-	// height: fit-content;
-	color: var(--text-color);
-	padding: 1.2rem;
 }
 
 .buttons {
 	display: flex;
-	gap: 0.8rem;
+	gap: 1rem;
 }
 
 .button {
 	position: relative;
-	background-color: var(--accent-color);
-	color: white;
+	border: var(--white) 1px solid;
 	padding: 0.6rem 0.8rem;
-	border-radius: 4rem;
-	border: white 1px solid;
 
 	&:after {
-		content: '';
-		position: absolute;
-		z-index: -1;
-		inset: 0;
-		border-radius: inherit;
-		opacity: 0.6;
-		box-shadow: 0 0 0.6rem 0.4rem var(--accent-color);
+		@include m.glow();
 	}
 }
 
@@ -91,6 +72,12 @@
 }
 
 .section {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	color: var(--text-color);
+	padding: 1.2rem;
+
 	&__cards {
 		padding: 2.4rem 0;
 		background-color: var(--bg-darker-color);
@@ -98,4 +85,12 @@
 }
 .text {
 	width: 75ch;
+}
+
+.contact {
+	margin-top: 0.4rem;
+}
+
+.email {
+	color: var(--accent-color);
 }

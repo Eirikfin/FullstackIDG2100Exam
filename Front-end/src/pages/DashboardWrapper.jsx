@@ -15,7 +15,7 @@ const DashboardWrapper = () => {
 	if (user.role === 'visitor') {
 		return (
 			<div>
-			  You need to be verified to access this area.
+				You need to be verified to access this area.
 			</div>
 		);
 	}

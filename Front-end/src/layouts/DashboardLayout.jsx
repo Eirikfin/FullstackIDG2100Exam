@@ -17,7 +17,6 @@ const DashboardLayout = ({ children, role }) => {
                     </main>
                 </div>
             </div>
-            <Footer />
         </>
     );
 };
