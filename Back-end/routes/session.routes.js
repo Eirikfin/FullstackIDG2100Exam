@@ -2,6 +2,7 @@ import express from "express";
 import { addAnswer, addDemoGraphics, createSession, abandonSession, getParticipantResults, addSessionEmail } from "../controllers/session.controller.js";
 import validateSession from "../validators/newSession-validator.js";
 
+
 const router = express.Router();
 
 //start a participant session:

@@ -1,4 +1,4 @@
-.page-container {
+/* .page-container {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -41,18 +41,18 @@
     gap: 10px;
 }
 
-/* .results-page-container table,
+.results-page-container table,
 th,
 td {
     border: 1px solid rgb(211, 210, 210);
     border-collapse: collapse;
     padding: 10px;
     text-align: center;
-} */
-/* 
+}
+
 main p {
     max-width: 40ch;
-} */
+}
 
 .error {
     color: rgb(245, 18, 18);
@@ -128,4 +128,4 @@ main p {
 .dark {
     background: #121212;
     color: rgb(248, 248, 248);
-}
+} */

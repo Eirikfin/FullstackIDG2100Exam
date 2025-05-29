@@ -26,12 +26,13 @@ const Header = ({ variant }) => {
 	}
 
 	const isQuizEditor = (variant === 'quizEditor');
+	const userRole = user ? user.role : '';
 
 	return (
 		<header className={styles.cont}>
 			<div className={styles.right}>
 				{!isDashboard && <Logo  link={isQuizEditor ? '/dashboard' : '/'} />}
-				{variant !== "quiz" && !isDashboard && <NavMenu isQuizEditor={isQuizEditor} />}
+				{variant !== "quiz" && !isDashboard && <NavMenu isQuizEditor={isQuizEditor} role={userRole}/>}
 			</div>
 	
 			<div className={styles.row}>

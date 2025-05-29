@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from "react"
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { quizService } from "@/services";
-import QuizQuestion from './components/QuizQuestion/QuizQuestion';
-import styles from "./QuizEditorPage.module.scss";
+import QuizQuestion from './components/QuizQuestion';
+import styles from "./QuizEdit.module.scss";
 import clsx from "clsx";
 
 const apiUrl = import.meta.env.VITE_API_URL;

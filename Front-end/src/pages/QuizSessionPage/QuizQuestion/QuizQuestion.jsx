@@ -77,7 +77,7 @@ export default function QuizQuestion() {
       setAnsweredQuestions((prev) => {
         const updated = [...prev, String(questionIndex)];
         //also store in localstorage:
-        localStorage.setItem("answeredQuestions", JSON.stringify(updated));
+        // localStorage.setItem("answeredQuestions", JSON.stringify(updated));
         return updated;
       });
 

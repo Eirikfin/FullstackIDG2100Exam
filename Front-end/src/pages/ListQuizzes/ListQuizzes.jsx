@@ -35,7 +35,7 @@ export default function ListQuizzes() {
                 <p>Click on a quiz to participate</p>
                 {quizzes.map(q => (
                     <div className='researcher-quizzes' key={q._id}>
-                        <Link to={`/quiz/${q._id}`}>{q.cover.title}</Link>
+                        <Link to={`/quizzes/${q._id}`}>{q.cover.title}</Link>
                     </div>
                 ))}
             </section>

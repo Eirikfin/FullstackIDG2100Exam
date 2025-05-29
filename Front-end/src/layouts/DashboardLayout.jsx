@@ -10,7 +10,7 @@ const DashboardLayout = ({ children, role }) => {
                 <DashboardMenu role={role} />
                 <div className={styles.col}>
                     <Header />
-                    <main className={styles.margin}>
+                    <main className={styles.padding}>
                         <div className={styles.admin__cont}>
                             { children }
                         </div>

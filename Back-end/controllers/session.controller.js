@@ -1,6 +1,7 @@
 import Session from "../models/session.model.js"
 import { sendQuizResultsEmail } from "../services/mailService.js";
 import Quiz from "../models/quiz.model.js";
+import asyncHandler from "../utils/asyncHandler.js";
 
 //starting a session
 export const createSession = async (req, res) => {

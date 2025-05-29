@@ -11,4 +11,6 @@ export { default as SessionDemographics} from './QuizSessionPage/SessionDemograp
 export { default as SessionResult} from './QuizSessionPage/SessionResult/SessionResult.jsx'
 export { default as ForgotPassword } from './AuthPages/ForgotPassword.jsx';
 export { default as ResetPassword } from './AuthPages/ResetPassword.jsx';
-export { default as QuizEditor } from './QuizEditorPage/QuizEditorPage.jsx'; 
+
+export { default as QuizEdit } from './QuizEditorPage/QuizEdit/QuizEdit.jsx'; 
+export { default as QuizAnalytics } from './QuizEditorPage/QuizAnalytics/QuizAnalytics.jsx'; 
