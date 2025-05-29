@@ -58,16 +58,13 @@ const quizSchema = mongoose.Schema({
             required: true,
             enum: ["isAi", "selectAi", "other"]
         },
-        //answer alternatives
-        Alternatives: [
-            { type: String }
-        ],
         //correct answer
         correctAnswer: {
             type: String,
             required: true
         },
         //explaination either after answer or end of quiz
+        // spelling error here, probably doesn't matter but just so we know
         explaination: {
             technical: { type: String }, //why we can see if its aigenerated
             considerations: { type: String } //implications 

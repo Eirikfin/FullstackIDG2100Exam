@@ -20,7 +20,7 @@
     height: 100%;
 
     &__focus {
-        color: var(--gradient-end);
+        color: var(--accent-color);
     }
 
     &__active {
@@ -36,7 +36,7 @@
     }
 
     &:hover {
-        color: var(--gradient-start);
+        color: var(--accent-color);
     }
 }
 

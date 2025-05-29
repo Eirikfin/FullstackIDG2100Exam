@@ -1,0 +1,26 @@
+.container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.artifact {
+    margin: 1.2rem 0;
+    width: 100%;
+    height: 200px;
+
+    &__cont {
+        width: 49%;
+        min-width: 49%;   
+    }
+
+    // & > * {
+    //     object-fit: cover;
+    //     width: 100%;
+    //     height: 100%;
+    // }
+}
+
+.dashed {
+    border: dashed 2px var(--bg-contrast-color);
+}

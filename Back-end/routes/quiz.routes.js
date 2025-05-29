@@ -2,7 +2,7 @@ import express from "express"
 import NewQuizValidator from "../validators/newQuiz.validator.js"
 import newQuestionValidator from "../validators/newQuestion.validator.js"
 import { uploadFile } from "../middleware/fileUpload.js"
-import { addQuestion, createQuiz, getQuiz, quizController } from "../controllers/quiz.controllers.js"
+import quizController from "../controllers/quiz.controllers.js"
 import { authenticateToken } from "../middleware/auth.js"
 import { getQuizzes } from "../controllers/quiz.controllers.js"
 import swaggerJSDoc from "swagger-jsdoc"
@@ -10,8 +10,6 @@ import swaggerJSDoc from "swagger-jsdoc"
 const router = express.Router();
 
 // router.get('/', quizController.getQuizzes);
-
-
 
 //creating a new Quiz:
 /**

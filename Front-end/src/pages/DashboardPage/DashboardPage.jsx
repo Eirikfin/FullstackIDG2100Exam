@@ -13,7 +13,6 @@ const DashboardPage = () => {
             try {
                 const res = await userService.getOwnQuizzes(accessToken);
                 setQuizzes(res.data);
-                console.log(quizzes);
             } catch (err) {
                 console.error(err);
             }
@@ -22,10 +21,15 @@ const DashboardPage = () => {
         getQuizzes()
     }, [accessToken]);
 
+    // remove quiz on client-side as well
+    const handleDelete = (deletedQuizId) => {
+        setQuizzes((prevQuizzes) => prevQuizzes.filter(q => q._id !== deletedQuizId));
+    };
+
     return (
         <section className={styles.cont}>
             {quizzes && quizzes.map((quiz) => {
-                    return <QuizCard quiz={quiz} />
+                    return <QuizCard key={quiz._id} quiz={quiz} onDelete={handleDelete}/>
                 })
             }
         </section>

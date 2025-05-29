@@ -6,6 +6,7 @@ import { QuizContext } from "../../../context/QuizContext";
 import styles from './sessionResult.module.scss';
 import Button from "../../../components/Button/Button";
 const apiUrl = import.meta.env.VITE_API_URL;
+import SessionEmail from "./ResultEmail";
 
 export default function SessionResult() {
     //states
@@ -43,10 +44,25 @@ export default function SessionResult() {
     
     //set questions
     useEffect(() => {
-        if(quiz?.questions){
-        setQuestions(quiz.questions)
+        const fetchData = async () => {
+            try{
+                const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/result`)
+
+                const data = await response.json();
+
+                if(!response.ok){
+                    setError(data.message);
+                    throw Error(data.error || "failed to fetch results");
+                }
+                console.log(data);
+                setSessionResult(data);
+            }catch(err){
+                console.log(err)
+            }
         }
-    }, [quiz]);
+
+        fetchData();
+    }, [sessionId]);
 
     //set inactivity timer:
     InactivityRedirect(sessionId, quizId);
@@ -78,7 +94,7 @@ export default function SessionResult() {
           )}
           )}
           <div>
-            
+            <SessionEmail />
           </div>
           <Button onClick={() => navigate("/quizzes")} title={"Return to Quizzes"}/>
         </main>

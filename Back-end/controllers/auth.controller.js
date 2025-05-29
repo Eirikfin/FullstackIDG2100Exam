@@ -116,8 +116,8 @@ export function logout(_, res) {
 
 export function refresh(req, res) {
     const token = req.cookies.refreshToken;
-    if (!token)
-        return res.sendStatus(401);
+    
+    if (!token) return res.sendStatus(401);
 
     jwt.verify(token, REFRESH_TOKEN_SECRET, async (err, payload) => {
         if (err)

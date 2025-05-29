@@ -4,11 +4,11 @@ import Footer from '../components/Footer/Footer';
 import styles from './Layout.module.scss';
 import clsx from 'clsx';
 
-const BaseLayout = ({ isHomePage = false }) => {
+const BaseLayout = ({ isHomePage = false, variant = '' }) => {
     return (
         <>
-            <Header />
-            <main className={clsx(styles.cont, { [styles.margin]: !isHomePage })}>
+            <Header variant={variant} />
+            <main className={clsx(styles.cont, { [styles.padding]: !isHomePage })}>
                 <Outlet />
             </main>
             <Footer />

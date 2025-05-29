@@ -1,0 +1,99 @@
+@use "@/styles/_fonts.scss" as f;
+
+.cont {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2.4rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: center;
+    width: 800px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--bg-contrast-color);
+    padding: 1.8rem 2.4rem;
+    border-radius: 0.6rem;
+    // #4 taken from https://getcssscan.com/css-box-shadow-examples
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    margin: 0 auto;
+}
+
+.h1 {
+    font-size: f.$font-lg;
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+}
+
+
+.h2 {
+    font-size: f.$font-md;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+}
+  
+.subtitle {
+    font-size: f.$font-sm;
+    font-weight: 400;
+    color: var(--gray);
+}
+
+.bar {
+    position: relative;
+    width: 100%;
+    height: 2.4rem;
+    border: 1px solid var(--bg-contrast-color);
+    border-radius: 0.2rem;
+    display: flex;
+    align-items: center;
+    padding: 0 0.6rem;
+    overflow: hidden;
+    font-weight: 500;
+    background-color: var(--bg-color);
+    justify-content: space-between;
+
+    &__chart {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        width: 100%;
+        margin: 0.6rem 0;
+    }
+
+    &__label {
+        position: relative;
+        z-index: 1;
+    }    
+
+    &__row {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+}
+  
+.fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: var(--red);
+    z-index: 0;
+    transition: width 0.3s ease;
+}
+
+.correct .fill {
+    background-color: var(--green);
+}
+
+
+.row {
+    display: flex;
+    gap: 0.4rem;
+}
+

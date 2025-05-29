@@ -3,8 +3,8 @@
 .card {
     display: flex;
     flex-direction: column;
-    max-width: 12rem;
-    max-height: 12.8rem;
+    width: 12rem;
+    height: 12.8rem;
     background-color: var(--bg-color);
     border: 2px solid var(--bg-darker-color);
     border-radius: 0.4rem;
@@ -72,6 +72,11 @@
     }    
 }
 
+.row {
+    display: flex;
+    justify-content: space-between;
+}
+
 // .approve {
 //     background-color: c.$lightGreen;
 //     color: c.$green;
@@ -89,3 +94,28 @@
 //     color: c.$red;
 //     border: 2px solid c.$red;
 // }
+
+.menu {
+    display: flex;
+    border: none;
+    background: none;
+    border: none;
+
+    &__wrapper {
+        position: relative;
+        // bottom: 0;
+    }
+}
+
+.dots {
+    fill: var(--text-color);
+}
+
+.modal {
+    position: absolute;
+    background-color: var(--bg-color);
+    padding: 0.4rem;
+    border-radius: 0.4rem;
+    border: 2px solid var(--bg-darker-color);
+}
+
