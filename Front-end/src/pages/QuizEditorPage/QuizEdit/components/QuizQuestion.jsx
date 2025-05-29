@@ -10,7 +10,7 @@ import clsx from "clsx";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
-const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, onSaveIdUpdate }) => {
+const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, onSaveIdUpdate, totalQuestions }) => {
     const { quizId } = useParams();
     const { accessToken } = useAuth();
     // const navigate = useNavigate();
@@ -263,8 +263,8 @@ const QuizQuestion = ({ id, index, question, isCreated, status, deleteQuestion, 
                             className={styles.delete}
                             title="Delete"
                             onClick={() => setShowConfirmModal(true)}
+                            disabled={totalQuestions <= 1}
                         />
-
                     )}
                 </div>
             </div>

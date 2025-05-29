@@ -51,23 +51,6 @@ function QuizEditorPage() {
     const imgUrl = `${import.meta.env.VITE_API_URL}/${coverImg}`;
     const inputCoverImg = useRef(null);
 
-    // const isDraft = (status === 'draft');
-    // const [showPublishConfirm, setShowPublishConfirm] = useState(false);
-    // const isPublished = (status === 'published');
-    // const isClosed = (status === 'closed');
-
-    // const handleConfirmPublishToggle = () => {
-    //     setShowPublishConfirm(true);
-    // };
-  
-    // const handlePublishToggle = async () => {
-    //     const newStatus = isPublished ? 'closed' : 'published';
-    //     const success = await updateStatus(quizId, newStatus, setStatus);
-    //     if (success) {
-    //       setShowPublishConfirm(false);
-    //     }
-    // };
-
     // if quizId is in URL and the quiz wasn't newly created, fetch existing quiz
     useEffect(() => {
         if (!quizId || newlyCreated || !accessToken) {
@@ -343,6 +326,7 @@ function QuizEditorPage() {
                         isCreated={!!q._id} 
                         deleteQuestion={deleteQuestion} 
                         onSaveIdUpdate={updateQuestionId} 
+                        totalQuestions={questions.length}
                     />
                 ))}
 
