@@ -33,6 +33,7 @@ export default function SessionResult() {
                     setError(data.message);
                     throw Error(data.error || "failed to fetch results");
                 }
+
                 console.log(data);
                 setSessionResult(data);
             } catch (err) {
@@ -95,18 +96,16 @@ export default function SessionResult() {
         {sessionResult && (
         <main>
           <div className={styles.text_container}>
-            <p>you got {sessionResult.correctAnswers} out of {sessionResult.totalAnswers} questions correct.</p>
+            <p>You got {sessionResult.correctAnswers} out of {sessionResult.totalAnswers} questions correct.</p>
             <p>Average score was {averageResult?.averageScore}% out of {averageResult?.participants} participants.</p>
             <p>Time taken to finish: {sessionResult.totalTime} seconds.</p>
           </div>
           {sessionResult.answers?.map((answer, index) => {
             const question = questions[index];
 
-                        return (
-
-                            <div className={styles.card} key={index}>
-
-                <h2>Question {index + 1}: {question?.questionText || "question not found"}</h2>
+            return (
+                <div className={styles.card} key={index}>
+                <h2>Question {index + 1}</h2>
                 <p>Selected Answer: {answer.selectedAnswer}</p>
                 <p>Correct: {String(answer.isCorrect)}</p>
                 <h3>Technical explaination:</h3>
