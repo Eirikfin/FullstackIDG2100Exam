@@ -40,7 +40,7 @@ export default function SettingsPage() {
     return (
     <>
     
-    <p>{user?.email}</p>
+    <p>{user?.firstname} {user?.lastname}</p>
     <p>Role: {user?.role}</p>
     <div className={styles.container}>
     <ProfileImage accessToken={accessToken} user={user}/>
