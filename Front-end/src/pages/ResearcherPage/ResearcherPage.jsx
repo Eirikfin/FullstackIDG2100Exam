@@ -45,7 +45,7 @@ export default function ResearchersPage() {
                     {researchers.map(r => (
                         <div key={r._id} className={styles.researcherProfilePic}>
                             <Link to={`/researcher/${r._id}`}>
-                                <img src={`${import.meta.env.VITE_API_URL}/api/v1/uploads/${r.profilePicFilename.replace(/^\/?uploads\//, '')}`} alt={r.firstname} className={styles.researcherImage} />
+                                <img src={`${import.meta.env.VITE_API_URL}${r.profilePicFilename}`} alt={r.firstname} className={styles.researcherImage} />
                                 <h2>{r.firstname} {r.lastname}</h2>
                             </Link>
                             <p>{r.title}</p>

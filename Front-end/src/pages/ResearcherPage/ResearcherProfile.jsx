@@ -47,7 +47,7 @@ export default function ResearcherProfile() {
             <main className={styles.pageContainer}>
                 <div className={styles.researcherProfilePic}>
                 <img
-                    src={`${import.meta.env.VITE_API_URL}/api/v1/uploads/${researcher.profilePicFilename.replace(/^\/?uploads\//, '')}`}
+                    src={`${import.meta.env.VITE_API_URL}${researcher.profilePicFilename}`}
                     alt={researcher.firstname}
                     className={styles.researcherImage}
                 />

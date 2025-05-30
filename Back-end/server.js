@@ -79,8 +79,8 @@ app.use("/api/v1/request-log", requestLogRoutes);
 app.use('/api/v1/researchers', researcherRoutes);
 
 // publicly accessible uploads folder? hmmm
-/* app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); */
-app.use('/api/v1/uploads', uploadsRoutes);
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+// app.use('/api/v1/uploads', uploadsRoutes);
 
 app.use((err, req, res, next) => {
     console.error(err);
