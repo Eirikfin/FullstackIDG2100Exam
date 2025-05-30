@@ -109,3 +109,7 @@ button {
         margin: v.$titleMargin;
     }
 }
+
+input[type="checkbox"], input[type="radio"] {
+    accent-color: var(--accent-color);
+}
