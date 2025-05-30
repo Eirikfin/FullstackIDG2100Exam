@@ -61,8 +61,6 @@ function App() {
 					<Route path="session/:sessionId/results" element={<Pages.SessionResult/>}/>
 				</Route>
 			</Route>
-		
-		
 		</Routes>
     </BrowserRouter>
   );

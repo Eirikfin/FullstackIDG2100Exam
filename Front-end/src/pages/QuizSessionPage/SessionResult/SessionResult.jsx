@@ -92,7 +92,7 @@ export default function SessionResult() {
     return (
         <div className={styles.page}>
         
-        <h1>Results</h1>
+        <h1 className="title">Results</h1>
         {sessionResult && (
         <main>
           <div className={styles.text_container}>

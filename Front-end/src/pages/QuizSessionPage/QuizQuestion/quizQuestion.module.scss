@@ -1,19 +1,13 @@
+@use '@/styles/_fonts.scss' as f;
+
 .page{
      text-align: center;
-
-    p{
-        font-size: 2rem;
-        font-weight: bold;
-    }
-
     h3 {
         font-size: 1.5rem;
         font-weight: bold;
     }
    
-    h1{
-        font-size: 2.5rem;
-        font-weight: bolder;
+    h1 {
         text-transform: capitalize;
     }
 }
@@ -49,24 +43,33 @@
 .answer_btns{
     margin: 20px auto;
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 0.4rem;
 
-    button {
-        font-size: 2rem;
-        font-weight: bold;
-        height: 5rem;
-        width: 15rem;
-    }
+    // button {
+    //     font-size: 2rem;
+    //     font-weight: bold;
+    //     height: 5rem;
+    //     width: 15rem;
+    // }
 }
 
 .nav_btns{
+    margin: 20px auto;
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 0.4rem;
 
-     button{
-        font-size: 2rem;
-        font-weight: bold;
-        height: 5rem;
-        width: 15rem;
-     }
+    //  button{
+    //     font-size: 2rem;
+    //     font-weight: bold;
+    //     height: 5rem;
+    //     width: 15rem;
+    //  }
+}
+
+.subtitle {
+    font-size: f.$font-md;
+    font-weight: 400;
+    color: var(--gray);
 }
