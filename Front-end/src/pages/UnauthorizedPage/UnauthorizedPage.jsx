@@ -5,7 +5,7 @@ const UnauthorizedPage = () => {
     return (
         <div className={styles.wrapper}>
             <h1 className="title">401 - Unauthorized</h1>
-            <p>You do not have permission to access this page.</p>
+            <p className={styles.text}>You do not have permission to access this page.</p>
         </div>
     );
 };

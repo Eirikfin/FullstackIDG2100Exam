@@ -5,6 +5,7 @@ import { useQuizzes } from '@/hooks/useQuizzes';
 import HeroImage from './components/HeroImage';
 import LandingPageCards from './components/LandingPageCards/LandingPageCards';
 import Button from '@/components/Button/Button';
+import QuizCard from '@/components/QuizCard/QuizCard';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import styles from './HomePage.module.scss';
 import clsx from 'clsx';
@@ -61,11 +62,9 @@ const HomePage = () => {
 			</section>
 			<section className={styles.section}>
 				<h2 className='title'>Top quizzes</h2>
-				<p>Click on a quiz to participate</p>
+				<p className={styles.quiz__info}>Click on a quiz to participate</p>
 				{quizzes.map(q => (
-					<div className='researcher-quizzes' key={q._id}>
-					<Link to={`/quizzes/${q._id}`}>{q.cover.title} ({q.responseCount} participants)</Link>
-					</div>
+					<QuizCard key={q._id} quiz={q} />
 				))}
 			</section>
 			<section className={styles.section}>

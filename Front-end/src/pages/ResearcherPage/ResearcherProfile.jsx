@@ -1,6 +1,7 @@
 // Taken from Oblig 3, VulcanicLogic / Adrian
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import QuizCard from '@/components/QuizCard/QuizCard';
 import styles from './researcherPage.module.scss';
 import LoadingSpinner from '@/components/LoadingSpinner';
 
@@ -22,10 +23,11 @@ export default function ResearcherProfile() {
                 setResearcher(data1.researcher);
 
                 // checks if they have authored any quizzes, remember that the quizzes have to be published to be shown
-                const resQuizzes = await fetch(import.meta.env.VITE_API_URL + `/api/v1/quizzes?published=true&researcherId=${id}`);
+                const resQuizzes = await fetch(import.meta.env.VITE_API_URL + `/api/v1/quizzes?researcherId=${id}`);
                 if (!resQuizzes.ok) throw new Error(`HTTP ${resQuizzes.status}`);
                 const data2 = await resQuizzes.json();
                 setQuizzes(data2.quizzes || data2);
+                console.log(data2);
             } catch (e) {
                 console.error(e);
                 setError(e.message);
@@ -62,9 +64,7 @@ export default function ResearcherProfile() {
                         <p>{researcher.firstname} hasn't contributed to any quizzes yet</p>
                     ) : (
                         quizzes.map(q => (
-                            <div className={styles.researcherQuizzes} key={q._id}>
-                                <Link to={`${q._id}`}>{q.cover.title}</Link>
-                            </div>
+                            <QuizCard key={q._id} quiz={q} variant="researcher" />
                         ))
                     )}
                 </section>

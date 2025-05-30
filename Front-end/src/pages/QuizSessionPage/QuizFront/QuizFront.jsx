@@ -3,8 +3,9 @@ import { useNavigate, useParams } from "react-router-dom";
 import { InactivityRedirect } from "@/hooks/inactivity";
 import { QuizContext } from "@/context/QuizContext";
 import Button from "@/components/Button/Button";
+import getDeviceType from "@/utils/deviceType";
+import LoadingSpinner from "@/components/LoadingSpinner";
 import styles from './quizFront.module.scss';
-import getDeviceType from "../../../utils/deviceType";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -74,5 +75,5 @@ export default function QuizFront() {
         )
     }
 
-    return <p>Loading...</p>
+    return <LoadingSpinner />
 }

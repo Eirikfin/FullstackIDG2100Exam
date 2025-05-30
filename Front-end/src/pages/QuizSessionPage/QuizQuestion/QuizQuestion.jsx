@@ -1,10 +1,11 @@
 import { useContext, useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import Button from "../../../components/Button/Button";
 import { QuizContext } from "../../../context/QuizContext";
-import { useNavigate, useParams } from "react-router-dom";
-import { ArtifactRender } from "../../../components/ArtifactRender/ArtifactRender";
-import styles from "./quizQuestion.module.scss";
 import { InactivityRedirect } from "../../../hooks/inactivity";
+import { ArtifactRender } from "../../../components/ArtifactRender/ArtifactRender";
+import LoadingSpinner from "@/components/LoadingSpinner";
+import styles from "./quizQuestion.module.scss";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 //TODO:
@@ -149,7 +150,7 @@ export default function QuizQuestion() {
     }
   };
 
-  //if question has loaded: else display loading...
+  //if question has loaded: else display loading spinner
   return question ? (
     <div className={styles.page}>
       <p>
@@ -210,6 +211,6 @@ export default function QuizQuestion() {
       {error && <p>{error}</p>}
     </div>
   ) : (
-    <p>Loading...</p>
+    <LoadingSpinner />
   );
 }

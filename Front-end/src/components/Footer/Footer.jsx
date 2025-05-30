@@ -8,7 +8,7 @@ const Footer = ({ title, author }) => {
     return (
         <footer className={styles.cont}>
             {title && author && (<span className={styles.info}>{title} by {author}</span>)}
-            <span className={styles.info}>© 2025 Perceptix | footer yay</span>
+            <span className={styles.info}>© 2025 Perceptix | Raising AI-awareness with quizzes</span>
         </footer>
     )
 }
