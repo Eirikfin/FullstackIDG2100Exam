@@ -1,0 +1,12 @@
+@use "@/styles/_fonts.scss" as f;
+
+// .text {
+//     margin: 0.5rem;
+// }
+
+.link {
+    color: var(--accent-color);
+    font-size: f.$font-base;
+    font-weight: f.$font-semi;
+    text-decoration: none;
+}

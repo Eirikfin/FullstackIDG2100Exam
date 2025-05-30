@@ -1,6 +1,7 @@
 // Taken from Oblig 3, VulcanicLogic / Adrian
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import QuizCard from '@/components/QuizCard/QuizCard';
 import styles from './ListQuizzes.module.scss';
 import LoadingSpinner from '@/components/LoadingSpinner';
 
@@ -37,9 +38,7 @@ return (
       <p>Click on a quiz to participate</p>
       <div className={styles.quizList}>
         {quizzes.map(q => (
-          <div className={styles.researcherQuizzes} key={q._id}>
-            <Link to={`/quizzes/${q._id}`}>{q.cover.title}</Link>
-          </div>
+            <QuizCard key={q._id} quiz={q} />
         ))}
       </div>
     </section>

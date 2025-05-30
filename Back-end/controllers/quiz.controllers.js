@@ -1,16 +1,67 @@
 import Quiz from "../models/quiz.model.js";
 import Session from "../models/session.model.js";
 import asyncHandler from "../utils/asyncHandler.js";
+import mongoose from "mongoose";
+
+// const getQuizzes = asyncHandler(async (req, res, next) => {
+//     const { researcherId, sortBy = "-responseCount", limit } = req.query;
+
+//     // always only published quizzes
+//     const match = { status: "published" };
+
+//     // need to turn string to ObjectId to compare
+//     if (researcherId) {
+//         match.researcherId = mongoose.Types.ObjectId.createFromHexString(researcherId);
+//     }
+
+//     const pipeline = [
+//         { $match: match },
+//         {
+//             $lookup: {
+//                 from: "sessions",
+//                 localField: "_id",
+//                 foreignField: "quizId",
+//                 as: "responses"
+//             }
+//         },
+//         {
+//             $addFields: {
+//                 responseCount: { $size: "$responses" }
+//             }
+//         },
+//         {
+//             $project: { responses: 0 }
+//         }
+//     ];
+
+//     if (sortBy) {
+//         const dir = sortBy.startsWith("-") ? -1 : 1;
+//         const field = sortBy.replace(/^[-+]/, "");
+//         pipeline.push({ $sort: { [field]: dir } });
+//     }
+
+//     if (limit != null) {
+//         pipeline.push({ $limit: parseInt(limit, 10) });
+//     }
+
+//     const quizzes = await Quiz.aggregate(pipeline);
+//     res.json({ quizzes });
+// });
 
 const getQuizzes = asyncHandler(async (req, res, next) => {
     const { researcherId, sortBy = "-responseCount", limit } = req.query;
 
     // always only published quizzes
     const match = { status: "published" };
-    if (researcherId) match.researcherId = researcherId;
+
+    // need to turn string to ObjectId to compare
+    if (researcherId) {
+        match.researcherId = new mongoose.Types.ObjectId(`${researcherId}`)
+    }
 
     const pipeline = [
         { $match: match },
+
         {
             $lookup: {
                 from: "sessions",
@@ -19,13 +70,42 @@ const getQuizzes = asyncHandler(async (req, res, next) => {
                 as: "responses"
             }
         },
+
         {
             $addFields: {
                 responseCount: { $size: "$responses" }
             }
         },
+
+        // lookup user data from 'users' collection by matching researcherId to _id
         {
-            $project: { responses: 0 }
+            $lookup: {
+                from: "users",
+                localField: "researcherId",
+                foreignField: "_id",
+                as: "user"
+            }
+        },
+
+        { $unwind: "$user" },
+
+        {
+            // list fields to exclude (don't include responses either)
+            $project: {
+                responses: 0,  
+                "user.password": 0,
+                "user.email": 0,
+                "user.username": 0,
+                "user.role": 0,
+                "user.profilePicFilename": 0,
+                "user.isVerified": 0,
+                "user.isBanned": 0,
+                "user.verificationToken": 0,
+                "user.createdAt": 0,
+                "user.updatedAt": 0,
+                "__v": 0,       
+                "user._id": 0
+            }
         }
     ];
 
