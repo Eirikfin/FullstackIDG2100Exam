@@ -2,6 +2,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import QuizCard from '@/components/QuizCard/QuizCard';
+import Button from '@/components/Button/Button';
 import styles from './researcherPage.module.scss';
 import LoadingSpinner from '@/components/LoadingSpinner';
 
@@ -12,22 +13,19 @@ export default function ResearcherProfile() {
     const [quizzes, setQuizzes] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [page, setPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const limit = 5;
 
+    // fetch researcher once when ID changes
     useEffect(() => {
-        async function loadProfile() {
+        async function loadResearcher() {
+            setLoading(true);
             try {
-                // Find the researchers and quizzes by id
-                const resResearcher = await fetch(import.meta.env.VITE_API_URL + `/api/v1/researchers/${id}`);
-                if (!resResearcher.ok) throw new Error(`HTTP ${resResearcher.status}`);
-                const data1 = await resResearcher.json();
-                setResearcher(data1.researcher);
-
-                // checks if they have authored any quizzes, remember that the quizzes have to be published to be shown
-                const resQuizzes = await fetch(import.meta.env.VITE_API_URL + `/api/v1/quizzes?researcherId=${id}`);
-                if (!resQuizzes.ok) throw new Error(`HTTP ${resQuizzes.status}`);
-                const data2 = await resQuizzes.json();
-                setQuizzes(data2.quizzes || data2);
-                console.log(data2);
+                const res = await fetch(`${import.meta.env.VITE_API_URL}/api/v1/researchers/${id}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                setResearcher(data.researcher);
             } catch (e) {
                 console.error(e);
                 setError(e.message);
@@ -35,8 +33,29 @@ export default function ResearcherProfile() {
                 setLoading(false);
             }
         }
-        loadProfile();
+        loadResearcher();
     }, [id]);
+
+    // fetch quizzes when page or ID changes
+    useEffect(() => {
+        async function loadQuizzes() {
+            setLoading(true);
+            try {
+                const res = await fetch(`${import.meta.env.VITE_API_URL}/api/v1/quizzes?researcherId=${id}&page=${page}&limit=${limit}`);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                setQuizzes(data.quizzes || []);
+                setTotalPages(data.totalPages || 1);
+            } catch (e) {
+                console.error(e);
+                setError(e.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+        loadQuizzes();
+    }, [id, page]);
+
 
     // stops code execution if profile is still loading, there is an error or the researcher wasn't found
     if (loading) return <LoadingSpinner />;
@@ -46,30 +65,42 @@ export default function ResearcherProfile() {
     // renders the researcher profile
     return (
         <div>
-            <main className={styles.pageContainer}>
+            <main className={''}>
                 <div className={styles.researcherProfilePic}>
-                <img
-                    src={`${import.meta.env.VITE_API_URL}${researcher.profilePicFilename}`}
-                    alt={researcher.firstname}
-                    className={styles.researcherImage}
-                />
-                <h1>{researcher.firstname} {researcher.lastname}</h1>
-                <h2>{researcher.title}</h2>
-                <p>{researcher.description}</p>
+                    <img
+                        src={`${import.meta.env.VITE_API_URL}${researcher.profilePicFilename}`}
+                        alt={researcher.firstname}
+                        className={styles.img}
+                    />
+
+                    <div className={styles.col}>
+                        <span className={styles.researcher__title}>Researcher</span>
+                        <h1 className='title'>{researcher.firstname} {researcher.lastname}</h1>
+                        <p>{researcher.description}</p>
+                    </div>
                 </div>
 
                 <section className={styles.pageContainer}>
-                    <h3>{researcher.firstname} has contributed to making these quizzes</h3>
+                    <h2 className='title'>{researcher.firstname}'s quizzes</h2>
                     {quizzes.length === 0 ? (
                         <p>{researcher.firstname} hasn't contributed to any quizzes yet</p>
                     ) : (
-                        quizzes.map(q => (
-                            <QuizCard key={q._id} quiz={q} variant="researcher" />
-                        ))
+                        <>
+                            <div className={styles.quizList}>
+                                {quizzes.map(q => (
+                                    <QuizCard key={q._id} quiz={q} />
+                                ))}
+                            </div>
+            
+                            <div className={styles.pagination}>
+                                <Button disabled={page === 1} onClick={() => setPage(prev => prev - 1)} title="prev" style="square" size="small" />
+                                <span>Page {page} of {totalPages}</span>
+                                <Button disabled={page === totalPages} onClick={() => setPage(prev => prev + 1)} title="next" style="square" size="small" variant="border" />
+                            </div>
+                        </>
+                    
                     )}
                 </section>
-
-                <Link to="/contributors">Back to all contributors</Link>
             </main>
         </div>
     );

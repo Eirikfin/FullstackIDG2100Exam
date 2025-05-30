@@ -14,27 +14,35 @@ export default function Signup() {
     const [email, setEmail] = useState("");
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
+    const [loading, setLoading] = useState(false);
+
     const usernameRegex = /^[a-zA-Z]{3,16}$/;
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     async function handleSubmit(e) {
         e.preventDefault();
+        if (loading) return; // prevent multiple submits
+
         setError("");
         setSuccess("");
+        setLoading(true);
 
-        if (!usernameRegex.test(username, firstname, lastname)) {
+        if (!usernameRegex.test(username) || !usernameRegex.test(firstname) || !usernameRegex.test(lastname)) {
             setError("Names must be 3-16 characters and only contain letters");
+            setLoading(false);
             return;
         }
 
         if (!passwordRegex.test(password)) {
             setError("Password must be at least 8 characters, include uppercase, lowercase, a number, and a special character");
+            setLoading(false);
             return;
         }
 
         if (!emailRegex.test(email)) {
             setError("Please enter a valid email address");
+            setLoading(false);
             return;
         }
 
@@ -55,6 +63,8 @@ export default function Signup() {
             setEmail("");
         } catch (err) {
             setError(err.message || "Signup failed");
+        } finally {
+            setLoading(false);
         }
     }
 
@@ -111,17 +121,26 @@ export default function Signup() {
 
                         <button
                             className={styles.button}
-                            type="submit">Sign up
+                            type="submit"
+                            disabled={loading}
+                        >
+                            {loading ? "Signing up..." : "Sign up"}
                         </button>
-                        <span className={styles.info}>Already have an account? <Link to="/login" className={styles.link}>Login</Link></span>
 
-                        {error && <div>{error}</div>}
-                        {success && <div style={{ color: "green" }}>{success}</div>}
+                        <span className={styles.info}>
+                            Already have an account? <Link to="/login" className={styles.link}>Login</Link>
+                        </span>
+
+                        {error && <div className={styles.error}>{error}</div>}
+                        {success && <div className={styles.success}>{success}</div>}
                     </form>
                 </div>
             </div>
-            {/* Image taken from Pixabay: https://pixabay.com/illustrations/ai-generated-cat-eye-feline-vision-8700383/ */}
-            <img className={clsx(styles.panel, styles.img)} src="/pixabay-popmelon-8700383_1280.jpg" alt="A close-up view of a cat's eye, showing a vertically slit pupil surrounded by a textured iris of turquoise and amber, with fine bluish-gray fur framing the lens." />
+            <img
+                className={clsx(styles.panel, styles.img)}
+                src="/pixabay-popmelon-8700383_1280.jpg"
+                alt="A close-up view of a cat's eye, showing a vertically slit pupil surrounded by a textured iris of turquoise and amber, with fine bluish-gray fur framing the lens."
+            />
         </div>
     );
 }

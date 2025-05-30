@@ -11,11 +11,12 @@ import mongoose from "mongoose";
 
 //     // need to turn string to ObjectId to compare
 //     if (researcherId) {
-//         match.researcherId = mongoose.Types.ObjectId.createFromHexString(researcherId);
+//         match.researcherId = new mongoose.Types.ObjectId(`${researcherId}`)
 //     }
 
 //     const pipeline = [
 //         { $match: match },
+
 //         {
 //             $lookup: {
 //                 from: "sessions",
@@ -24,13 +25,42 @@ import mongoose from "mongoose";
 //                 as: "responses"
 //             }
 //         },
+
 //         {
 //             $addFields: {
 //                 responseCount: { $size: "$responses" }
 //             }
 //         },
+
+//         // lookup user data from 'users' collection by matching researcherId to _id
 //         {
-//             $project: { responses: 0 }
+//             $lookup: {
+//                 from: "users",
+//                 localField: "researcherId",
+//                 foreignField: "_id",
+//                 as: "user"
+//             }
+//         },
+
+//         { $unwind: "$user" },
+
+//         {
+//             // list fields to exclude (don't include responses either)
+//             $project: {
+//                 responses: 0,  
+//                 "user.password": 0,
+//                 "user.email": 0,
+//                 "user.username": 0,
+//                 "user.role": 0,
+//                 "user.profilePicFilename": 0,
+//                 "user.isVerified": 0,
+//                 "user.isBanned": 0,
+//                 "user.verificationToken": 0,
+//                 "user.createdAt": 0,
+//                 "user.updatedAt": 0,
+//                 "__v": 0,       
+//                 "user._id": 0
+//             }
 //         }
 //     ];
 
@@ -49,19 +79,19 @@ import mongoose from "mongoose";
 // });
 
 const getQuizzes = asyncHandler(async (req, res, next) => {
-    const { researcherId, sortBy = "-responseCount", limit } = req.query;
-
-    // always only published quizzes
+    const { researcherId, sortBy = "-responseCount", page = 1, limit = 20 } = req.query;
     const match = { status: "published" };
 
-    // need to turn string to ObjectId to compare
     if (researcherId) {
-        match.researcherId = new mongoose.Types.ObjectId(`${researcherId}`)
+        match.researcherId = new mongoose.Types.ObjectId(researcherId);
     }
+
+    const skip = (parseInt(page, 10) - 1) * parseInt(limit, 10);
+    const sortDir = sortBy.startsWith("-") ? -1 : 1;
+    const sortField = sortBy.replace(/^[-+]/, "");
 
     const pipeline = [
         { $match: match },
-
         {
             $lookup: {
                 from: "sessions",
@@ -70,14 +100,11 @@ const getQuizzes = asyncHandler(async (req, res, next) => {
                 as: "responses"
             }
         },
-
         {
             $addFields: {
                 responseCount: { $size: "$responses" }
             }
         },
-
-        // lookup user data from 'users' collection by matching researcherId to _id
         {
             $lookup: {
                 from: "users",
@@ -86,13 +113,10 @@ const getQuizzes = asyncHandler(async (req, res, next) => {
                 as: "user"
             }
         },
-
         { $unwind: "$user" },
-
         {
-            // list fields to exclude (don't include responses either)
             $project: {
-                responses: 0,  
+                responses: 0,
                 "user.password": 0,
                 "user.email": 0,
                 "user.username": 0,
@@ -103,24 +127,38 @@ const getQuizzes = asyncHandler(async (req, res, next) => {
                 "user.verificationToken": 0,
                 "user.createdAt": 0,
                 "user.updatedAt": 0,
-                "__v": 0,       
+                "__v": 0,
                 "user._id": 0
+            }
+        },
+        {
+            $sort: { [sortField]: sortDir }
+        },
+        {
+            $facet: {
+                quizzes: [
+                    { $skip: skip },
+                    { $limit: parseInt(limit, 10) }
+                ],
+                totalCount: [
+                    { $count: "count" }
+                ]
             }
         }
     ];
 
-    if (sortBy) {
-        const dir = sortBy.startsWith("-") ? -1 : 1;
-        const field = sortBy.replace(/^[-+]/, "");
-        pipeline.push({ $sort: { [field]: dir } });
-    }
+    const result = await Quiz.aggregate(pipeline);
+    const quizzes = result[0].quizzes;
 
-    if (limit != null) {
-        pipeline.push({ $limit: parseInt(limit, 10) });
-    }
+    // find out how many documents matches the criteria so client-side know
+    const total = result[0].totalCount[0]?.count || 0;
 
-    const quizzes = await Quiz.aggregate(pipeline);
-    res.json({ quizzes });
+    res.json({
+        quizzes,
+        page: parseInt(page, 10),
+        totalPages: Math.ceil(total / limit),
+        total
+    });
 });
 
 // get a quiz from id, but check if it is either public (for viewers) or is fetched from an authorized researcher
