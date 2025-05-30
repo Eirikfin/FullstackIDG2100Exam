@@ -47,19 +47,43 @@ const banUser = asyncHandler(async (req, res) => {
     return res.status(200).json({ data: target });
 });
 
-// copied from Christine (Oblig 2)
 const getUsers = asyncHandler(async (req, res) => {
-    // find all users by id, but omit non-verfied accounts and fields that would be a security risk
-    const users = await User.find({
-        // role: { $ne: 'admin' },
-        isVerified: true
-    }).select('-password');
+    const page = parseInt(req.query.page, 10) || 1;
+    const limit = parseInt(req.query.limit, 10) || 10;
+    const skip = (page - 1) * limit;
+
+    const search = req.query.search || '';
+
+    // base query to get only verified users
+    const query = { isVerified: true };
+
+    // if there's a search query, add case-insensitive regex filter on username or email
+    if (search) {
+        query.$or = [
+            { username: { $regex: search, $options: 'i' } },
+            { email: { $regex: search, $options: 'i' } }
+        ];
+    }
+
+    // get total count of matching users
+    const total = await User.countDocuments(query);
+
+    // fetch users for the current page with pagination
+    const users = await User.find(query)
+        .select('-password')
+        .skip(skip)
+        .limit(limit);
 
     if (users.length === 0) {
         return res.status(404).json({ message: "Users not found." });
     }
 
-    return res.status(200).json({ data: users });
+    return res.status(200).json({
+        data: users,
+        page,
+        totalPages: Math.ceil(total / limit),
+        total,
+    });
 });
 
 const deleteUser = asyncHandler(async (req, res) => {
@@ -82,22 +106,34 @@ const deleteUser = asyncHandler(async (req, res) => {
 const getOwnQuizzes = asyncHandler(async (req, res) => {
     // get the userId from the middleware (authentication/authorization)
     const userId = req.user.userId;
-
     if (!userId) {
         return res.status(401).json({ message: 'Unauthorized' });
     }
 
-    // get all quizzes that belong to user (no pagination yet...)
+    const { status, page = 1, limit = 10 } = req.query;
+
+    const filter = { researcherId: userId };
+    if (status) filter.status = status;
+
+    const skip = (page - 1) * limit;
+    const total = await Quiz.countDocuments(filter);
+
     // only return specific fields using .select()
-    const quizzes = await Quiz.find({ researcherId: userId }).select(
-        '_id researcherId status createdAt updatedAt cover.title cover.img.path'
-    );
+    const quizzes = await Quiz.find(filter)
+        .select('_id researcherId status createdAt updatedAt cover.title cover.img.path')
+        .skip(skip)
+        .limit(parseInt(limit))
 
     if (!quizzes.length) {
         return res.status(404).json({ message: 'No quizzes found.' });
     }
 
-    return res.status(200).json({ data: quizzes });
+    return res.status(200).json({
+        data: quizzes,
+        page: parseInt(page),
+        totalPages: Math.ceil(total / limit),
+        totalItems: total,
+    });
 });
 
 //get a user by id:

@@ -14,8 +14,26 @@ exports.getAllResearchers = async (req, res) => {
 
 export const getAllResearchers = async (req, res) => {
     try {
-        const researchers = await User.find({ role: 'researcher' }).select('-password -email -verificationToken');
-        res.json({ researchers });
+        const page = parseInt(req.query.page, 10) || 1;
+        const limit = parseInt(req.query.limit, 10) || 10;
+        const skip = (page - 1) * limit;
+
+        const query = { role: 'researcher' };
+
+        const [researchers, total] = await Promise.all([
+            User.find(query)
+                .select('-password -email -verificationToken')
+                .skip(skip)
+                .limit(limit),
+            User.countDocuments(query)
+        ]);
+
+        res.json({
+            researchers,
+            page,
+            totalPages: Math.ceil(total / limit),
+            total
+        });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }

@@ -36,7 +36,7 @@ function App() {
 					</ProtectedRoute>
 				}
 			/>
-			<Route path="settings" element={
+			<Route path="/settings" element={
 				<ProtectedRoute>
 					<DashboardLayout>
 						<Pages.SettingsPage/>

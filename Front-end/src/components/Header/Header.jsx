@@ -14,7 +14,7 @@ const Header = ({ variant }) => {
 	const { user, setUser, setAccessToken } = useAuth();
 
 	// check if current path is at `/dashboard`
-	const isDashboard = location.pathname === '/dashboard';
+	const isDashboard = location.pathname === '/dashboard' || location.pathname === '/settings';
 
 	// logout account by removing token and redirect them to home page
 	const handleLogout = async () => {

@@ -245,7 +245,7 @@ router.delete('/:id', authenticateToken, authorizeRoles('admin'), userController
  *       500:
  *         description: Server error
  */
-router.get('/', userController.getUsers);
+router.get('/', authenticateToken, authorizeRoles('admin'), userController.getUsers);
 
 /**
  * @swagger

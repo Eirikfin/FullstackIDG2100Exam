@@ -102,10 +102,11 @@
     background-color: c.$green;
 }
 
-.nav {
+.pagination {
     display: flex;
     align-items: center;
-    font-size: f.$font-sm;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
 }
 
 .arrow {
@@ -141,3 +142,4 @@
         color: var(--white);
     }
 }
+

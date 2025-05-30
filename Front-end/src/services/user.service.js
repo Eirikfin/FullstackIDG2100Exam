@@ -1,9 +1,17 @@
 const baseUrl = import.meta.env.VITE_API_URL;
 
-const getUsers = async () => {
-    const response = await fetch(`${baseUrl}/api/v1/user`, {
+const getUsers = async (accessToken, page = 1, limit = 5, search = '') => {
+    const params = new URLSearchParams({
+        page: page.toString(),
+        limit: limit.toString(),
+        search,
+    });
+
+    const response = await fetch(`${baseUrl}/api/v1/user?${params}`, {
         method: 'GET',
-        credentials: 'include',
+        headers: {
+            Authorization: `Bearer ${accessToken}`,
+        }
     });
 
     if (!response.ok) {
@@ -13,9 +21,14 @@ const getUsers = async () => {
 
     return await response.json();
 };
+const getOwnQuizzes = async (accessToken, { status, page = 1, limit = 10 } = {}) => {
+    const params = new URLSearchParams();
 
-const getOwnQuizzes = async (accessToken) => {
-    const url = `${baseUrl}/api/v1/user/me/quizzes`;
+    if (status) params.append('status', status);
+    if (page) params.append('page', page);
+    if (limit) params.append('limit', limit);
+
+    const url = `${baseUrl}/api/v1/user/me/quizzes?${params.toString()}`;
 
     const response = await fetch(url, {
         method: 'GET',
