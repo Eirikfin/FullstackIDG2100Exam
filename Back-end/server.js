@@ -11,6 +11,7 @@ import requestLogger from "./middleware/requestLogger.js";
 import { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes, requestLogRoutes, sessionRoutes, researcherRoutes } from './routes/index.js';
 import uploadsRoutes from './routes/uploads.routes.js';
 
+
 //initialize app
 const app = express();
 const port = process.env.PORT || 4998;
@@ -20,9 +21,6 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(cookieParser());
 
-//setup for serving static files:
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 //connecting to db:
 dbConnect();
@@ -79,8 +77,9 @@ app.use("/api/v1/request-log", requestLogRoutes);
 app.use('/api/v1/researchers', researcherRoutes);
 
 // publicly accessible uploads folder? hmmm
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+/* app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); */
 // app.use('/api/v1/uploads', uploadsRoutes);
+app.use('/uploads', uploadsRoutes);
 
 app.use((err, req, res, next) => {
     console.error(err);
