@@ -13,26 +13,26 @@ const AdminPage = () => {
     const [weeklyVisitors, setWeeklyVisitors] = useState(0);
     const [dailyApiRequests, setDailyApiRequests] = useState([]);
 
-    const getTotalQuizzes = async () => {
-        try {
-            const res = await quizService.getQuizzesCount();
-            setTotalQuizzes(res.totalQuizzes);
-            setQuizzesLastWeek(res.quizzesLastWeek);
-        } catch (err) {
-            console.error(err);
-        }
-    }
-
-    const getWeeklyVisitors = async () => {
-        try {
-            const res = await visitService.getWeeklyVisitors();
-            setWeeklyVisitors(res.data);
-        } catch (err) {
-            console.error(err);
-        }
-    }
-
     useEffect(() => {
+        const getTotalQuizzes = async () => {
+            try {
+                const res = await quizService.getQuizzesCount(accessToken);
+                setTotalQuizzes(res.totalQuizzes);
+                setQuizzesLastWeek(res.quizzesLastWeek);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+    
+        const getWeeklyVisitors = async () => {
+            try {
+                const res = await visitService.getWeeklyVisitors(accessToken);
+                setWeeklyVisitors(res.data);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+    
         const getDailyApiRequests = async () => {
             try {
                 const res = await requestLogService.getRequestMetrics(accessToken);

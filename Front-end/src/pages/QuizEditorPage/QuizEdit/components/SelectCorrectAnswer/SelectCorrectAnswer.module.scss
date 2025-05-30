@@ -5,8 +5,10 @@
 }
 
 .label {
+    display: flex;
+    gap: 0.2rem;
+    align-items: center;
     width: 50%;
-    margin: 0.4rem auto;
 
     input {
         margin: 0.4rem 0;

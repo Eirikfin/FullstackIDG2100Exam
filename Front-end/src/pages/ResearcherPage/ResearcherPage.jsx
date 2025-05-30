@@ -1,6 +1,8 @@
-// Taken from Oblig 3, VulcanicLogic / Adrian
+// Mostly taken from Oblig 3, VulcanicLogic / Adrian
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import styles from './researcherPage.module.scss';
+import LoadingSpinner from '@/components/LoadingSpinner';
 
 // shows a list of all researchers 
 export default function ResearchersPage() {
@@ -23,29 +25,28 @@ export default function ResearchersPage() {
                 setLoading(false);
             }
         }
-        
         load();
     }, []);
 
     // stops execution if stil loading or there is an error
-    if (loading) return <p>Loading researchers..</p>;
-    if (error) return <p className='error'>Error: {error}</p>;
+    if (loading) return <LoadingSpinner />;
+    if (error) return <p className={styles.error}>Error: {error}</p>;
 
-    // renders the researchers in a list 
+    // renders the researchers in a list
     return (
-        <div className="page-container researchers-page-container">
+        <div className={styles.pageContainer}>
             <h1>Researchers</h1>
             <p>Click on a profile picture to view details</p>
 
             {researchers.length === 0 ? (
                 <p>No researchers found</p>
             ) : (
-                <div>
+                <div className={styles.researcherGrid}>
                     {researchers.map(r => (
-                        <div key={r._id} className="researcher-icons">
+                        <div key={r._id} className={styles.researcherProfilePic}>
                             <Link to={`/researcher/${r._id}`}>
-                                <img src={`${import.meta.env.VITE_API_URL}${r.profilePicFilename}`} alt={r.username} className="researcher-profile-pic" />
-                                <h2>{r.username}</h2>
+                                <img src={`${import.meta.env.VITE_API_URL}/api/v1/uploads/${r.profilePicFilename.replace(/^\/?uploads\//, '')}`} alt={r.firstname} className={styles.researcherImage} />
+                                <h2>{r.firstname} {r.lastname}</h2>
                             </Link>
                             <p>{r.title}</p>
                         </div>

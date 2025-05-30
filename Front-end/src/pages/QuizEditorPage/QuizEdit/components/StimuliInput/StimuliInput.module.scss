@@ -12,6 +12,7 @@
     &__cont {
         width: 49%;
         min-width: 49%;   
+        margin-bottom: 0.8rem;
     }
 }
 
@@ -20,6 +21,11 @@
 }
 
 .buttons {
+    display: flex;
+    gap: 0.2rem;
+}
+
+.row {
     display: flex;
     gap: 0.2rem;
 }

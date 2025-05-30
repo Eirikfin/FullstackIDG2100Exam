@@ -11,4 +11,5 @@ export default function getDeviceType() {
     return isMobile ? 'mobile' : 'desktop';
   }
 
-// I found the code for this here: https://medium.com/@aleksej.gudkov/how-to-determine-device-type-using-the-browser-719abc55873c but I modified to use lower case strings, and moved the tablet portion into mobile.
+// I found the code for this here: https://medium.com/@aleksej.gudkov/how-to-determine-device-type-using-the-browser-719abc55873c 
+// but I modified to use lower case strings, and moved the tablet portion into mobile.

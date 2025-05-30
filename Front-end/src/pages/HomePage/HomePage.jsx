@@ -5,6 +5,7 @@ import { useQuizzes } from '@/hooks/useQuizzes';
 import HeroImage from './components/HeroImage';
 import LandingPageCards from './components/LandingPageCards/LandingPageCards';
 import Button from '@/components/Button/Button';
+import LoadingSpinner from '@/components/LoadingSpinner';
 import styles from './HomePage.module.scss';
 import clsx from 'clsx';
 
@@ -31,7 +32,7 @@ const HomePage = () => {
 	}, [])
 
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <LoadingSpinner />;
   if (error) return <p className="error">Error: {error}</p>;
   
 	return (

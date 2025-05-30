@@ -5,6 +5,7 @@ import { uploadFile } from "../middleware/fileUpload.js";
 import quizController from "../controllers/quiz.controllers.js";
 import {
   authenticateToken,
+  authorizeRoles,
   optionalAuthenticateToken,
   optionalAuthorizeRoles,
   requireResearcher,
@@ -54,7 +55,7 @@ router.get("/", quizController.getQuizzes);
  *       500:
  *         description: Server error
  */
-router.get("/count", quizController.countQuizzes);
+router.get("/count", authenticateToken, authorizeRoles('admin'), quizController.countQuizzes);
 
 /**
  * @swagger
@@ -118,7 +119,7 @@ router.post("/new", authenticateToken, uploadFile, NewQuizValidator, quizControl
  *       404:
  *         description: Quiz not found
  */
-router.patch("/:id/questions/new", authenticateToken, newQuestionValidator, quizController.addQuestion);
+router.patch("/:id/questions/new", requireResearcher, newQuestionValidator, quizController.addQuestion);
 
 /**
  * @swagger

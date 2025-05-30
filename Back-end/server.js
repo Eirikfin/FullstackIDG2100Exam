@@ -1,6 +1,6 @@
 import express from "express";
 import path from 'path'
-import { fileURLToPath } from 'url'; 
+import { fileURLToPath } from 'url';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import cookieParser from "cookie-parser";
@@ -9,8 +9,7 @@ import swaggerJSDoc from "swagger-jsdoc";
 import dbConnect from "./utils/db.js";
 import requestLogger from "./middleware/requestLogger.js";
 import { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes, requestLogRoutes, sessionRoutes, researcherRoutes } from './routes/index.js';
-
-dotenv.config();
+import uploadsRoutes from './routes/uploads.routes.js';
 
 //initialize app
 const app = express();
@@ -30,8 +29,9 @@ dbConnect();
 
 //enabling cors for frontend dev port:
 app.use(cors({
-    origin: ["http://localhost:5173"],
+    origin: ['http://localhost:5173'],
     credentials: true,
+    allowedHeaders: ['Authorization', 'Content-Type']
 }));
 
 app.options('*', cors());
@@ -79,11 +79,12 @@ app.use("/api/v1/request-log", requestLogRoutes);
 app.use('/api/v1/researchers', researcherRoutes);
 
 // publicly accessible uploads folder? hmmm
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+/* app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); */
+app.use('/api/v1/uploads', uploadsRoutes);
 
 app.use((err, req, res, next) => {
     console.error(err);
     res.status(500).json({ message: 'Internal Server Error', error: err.message });
 });
-  
+
 app.listen(port, () => { console.log(`Listening on Port: ${port}`) });

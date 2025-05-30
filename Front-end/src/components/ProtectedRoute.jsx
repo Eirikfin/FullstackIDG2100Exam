@@ -1,16 +1,21 @@
-import { Navigate } from 'react-router-dom'
+import { Navigate } from 'react-router-dom';
+import LoadingSpinner from './LoadingSpinner';
 import { useAuth } from '@/hooks/useAuth';
 
 export default function ProtectedRoute({ children }) {
-    const { accessToken, loading } = useAuth();
+    const { user, accessToken, loading } = useAuth();
 
     if (loading) {
-        return <div>Loading...</div>;
+        return <LoadingSpinner />;
     }
 
     if (!accessToken) {
         return <Navigate to="/login" replace />;
     }
-    
+
+    if (user.role === 'visitor') {
+        return <Navigate to="/unauthorized" replace />;
+    }
+
     return children;
 }

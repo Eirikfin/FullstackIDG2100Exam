@@ -8,4 +8,3 @@ import requestLogRoutes from './requestLog.routes.js';
 import researcherRoutes from './researcher.routes.js';
 
 export { authRoutes, userRoutes, quizRoutes, artifactRoutes, visitRoutes, sessionRoutes, requestLogRoutes, researcherRoutes };
-

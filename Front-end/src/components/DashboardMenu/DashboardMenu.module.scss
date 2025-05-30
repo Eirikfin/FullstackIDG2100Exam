@@ -22,6 +22,14 @@
     &:hover {
         background-color: var(--accent-color);
         border-radius: 0.4rem;
+
+        .link {
+            color: var(--white);
+        }
+
+        .svg {
+            fill: var(--white)
+        }
     }
 }
 
@@ -31,6 +39,14 @@
     text-decoration: none;
     color: var(--text-color);
     gap: 0.8rem;
+
+    &__active {
+        color: var(--accent-color);
+
+        .svg {
+            fill: var(--accent-color);
+        }
+    }
 }
 
 .logo {
@@ -38,4 +54,8 @@
     justify-content: flex-start;
     height: 3.6rem;
     padding-bottom: 1px;
+}
+
+.svg {
+    fill: var(--contrast-color);
 }

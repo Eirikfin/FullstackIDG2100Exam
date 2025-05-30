@@ -106,7 +106,6 @@ export const getAllArtifacts = async (req, res) => {
       totalArtifacts
     });
 
-
   } catch (err) {
     return res.status(500).json({ message: "Server Error", error: err.message });
   }

@@ -15,7 +15,7 @@ export default function SessionResult() {
     const [questions, setQuestions] = useState([]);
     const [averageResult, setAverageResult] = useState({});
     //variables:
-    const {quizId, sessionId} = useParams();
+    const { quizId, sessionId } = useParams();
     const quiz = useContext(QuizContext);
     const navigate = useNavigate();
 
@@ -24,40 +24,40 @@ export default function SessionResult() {
     //getting answers
     useEffect(() => {
         const fetchData = async () => {
-            try{
+            try {
                 const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/result`)
 
                 const data = await response.json();
 
-                if(!response.ok){
+                if (!response.ok) {
                     setError(data.message);
                     throw Error(data.error || "failed to fetch results");
                 }
                 console.log(data);
                 setSessionResult(data);
-            }catch(err){
+            } catch (err) {
                 console.log(err)
             }
         }
 
         fetchData();
     }, [sessionId]);
-    
+
     //set questions
     useEffect(() => {
         const fetchData = async () => {
-            try{
+            try {
                 const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/result`)
 
                 const data = await response.json();
 
-                if(!response.ok){
+                if (!response.ok) {
                     setError(data.message);
                     throw Error(data.error || "failed to fetch results");
                 }
                 console.log(data);
                 setSessionResult(data);
-            }catch(err){
+            } catch (err) {
                 console.log(err)
             }
         }
@@ -102,9 +102,9 @@ export default function SessionResult() {
           {sessionResult.answers?.map((answer, index) => {
             const question = questions[index];
 
-            return(
-            
-            <div className={styles.card} key={index}>
+                        return (
+
+                            <div className={styles.card} key={index}>
 
                 <h2>Question {index + 1}: {question?.questionText || "question not found"}</h2>
                 <p>Selected Answer: {answer.selectedAnswer}</p>
