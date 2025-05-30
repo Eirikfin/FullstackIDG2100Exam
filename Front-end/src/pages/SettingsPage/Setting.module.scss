@@ -1,11 +1,21 @@
-.container{
-    textarea{
-        width: 50%;
-        min-width: 200px;
-        min-height: 100px;
-    }
-    button{
-        display: block;
-        margin: 10px
-    }
+.settingsContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.settingsText {
+    margin: 20px;
+}
+
+.settingsTextContainer {
+    text-align: center;
+}
+
+.settingsBioContainer {
+    margin-top: 40px;
+    text-align: center;
+    max-width: 50%;
+    margin:auto;
 }

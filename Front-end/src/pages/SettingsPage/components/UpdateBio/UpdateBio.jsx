@@ -1,5 +1,6 @@
 import { useState } from "react"
 import Button from "../../../../components/Button/Button";
+import styles from "./UpdateBio.module.scss";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -41,10 +42,10 @@ export default function UpdateBio({accessToken}) {
 
     return(
         <div>
-            <textarea onChange={(e) => setDescription(e.target.value)}></textarea>
-            <Button onClick={handleSubmit} title={"Update Bio"}/>
-            {error && <p>{error}</p>}
-            {success && <p>Bio was updated!</p>}
+            <textarea className={styles.settingsTextarea} placeholder="Enter your biography.." onChange={(e) => setDescription(e.target.value)}></textarea>
+            <Button className={styles.settingsButton} onClick={handleSubmit} title={"Update Bio"}/>
+            {error && <p className={styles.settingsText}>{error}</p>}
+            {success && <p className={styles.settingsText}>Bio was updated!</p>}
         </div>
     )
 }

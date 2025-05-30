@@ -37,16 +37,19 @@ export default function SettingsPage() {
     fetchData();
 
   }, []);
-    return (
-    <>
-    
-    <p>{user?.firstname} {user?.lastname}</p>
-    <p>Role: {user?.role}</p>
-    <div className={styles.container}>
-    <ProfileImage accessToken={accessToken} user={user}/>
-    <p>Update Bio:</p>
-    <UpdateBio accessToken={accessToken}/>
-    </div>
+  return (
+    <><div className={styles.settingsContainer}>
+      <ProfileImage accessToken={accessToken} user={user} /> 
+      </div>
+
+      <div className={styles.settingsTextContainer}>
+      <p className={styles.settingsText}>First name: {user?.firstname}</p> 
+      <p className={styles.settingsText}>Last name: {user?.lastname}</p> 
+      <p className={styles.settingsText}>Role: {user?.role}</p>
+      </div>
+      <div className={styles.settingsBioContainer}>
+      <UpdateBio accessToken={accessToken} />
+      </div>
     </>
-    )
+  )
 }

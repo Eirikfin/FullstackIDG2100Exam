@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import Button from "../../../../components/Button/Button";
+import styles from './profileImage.module.scss';
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -39,11 +40,6 @@ export default function ProfileImage({ user, accessToken }) {
     }catch(err){
         console.log(err);
     }
-
-    // OPTIONAL: You can upload the file here using fetch or axios
-    // const formData = new FormData();
-    // formData.append("profileImage", file);
-    // await fetch(`${apiUrl}/upload`, { method: 'POST', body: formData });
   };
 
   return (
@@ -55,13 +51,13 @@ export default function ProfileImage({ user, accessToken }) {
   <img
     src={URL.createObjectURL(profileImg)}
     alt="Selected Profile"
-    style={{ maxWidth: "200px", height: "auto" }}
+    className={styles.profileImage}
   />
 ) : (
   <img
     src={`${apiUrl}${user?.profilePicFilename}`}
     alt="Profile Picture"
-    style={{ maxWidth: "200px", height: "auto" }}
+    className={styles.profileImage}
   />
 )}
         <div>
