@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
+import styles from './AuthPages.module.scss';
+import Logo from '@/components/Logo/Logo';
+import clsx from 'clsx';
 
 export default function ResetPassword() {
     const [searchParams] = useSearchParams();
@@ -50,29 +53,41 @@ export default function ResetPassword() {
     };
 
     return (
-        <div className="reset-password-container">
-            <h2>Reset Password</h2>
-            {message && <p>{message}</p>}
-            <form onSubmit={handleSubmit}>
-                <input
-                    type="password"
-                    placeholder="New password"
-                    value={password}
-                    onChange={e => setPassword(e.target.value)}
-                    disabled={loading}
-                    required
-                />
-                <input
-                    type="password"
-                    placeholder="Confirm new password"
-                    value={confirm}
-                    onChange={e => setConfirm(e.target.value)}
-                    disabled={loading}
-                    required
-                />
-                <button type="submit" disabled={loading}>Reset Password</button>
-                {error && <div>{error}</div>}
-            </form>
+        <div className={styles.container}>
+            <div className={styles.panel}>
+                <Logo className={styles.logo} />
+                <div className={styles.col}>
+                    <h1 className="title">Reset Password</h1>
+                    {message && <p>{message}</p>}
+                    <form className={styles.form} onSubmit={handleSubmit}>
+                        <div className={styles.input}>
+                            <label htmlFor="password">New password</label>
+                            <input
+                                type="password"
+                                placeholder="New password"
+                                value={password}
+                                onChange={e => setPassword(e.target.value)}
+                                disabled={loading}
+                                required
+                            />
+                        </div>
+                        <div className={styles.input}>
+                            <label htmlFor="confirm">Confirm new password</label>
+                            <input
+                                type="password"
+                                placeholder="Confirm new password"
+                                value={confirm}
+                                onChange={e => setConfirm(e.target.value)}
+                                disabled={loading}
+                                required
+                            />
+                        </div>
+                        <button className={styles.button} type="submit" disabled={loading}>Reset Password</button>
+                        {error && <div className={styles.error}>{error}</div>}
+                    </form>
+                </div>
+            </div>
+            <img className={clsx(styles.panel, styles.img)} src="/pixabay-popmelon-8700383_1280.jpg" alt="A close-up view of a cat's eye, showing a vertically slit pupil surrounded by a textured iris of turquoise and amber, with fine bluish-gray fur framing the lens." />
         </div>
     );
 }
