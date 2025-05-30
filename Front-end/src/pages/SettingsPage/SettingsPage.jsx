@@ -1,7 +1,8 @@
 import ProfileImage from "./components/ProfileImage/ProfileImage";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
-
+import UpdateBio from "./components/UpdateBio/UpdateBio";
+import styles from "./Setting.module.scss";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 
@@ -41,7 +42,11 @@ export default function SettingsPage() {
     
     <p>{user?.email}</p>
     <p>Role: {user?.role}</p>
+    <div className={styles.container}>
     <ProfileImage accessToken={accessToken} user={user}/>
+    <p>Update Bio:</p>
+    <UpdateBio accessToken={accessToken}/>
+    </div>
     </>
     )
 }

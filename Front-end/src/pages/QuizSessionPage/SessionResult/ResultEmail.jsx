@@ -8,11 +8,15 @@ export default function SessionEmail() {
     const [email, setEmail] = useState("");
     const [sent, setSent] = useState(false);
     const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    
     const { sessionId } = useParams();
+
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("");
+        setIsSubmitting(true);
         try {
             const res = await fetch(import.meta.env.VITE_API_URL + `/api/v1/session/${sessionId}/email`, {
                 method: "POST",
@@ -26,6 +30,8 @@ export default function SessionEmail() {
             }
         } catch {
             setError("Network error. Please try again.");
+        } finally {
+            setIsSubmitting(false)
         }
     };
 
@@ -41,7 +47,7 @@ export default function SessionEmail() {
                             onChange={e => setEmail(e.target.value)}
                         />
                     </label>
-                    <button type="submit" disabled={!email}>Send Results</button>
+                    <button type="submit" disabled={!email || isSubmitting}>Send Results</button>
                 </form>
             ) : (
                 <p>Results sent! Please check your email, if the results aren't there check your spam folder</p>

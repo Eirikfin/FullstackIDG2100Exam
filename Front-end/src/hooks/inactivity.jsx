@@ -23,7 +23,7 @@ export function InactivityRedirect(sessionId, quizId) {
           body: JSON.stringify({ status: "abandoned" }),
         });
         //navigate back to quiz front page
-        navigate(`/quiz/${quizId}`);
+        navigate(`/quizzes/${quizId}`);
       }, 1000 * 120);
     };
 
