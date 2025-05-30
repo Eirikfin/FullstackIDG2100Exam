@@ -321,4 +321,7 @@ router.patch('/profileimg/new', authenticateToken, uploadFile, userController.up
 //retrives users info:
 router.get('/userinfo', authenticateToken, userController.getUserInfo);
 
+//update user bio:
+router.patch('/update-bio', authenticateToken, userController.updateBio)
+
 export default router;
