@@ -17,12 +17,11 @@ const QuizCard = ({ quiz, variant }) => {
         navigate(`/researcher/${quiz.researcherId}`);
     }
 
-    // const thumbnailUrl = `${import.meta.env.VITE_IMG_URL}/thumbnails/${quiz.thumbnail}`;
-    // wait on adrian
-    const thumbnailUrl = '';
+    const thumbnailUrl = `${import.meta.env.VITE_API_URL}/${quiz.cover.img.path}`;
+
     return (
         <section onClick={(e) => handleCardClick(e)} className={styles.cont}>
-            { quiz.thumbnail ?
+            { quiz?.cover?.img.path ?
                 <img src={thumbnailUrl} className={styles.thumbnail}></img> :
                 <div className={styles.thumbnail}></div>
             }

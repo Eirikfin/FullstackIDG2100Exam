@@ -78,7 +78,7 @@ export default function QuizQuestion() {
       setAnsweredQuestions((prev) => {
         const updated = [...prev, String(questionIndex)];
         //also store in localstorage:
-        // localStorage.setItem("answeredQuestions", JSON.stringify(updated));
+        localStorage.setItem("answeredQuestions", JSON.stringify(updated));
         return updated;
       });
 
@@ -153,15 +153,16 @@ export default function QuizQuestion() {
   //if question has loaded: else display loading spinner
   return question ? (
     <div className={styles.page}>
-      <p>
-        question {questionIndex} out of {quiz.questions.length}
+      <p className={styles.subtitle}>
+        Question {questionIndex} of {quiz.questions.length}
       </p>
-      <h1>{question.questionText}</h1>
-      <p>{questionType}</p>
+      <h1 className="title">{question.questionText}</h1>
+      {questionType == 'isAi' && <p>Is it AI?</p>}
+      {questionType == 'selectAi' && <p>Which is AI</p>}
       <div className={styles.container}>
         {question.artifacts.map((item, index) => (
           <div className={styles.artifactcell} key={item._id}>
-            <h3>Artifact: {index + 1}</h3>
+            {/* <h3>Artifact: {index + 1}</h3> */}
             <div className={styles.artifact}>
             <ArtifactRender artifact={item} />
             </div>
@@ -179,13 +180,14 @@ export default function QuizQuestion() {
               <Button
                 onClick={() => handleAnswer("Artifact2")}
                 title={"Artifact 2"}
+                variant="border"
               />
             </div>
           )}
           {questionType === "isAi" && (
             <div className={styles.answer_btns}>
               <Button onClick={() => handleAnswer("true")} title={"True"} />
-              <Button onClick={() => handleAnswer("false")} title={"False"} />
+              <Button onClick={() => handleAnswer("false")} title={"False"} variant="border" />
             </div>
           )}
         </>
@@ -204,7 +206,7 @@ export default function QuizQuestion() {
       {answered && (
         <div className={styles.nav_btns}>
           <Button onClick={previousPage} title={"Previous"} />
-          <Button onClick={nextPage} title={"Next"} />
+          <Button onClick={nextPage} title={"Next"} variant="border" />
         </div>
       )}
 
