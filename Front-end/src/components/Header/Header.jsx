@@ -32,10 +32,10 @@ const Header = ({ variant }) => {
 	return (
 		<header className={styles.cont}>
 			<div className={styles.right}>
-				{!isDashboard && <Logo  link={isQuizEditor ? '/dashboard' : '/'} />}
-				{variant !== "quiz" && !isDashboard && <NavMenu isQuizEditor={isQuizEditor} role={userRole}/>}
+				{!isDashboard && <Logo link={isQuizEditor ? '/dashboard' : '/'} />}
+				{variant !== "quiz" && !isDashboard && <NavMenu isQuizEditor={isQuizEditor} role={userRole} />}
 			</div>
-	
+
 			<div className={styles.row}>
 				{variant !== "quizEditor" && (
 					user ? (
@@ -50,7 +50,7 @@ const Header = ({ variant }) => {
 				<ThemeToggle />
 			</div>
 		</header>
-	);	
+	);
 }
 
 export default Header;

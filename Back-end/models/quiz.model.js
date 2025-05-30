@@ -21,7 +21,6 @@ const quizSchema = mongoose.Schema({
             path: { type: String }
         }
     },
-    published: { type: Boolean, default: false },
     //will feedback be end of question or end of quiz?:
     feedback: {
         type: String,

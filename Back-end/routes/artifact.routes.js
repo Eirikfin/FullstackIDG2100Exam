@@ -2,8 +2,52 @@ import express from "express";
 import { authenticateToken } from "../middleware/auth.js";
 import { uploadFile } from "../middleware/fileUpload.js";
 import { addArtifact, deleteArtifact, getAllArtifacts, getArtifact, getUserArtifacts } from "../controllers/artifact.controller.js";
+import path from 'path';
+import { fileURLToPath } from 'url';
+import fs from 'fs';
+import Session from '../models/session.model.js';
+import Artifact from '../models/artifacts.model.js';
 
 const router = express.Router();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+router.get('/file/:filename', authenticateToken, async (req, res) => {
+    const { filename } = req.params;
+    const { quizId } = req.query;
+
+    const visitorId = req.user.visitorId || req.cookies.visitorId;
+    if (!visitorId) {
+        return res.status(401).json({ message: "No visitorId found" });
+    }
+
+    const artifact = await Artifact.findOne({ "artifact.name": filename });
+    if (!artifact) {
+        return res.status(404).json({ message: "Artifact not found" });
+    }
+
+    const quizIdToCheck = artifact.quizId || quizId;
+    if (!quizIdToCheck) {
+        return res.status(400).json({ message: "Quiz ID required" });
+    }
+
+    const activeSession = await Session.findOne({
+        quizId: quizIdToCheck,
+        visitorId: visitorId,
+        status: "active"
+    });
+
+    if (!activeSession) {
+        return res.status(403).json({ message: "Forbidden: No active session for this quiz" });
+    }
+
+    const filePath = path.join(__dirname, '../../uploads', filename);
+    if (!fs.existsSync(filePath)) {
+        return res.status(404).json({ message: "File not found" });
+    }
+    res.sendFile(filePath);
+});
 
 //uploading an artifact:
 /**

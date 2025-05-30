@@ -2,7 +2,6 @@
 import express from "express"
 import { getAllResearchers, getResearcherById, deleteResearcher} from "../controllers/researcher.controllers.js"
 
-
 const router = express.Router();
 
 // GET /api/researchers
@@ -13,5 +12,6 @@ router.get('/:id', getResearcherById);
 
 // DELETE /api/researchers/:id
 router.delete('/:id', deleteResearcher)
+
 
 export default router;

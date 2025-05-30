@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { InactivityRedirect } from "../../../hooks/inactivity";
+import styles from './resultEmail.module.scss';
 
 export default function SessionEmail() {
     InactivityRedirect();
@@ -36,7 +37,7 @@ export default function SessionEmail() {
     };
 
     return (
-        <div>
+        <div className={styles.emailContainer}>
             {!sent ? (
                 <form onSubmit={handleSubmit}>
                     <label>
