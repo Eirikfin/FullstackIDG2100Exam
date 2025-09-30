@@ -10,15 +10,18 @@ import SessionEmail from "./ResultEmail";
 
 export default function SessionResult() {
     //states
+
+     const quiz = useContext(QuizContext);
+     
     const [error, setError] = useState("");
     const [sessionResult, setSessionResult] = useState({})
     const [questions, setQuestions] = useState([]);
     const [averageResult, setAverageResult] = useState({});
     //variables:
     const { quizId, sessionId } = useParams();
-    const quiz = useContext(QuizContext);
+   
     const navigate = useNavigate();
-
+    
 
     //effects:
     //getting answers
@@ -36,6 +39,7 @@ export default function SessionResult() {
 
                 console.log(data);
                 setSessionResult(data);
+             
             } catch (err) {
                 console.log(err)
             }
@@ -43,29 +47,16 @@ export default function SessionResult() {
 
         fetchData();
     }, [sessionId]);
-
-    //set questions
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await fetch(`${apiUrl}/api/v1/session/${sessionId}/result`)
-
-                const data = await response.json();
-
-                if (!response.ok) {
-                    setError(data.message);
-                    throw Error(data.error || "failed to fetch results");
-                }
-                console.log(data);
-                setSessionResult(data);
-            } catch (err) {
-                console.log(err)
+    
+    
+    //populate questions
+        useEffect(() => {
+            if (quiz?.questions) {
+                setQuestions(quiz.questions);
             }
-        }
+    }, [quiz]);
 
-        fetchData();
-    }, [sessionId]);
-
+    
     //setting avarage results:
     useEffect(() => {
         const fetchData = async () => {
@@ -120,7 +111,10 @@ export default function SessionResult() {
             <SessionEmail />
           </div>
           <div className={styles.return_btn}>
-          <Button onClick={() => navigate("/quizzes")} title={"Return to Quizzes"}/>
+          <Button onClick={() => {
+            localStorage.removeItem("answeredQuestions");
+            navigate("/quizzes");} } 
+            title={"Return to Quizzes"}/>
           </div>
         </main>
         )}

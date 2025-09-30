@@ -93,7 +93,7 @@ export const getAllArtifacts = async (req, res) => {
     if (mediaType) {
       query["artifact.mediaType"] = mediaType;
     }
-
+    //register.user.userID = UserActivation.find({userId : req.user-ID})
     const artifacts = await Artifact.find(query).skip((page - 1) * limit).limit(limit)
 
     const totalArtifacts = await Artifact.countDocuments(query);

@@ -11,7 +11,7 @@ const storage = multer.diskStorage({
     cb(null, Date.now() + "-" + file.originalname);
   },
 });
-
+//../../filename.txt
 const upload = multer({ storage });
 
 export const uploadFile = upload.single("file");
