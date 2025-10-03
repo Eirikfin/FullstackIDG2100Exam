@@ -1,0 +1,55 @@
+@use '@/styles/_variables.scss' as v;
+@use '@/styles/_mixins.scss' as m;
+@use '@/styles/_fonts.scss' as f;
+
+.title {
+    @include m.title();
+    margin: 0;
+}
+
+.cont {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    flex: 1;
+    gap: 1.6rem;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100%;
+
+    img {
+        height: 350px;
+        width: auto;
+    }
+}
+
+.thumbnail {
+    background-color: var(--bg-darker-color);
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.6rem;
+}
+
+.info {
+    margin-bottom: 0.8rem;
+    max-width: 65ch;
+}
+
+.terms {
+    display: block;
+    margin-top: 0.8rem;
+    font-size: f.$font-sm;
+    line-height: 1.5;
+}
+
+.checkbox {
+    margin-left: 0.4rem;
+    accent-color: var(--accent-color);
+}

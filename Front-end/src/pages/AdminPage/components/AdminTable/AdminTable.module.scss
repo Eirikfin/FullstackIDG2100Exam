@@ -1,0 +1,145 @@
+@use '@/styles/_fonts.scss' as f;
+@use '@/styles/_colors.scss' as c;
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    overflow: hidden;
+    border-radius: 0.4rem;
+    border: 1px solid var(--bg-darker-color);
+    margin: 1rem 0;
+    
+    thead {
+        background-color: var(--bg-lighter-color);
+        border-bottom: 4px solid var(--bg-darker-color);
+    }
+    
+    tbody td {
+        padding: 0.8rem 1rem;
+        color: var(--text-color);
+        text-overflow: ellipsis;
+    }
+
+    tr {
+        border-bottom: 3px solid var(--bg-lighter-color);
+    }
+}
+
+.label {
+    text-align: left;
+    font-weight: 400;
+}
+
+.th {
+    text-align: left;
+    vertical-align: middle;
+    font-weight: 500;
+    padding: 0.8rem 1rem;
+}
+
+.buttons {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.button {
+    font-size: f.$font-sm;
+    font-weight: f.$font-semi;
+    border-radius: 0.4rem;
+    padding: calc(0.4rem + 2px);
+    color: var(--white);
+    border: none;
+
+    transition: filter 0.1s ease;
+
+    &:hover {
+        filter: brightness(1.1);
+    }
+
+    &:disabled {
+        background-color: var(--bg-contrast-color);
+        color: var(--white);
+        border-color: var(--gray);
+
+        &:hover {
+            filter: none;
+        }
+    }
+}
+
+
+.dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+}
+
+.red {
+    background-color: c.$red;
+
+    &__dark {
+        background-color: #b92f2f;
+    }
+}
+
+.green {
+    background-color: c.$green;
+}
+
+.yellow {
+    background-color: c.$yellow;
+}
+
+.approve {
+    background-color: c.$green;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+}
+
+.arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    fill: var(--text-color);
+    height: 2rem;
+    width: 2rem;
+
+    &:disabled {
+        fill: var(--gray);
+        // visibility: hidden;
+    }
+
+    &__svg {
+        height: 1rem;
+    }
+}
+
+.number {
+    padding: 0.4rem;
+    background-color: var(--bg-lighter-color);
+    color: var(--text-color);
+    border: none;
+    height: 2rem;
+    width: 2rem;
+
+    &__active {
+        background-color: var(--accent-color);
+        color: var(--white);
+    }
+}
+

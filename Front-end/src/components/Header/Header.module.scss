@@ -1,0 +1,33 @@
+@use '@/styles/_colors.scss' as c;
+@use '@/styles/_variables.scss' as v;
+@use '@/styles/_fonts.scss' as f;
+
+.cont {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 3.6rem;
+    z-index: 2;
+    background-color: var(--bg-color);
+    padding: 0 1.6rem;
+    border-bottom: var(--bg-darker-color) 1px solid;
+}
+
+.menu {
+    display: flex;
+    gap: 1.2rem;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.right {
+    display: flex;
+    gap: 3.6rem;
+    height: 100%;
+}

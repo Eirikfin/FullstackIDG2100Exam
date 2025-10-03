@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+$roboto: 'Roboto', sans-serif;
+$orbitron: 'Orbitron', sans-serif;
+
+$font-bold: 800;
+$font-semi: 600;
+$font-medium: 500;
+
+$font-sm: clamp(0.84rem, 0.60rem + 0.35vw, 0.95rem); // small
+$font-base: clamp(0.88rem, 0.68rem + 0.45vw, 1.15rem); // normal text
+$font-md: clamp(0.95rem, 0.72rem + 0.60vw, 1.3rem); // slightly larger
+$font-lg: clamp(1.2rem, 0.80rem + 0.70vw, 1.4rem); // large
+$font-xl: clamp(1.4rem, 0.88rem + 0.80vw, 1.6rem); // extra large
+$font-h1: clamp(1.8rem, 0.24rem + 1.92vw, 2.4rem);

@@ -1,0 +1,131 @@
+/* .page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    border-bottom: 1px solid rgb(211, 210, 210);
+    flex-wrap: wrap;
+}
+.header-nav {
+    display: flex;
+    gap: 1rem;
+    margin-right: 1rem;
+    flex-wrap: wrap;
+}
+
+.header-logo {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+}
+
+.login-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 40vh;
+}
+
+.login-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.results-page-container table,
+th,
+td {
+    border: 1px solid rgb(211, 210, 210);
+    border-collapse: collapse;
+    padding: 10px;
+    text-align: center;
+}
+
+main p {
+    max-width: 40ch;
+}
+
+.error {
+    color: rgb(245, 18, 18);
+    font-weight: bold;
+}
+
+.quiz-page-stimulus {
+    width: 33%;
+}
+
+.quiz-page-cover {
+    width: 20%;
+}
+
+.quiz-page-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.quiz-page-stimulus-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.quiz-page-navigation {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 20px;
+}
+
+.quiz-page-answer {
+    margin: 20px;
+}
+
+.contact-page-container {
+    display: flex;
+}
+
+.researchers-page-container a {
+    text-decoration: none;
+}
+
+.researcher-profile-pic {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-top: 10px;
+}
+
+.researcher-quizzes {
+    margin: 0.6rem;
+}
+
+.researcher-icons {
+    text-align: center;
+}
+
+.timeout-timer {
+    margin: 1rem;
+}
+
+.light {
+    background: rgb(248, 248, 248);
+    color: #000;
+}
+
+
+.dark {
+    background: #121212;
+    color: rgb(248, 248, 248);
+} */

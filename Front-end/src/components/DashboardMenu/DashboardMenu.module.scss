@@ -1,0 +1,61 @@
+@use '@/styles/_colors.scss' as c;
+@use '@/styles/_fonts.scss' as f;
+
+.aside {
+    min-height: 100%;
+    width: 20rem;
+    background-color: var(--bg-darker-color);
+    padding: 0 1.6rem;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0.4rem 0;
+}
+
+.item {
+    padding: 1rem 1.2rem;
+
+    &:hover {
+        background-color: var(--accent-color);
+        border-radius: 0.4rem;
+
+        .link {
+            color: var(--white);
+        }
+
+        .svg {
+            fill: var(--white)
+        }
+    }
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-color);
+    gap: 0.8rem;
+
+    &__active {
+        color: var(--accent-color);
+
+        .svg {
+            fill: var(--accent-color);
+        }
+    }
+}
+
+.logo {
+    display: flex; 
+    justify-content: flex-start;
+    height: 3.6rem;
+    padding-bottom: 1px;
+}
+
+.svg {
+    fill: var(--contrast-color);
+}

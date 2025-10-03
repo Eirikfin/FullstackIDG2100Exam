@@ -1,0 +1,115 @@
+@use './_colors.scss' as c;
+@use './_fonts.scss' as f;
+@use './_variables.scss' as v;
+@use './_mixins' as m;
+
+:root {
+    --bg-color: #{c.$gray-100};
+    --bg-lighter-color: #{c.$white};
+    --bg-darker-color: #{c.$gray-200};
+    --bg-contrast-color: #{c.$gray-300};
+    --text-color: #{c.$darkGray-400};
+    --base-color: #{c.$blue};
+    --accent-color: #{c.$purple};
+    --gray: #{c.$gray-400};
+    --white: #{c.$white};
+    --contrast-color: #{c.$black}; 
+    --green: #{c.$green};
+    --light-green: #{c.$lightGreen};
+    --red: #{c.$red};
+    --light-red: #{c.$lightRed};
+    --yellow: #{c.$yellow};
+    --light-yellow: #{c.$lightYellow};
+    --blue: #{c.$blue};
+}
+  
+.dark-mode {
+    --bg-color: #{c.$black};
+    --bg-lighter-color: #{c.$darkGray-400};
+    --bg-darker-color: #{c.$darkGray-600};
+    --bg-contrast-color: #{c.$darkGray-300};
+    --text-color: #{c.$offWhite};
+    --accent-color: #{c.$purple-muted};
+    --gray: #{c.$gray-300};
+    --white: #{c.$offWhite};
+    --contrast-color: #{c.$white}; 
+    --green: #{c.$green};
+    --light-green: #{c.$lightGreen};
+    --red: #{c.$red};
+    --light-red: #{c.$lightRed};
+    --yellow: #{c.$yellow};
+    --light-yellow: #{c.$lightYellow};
+    --blue: #{c.$blue};
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-family: f.$roboto;
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    font-size: f.$font-base;
+    margin: 0 auto;
+    max-width: 2300px;
+    overflow-x: hidden;
+}
+
+html, body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+main {
+    background-color: var(--bg-color);
+}
+
+h1, h2, h3, p {
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+p, span {
+    font-size: f.$font-base;
+    color: var(--text-color);
+}
+
+th {
+    color: var(--text-color);
+}
+
+button {
+    font-family: f.$roboto;
+    font-weight: f.$font-medium;
+}
+
+.cont {
+    display: flex;
+    min-height: v.$coverHeight;
+}
+
+.title {
+    @include m.title();
+    margin-bottom: 0.8rem;
+
+    &__h2 {
+        margin-bottom: 0.4rem;
+    }
+
+    &__margin {
+        margin: v.$titleMargin;
+    }
+}
+
+input[type="checkbox"], input[type="radio"] {
+    accent-color: var(--accent-color);
+}

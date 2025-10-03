@@ -1,0 +1,14 @@
+@use '@/styles/_fonts.scss' as f;
+
+.cont {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 1.2rem;
+    background-color: var(--bg-darker-color);
+}
+
+.info {
+    // uhm am lazy sorry
+    font-family: f.$font-sm !important;
+}

@@ -1,0 +1,17 @@
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center; 
+}
+
+.label {
+    display: flex;
+    gap: 0.2rem;
+    align-items: center;
+    width: 50%;
+
+    input {
+        margin: 0.4rem 0;
+    }
+  
+}   

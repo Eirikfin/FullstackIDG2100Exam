@@ -1,0 +1,35 @@
+@use "@/styles/_fonts.scss" as f;
+
+.card {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    height: fit-content;
+    padding: 0.8rem 1.2rem;
+    border-radius: 0.6em;
+    background: linear-gradient(135deg, var(--bg-darker-color), var(--bg-lighter-color));
+    
+    &__title {
+        font-weight: 400;
+        color: var(--gray);
+        margin-bottom: 0.4rem;
+    }
+
+    &__graph {
+        width: initial;
+        max-width: 50rem;
+        margin-bottom: 2.4rem;
+    }
+}
+
+.cards {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+}
+
+.stats {
+    font-size: f.$font-lg;
+    font-weight: f.$font-semi;
+}

@@ -1,0 +1,100 @@
+@use "@/styles/__mixins.scss" as m;
+@use "@/styles/_variables.scss" as v;
+@use "@/styles/_fonts.scss" as f;
+
+.hero {
+	display: flex;
+	align-items: center;
+	height: v.$coverHeight;
+	background-image:
+		radial-gradient(at 100% 60%, rgba(2, 48, 255, 0.3) 0px, transparent 30%),
+		radial-gradient(at 65% 90%, var(--accent-color), transparent 30%);
+	background-blend-mode: overlay;
+	filter: contrast(120%);
+
+	&__headline, .highlight {
+		font-weight: 400;
+		font-size: f.$font-xl;
+		font-size: 1.8rem;
+	}
+
+	&__text {
+		max-width: 70ch;
+	}
+
+	&__image {
+		width: fit-content;
+		height: 100%;
+		fill: var(--text-color);
+	}
+}
+
+.side {
+	height: 100%;
+	min-width: 50vw;
+	overflow: hidden;
+
+	&__left {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		gap: 1.6rem;
+	}
+}
+
+.buttons {
+	display: flex;
+	gap: 1rem;
+}
+
+.button {
+	position: relative;
+	border: var(--white) 1px solid;
+	padding: 0.6rem 0.8rem;
+
+	&:after {
+		@include m.glow();
+	}
+}
+
+.highlight {
+	background-image: linear-gradient(var(--text-color), var(--accent-color));
+	color: transparent;
+	background-clip: text;
+}
+
+.sections {
+	display: flex;
+	min-height: 100vh;
+	flex-direction: column;
+	background-color: var(--bg-color);
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	color: var(--text-color);
+	padding: 3.2rem 4.8rem;
+
+	&__cards {
+		padding: 2.4rem 0;
+		background-color: var(--bg-darker-color);
+	}
+}
+.text {
+	width: 75ch;
+}
+
+.contact {
+	margin-top: 0.8rem;
+}
+
+.email {
+	color: var(--accent-color);
+}
+
+.quiz__info {
+	margin-bottom: 0.8rem;
+}

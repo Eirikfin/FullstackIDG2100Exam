@@ -1,0 +1,48 @@
+@use '@/styles/_colors.scss' as c;
+@use '@/styles/_variables.scss' as v;
+@use '@/styles/_fonts.scss' as f;
+
+.button {
+    font-size: f.$font-sm;
+    color: c.$offWhite;
+    background-color: var(--accent-color);
+    width: 6rem;
+    min-width: fit-content;
+    height: 2.4rem;
+    border: none;
+    transition: filter 0.3s ease;
+	padding: 0.2rem 0.4rem;
+
+    &:hover {
+        filter: brightness(1.2);
+    }
+
+    &:disabled {
+        background-color: var(--bg-contrast-color);
+        border: none;
+        color: var(--white);
+    }
+
+    &:disabled:hover {
+        filter: none;
+    }
+}
+
+.border {
+    border: var(--accent-color) solid 2.5px;
+    background-color: var(--bg-color);
+    color: var(--accent-color);
+}
+
+.round {
+    border-radius: 2rem;
+}
+
+.square {
+    border-radius: 0.4rem;
+}
+
+.small {
+    width: 5rem;
+    height: 2.2rem;
+}

@@ -1,0 +1,24 @@
+import Header from '../components/Header/Header';
+import Footer from '../components/Footer/Footer';
+import DashboardMenu from '../components/DashboardMenu/DashboardMenu';
+import styles from './Layout.module.scss';
+
+const DashboardLayout = ({ children, role }) => {
+    return (
+        <>
+            <div className={styles.layout}>
+                <DashboardMenu role={role} />
+                <div className={styles.col}>
+                    <Header />
+                    <main className={styles.padding}>
+                        <div className={styles.admin__cont}>
+                            { children }
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </>
+    );
+};
+
+export default DashboardLayout;

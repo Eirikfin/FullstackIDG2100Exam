@@ -1,0 +1,31 @@
+.container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.artifact {
+    margin: 1.2rem 0;
+    width: 100%;
+    height: 200px;
+
+    &__cont {
+        width: 49%;
+        min-width: 49%;   
+        margin-bottom: 0.8rem;
+    }
+}
+
+.dashed {
+    border: dashed 2px var(--bg-contrast-color);
+}
+
+.buttons {
+    display: flex;
+    gap: 0.2rem;
+}
+
+.row {
+    display: flex;
+    gap: 0.2rem;
+}

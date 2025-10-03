@@ -1,0 +1,35 @@
+PATCH http://localhost:4998/api/users/682dbdbad95c33dd539d2468/promote
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODJkYmExZGQ5NWMzM2RkNTM5ZDI0NjIiLCJyb2xlIjoidmlzaXRvciIsImlhdCI6MTc0NzgyNzkyNiwiZXhwIjoxNzQ3ODI4ODI2fQ.SDCoOrswVSsZIXU-qqhsusAxLaXXwJ-owEHe8hH31DI
+
+{
+  "role": "researcher",
+  "researcherID": "R-2025-001"
+}
+
+###
+GET http://localhost:4998/api/v1/quiz/count
+
+###
+GET http://localhost:4998/api/v1/user
+###
+
+// make a test quiz to see that they can be listed
+POST http://localhost:4998/api/v1/quizzes/new
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODMyMzhhMDhjZmU3ZGMwZDM3ZmZiNjQiLCJ1c2VybmFtZSI6Imd1c3RhdiIsInJvbGUiOiJyZXNlYXJjaGVyIiwiaWF0IjoxNzQ4MTI2NjE4LCJleHAiOjE3NDg3MzE0MTh9.v3ZAZlqlpdMc4CBQhE_HeCTV_VU7ZwmNdd_M0v5zjP0
+Content-Type: application/json
+
+{
+  "title": "Sample Quiz",
+  "description": "This is a test quiz for demonstration.",
+  "feedback": "afterQuiz",
+  "published": true
+}
+
+###
+DELETE http://localhost:4998/api/v1/auth/logout
+
+
+###
+PATCH http://localhost:4998/api/v1/quizzes/68360ca624b73e11c1b49388/question/68360cb924b73e11c1b49392
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODMyMzhhMDhjZmU3ZGMwZDM3ZmZiNjQiLCJ1c2VybmFtZSI6Imd1c3RhdiIsInJvbGUiOiJyZXNlYXJjaGVyIiwiaWF0IjoxNzQ4MzczMzY5LCJleHAiOjE3NDg5NzgxNjl9.ukryfwVojU3eFX3BL7yO0oF3a_tP65AGEXW9J50HDHI
